@@ -128,8 +128,9 @@ MISTAKES_CLEAR_STREAK = 2  # "Xatolarim": savol ketma-ket shuncha marta to'g'ri 
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", default=True, cast=bool)
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
+    # Domen/HTTPS hali yo'q bo'lsa (sayt IP orqali HTTP'da) .env da SECURE_COOKIES=False — aks holda login ishlamaydi
+    SESSION_COOKIE_SECURE = config("SECURE_COOKIES", default=True, cast=bool)
+    CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
     SECURE_HSTS_SECONDS = config("SECURE_HSTS_SECONDS", default=31536000, cast=int)
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
