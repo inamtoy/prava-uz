@@ -4,11 +4,12 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
+from api.models import AppRelease
 from results import services
 from results.models import Exam
 
@@ -43,7 +44,28 @@ def home(request):
         "exam_question_count": settings.EXAM_QUESTION_COUNT,
         "exam_minutes": settings.EXAM_DURATION_SECONDS // 60,
         "exam_max_mistakes": settings.EXAM_MAX_MISTAKES,
+        "app_release": _latest_app_release(),
     })
+
+
+def _latest_app_release():
+    """Eng so'nggi APK (fayli diskda bo'lsa) — hajmi `size` atributida; bo'lmasa None."""
+    release = AppRelease.objects.first()
+    if release is None:
+        return None
+    try:
+        release.size = release.apk.size
+    except (FileNotFoundError, ValueError):
+        return None
+    return release
+
+
+def app_download(request):
+    """Doimiy havola: eng so'nggi Android APK'ga yo'naltiradi (bosh sahifadagi "Yuklab olish")."""
+    release = AppRelease.objects.first()
+    if release is None:
+        raise Http404("Ilova hali e'lon qilinmagan")
+    return redirect(release.apk.url)
 
 
 @login_required

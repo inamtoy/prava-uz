@@ -354,7 +354,8 @@ class QueryCountTests(TestCase):
         open_exam = services.start_exam(self.user)
         large = self._counts(exam, practice, open_exam)
         self.assertEqual(small, large)
-        self.assertTrue(all(n <= 10 for n in large.values()), large)
+        # Umumiy chegara (home: dashboard + so'nggi APK = 11)
+        self.assertTrue(all(n <= 12 for n in large.values()), large)
 
 
 class QuestionAdminNavigationTests(TestCase):
@@ -552,3 +553,47 @@ class SourceMatchTests(TestCase):
         second = idx.match(Question(text="Savol"), ["A", "B"])
         self.assertEqual(first.row.image_name, "b009_s04_0.jpeg")
         self.assertEqual(second.row.image_name, "b001_s01_0.jpeg")  # ishlatilmagan qator olinadi
+
+
+class AppDownloadTests(TestCase):
+    """Bosh sahifadagi "Android ilovani yuklab olish" va /ilova/ doimiy havolasi."""
+
+    def setUp(self):
+        import tempfile
+
+        from django.core.files.base import ContentFile
+
+        from api.models import AppRelease
+
+        self.media = tempfile.TemporaryDirectory()
+        self.addCleanup(self.media.cleanup)
+        override = self.settings(MEDIA_ROOT=self.media.name)
+        override.enable()
+        self.addCleanup(override.disable)
+        self.AppRelease = AppRelease
+        self.ContentFile = ContentFile
+
+    def _release(self, code, name):
+        r = self.AppRelease(version_code=code, version_name=name)
+        r.apk.save(f"prava-{name}.apk", self.ContentFile(b"x" * 2048), save=False)
+        r.save()
+        return r
+
+    def test_no_release_hides_button_and_404(self):
+        self.assertNotContains(self.client.get(reverse("home")), reverse("app_download"))
+        self.assertEqual(self.client.get(reverse("app_download")).status_code, 404)
+
+    def test_button_and_redirect_to_latest(self):
+        self._release(1, "0.1.0")
+        latest = self._release(2, "0.2.0")
+        resp = self.client.get(reverse("home"))
+        self.assertContains(resp, reverse("app_download"))
+        self.assertContains(resp, "v0.2.0")
+        self.assertRedirects(self.client.get(reverse("app_download")), latest.apk.url, fetch_redirect_response=False)
+
+    def test_missing_file_does_not_break_home(self):
+        r = self._release(1, "0.1.0")
+        r.apk.storage.delete(r.apk.name)
+        resp = self.client.get(reverse("home"))
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, reverse("app_download"))

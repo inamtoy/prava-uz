@@ -136,6 +136,16 @@
           <i class="route-sign__arrow bi bi-arrow-right" aria-hidden="true"></i>
         </a>
       {% endif %}
+      {% if app_release %}
+        <a class="route-sign__row" href="{% url 'app_download' %}" download>
+          <span class="route-sign__icon"><i class="bi bi-android2" aria-hidden="true"></i></span>
+          <span class="route-sign__text">
+            <span class="route-sign__title">Android ilovani yuklab olish</span>
+            <span class="route-sign__meta">v{{ app_release.version_name }} · {{ app_release.size|filesizeformat }} · APK</span>
+          </span>
+          <i class="route-sign__arrow bi bi-download" aria-hidden="true"></i>
+        </a>
+      {% endif %}
     </nav>
   </section>
 
