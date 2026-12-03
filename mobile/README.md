@@ -17,7 +17,7 @@ Saytning mobil versiyasi: biletlar bo'yicha mashq, 20 savollik imtihon (25 daqiq
 Haqiqiy telefon yoki server uchun manzilni bering:
 ```bash
 flutter run --dart-define=API_BASE=http://192.168.1.10:8000/api/v1
-flutter build apk --release --dart-define=API_BASE=https://prava.uz/api/v1
+flutter build apk --release --dart-define=API_BASE=https://pravaquiz.uz/api/v1
 ```
 (Telefondan kompyuterga ulanish uchun `runserver 0.0.0.0:8000` va `ALLOWED_HOSTS` ga kompyuter IP manzilini qo'shing. Release build faqat HTTPS bilan ishlaydi.)
 

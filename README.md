@@ -172,7 +172,7 @@ sudo cp deploy/nginx.conf /etc/nginx/sites-available/prava_uz
 sudo ln -s /etc/nginx/sites-available/prava_uz /etc/nginx/sites-enabled/prava_uz
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d prava.uz -d www.prava.uz          # 443 bloki va HTTP->HTTPS redirect
+sudo certbot --nginx -d pravaquiz.uz -d www.pravaquiz.uz          # 443 bloki va HTTP->HTTPS redirect
 sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable
 
 # 8. Kunlik zaxira (03:30, 14 kun saqlanadi) va birinchi qoʻlda sinov
