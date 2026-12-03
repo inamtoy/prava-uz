@@ -1,5 +1,5 @@
 <#
-  Prava.uz - PostgreSQL zaxira nusxasi (Windows).
+  Prava Quiz - PostgreSQL zaxira nusxasi (Windows).
 
   Ishlatish (loyiha ildizidan):
       powershell -ExecutionPolicy Bypass -File tools\backup.ps1

@@ -1,4 +1,4 @@
-# Prava.uz — himoya uchun 5 daqiqalik demo
+# Prava Quiz — himoya uchun 5 daqiqalik demo
 
 Maqsad: 5 daqiqada butun foydalanuvchi yoʻlini (oʻquvchi) va boshqaruv panelini (admin) koʻrsatish. Har qadamda **nima bosiladi** va **nima aytiladi**.
 

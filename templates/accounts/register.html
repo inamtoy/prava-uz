@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Roʻyxatdan oʻtish — Prava.uz{% endblock %}
+{% block title %}Roʻyxatdan oʻtish — Prava Quiz{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">{% endblock %}
 {% block body_class %}{% endblock %}
 {% block navbar %}{% endblock %}
@@ -11,8 +11,8 @@
 <div class="auth">
   <aside class="auth__panel">
     <div class="auth__panel-top">
-      <a class="brand brand--light" href="{% url 'home' %}" aria-label="Prava.uz bosh sahifa">
-        {% include "partials/logo.html" %}<span>Prava<span class="brand__tld">.uz</span></span>
+      <a class="brand brand--light" href="{% url 'home' %}" aria-label="Prava Quiz bosh sahifa">
+        {% include "partials/logo.html" %}<span>Prava <span class="brand__tld">Quiz</span></span>
       </a>
       <span class="auth__tag"><span class="auth__dot" aria-hidden="true"></span> Roʻyxatdan oʻtish bepul</span>
     </div>
@@ -85,7 +85,7 @@
       <div class="auth__head">
         <span class="kicker kicker--plain">Yangi hisob</span>
         <h1>Hisob yarating</h1>
-        <p>Prava.uz platformasida bepul mashq qilishni boshlang.</p>
+        <p>Prava Quiz platformasida bepul mashq qilishni boshlang.</p>
       </div>
 
       <form method="post" novalidate>
@@ -124,7 +124,7 @@
 
     <div class="auth__foot">
       <a href="{% url 'home' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Bosh sahifa</a>
-      <span>&copy; {% now "Y" %} Prava.uz</span>
+      <span>&copy; {% now "Y" %} Prava Quiz</span>
     </div>
   </div>
 </div>

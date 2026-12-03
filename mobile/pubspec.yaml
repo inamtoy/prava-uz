@@ -1,5 +1,5 @@
 name: prava_uz
-description: "A new Flutter project."
+description: "Prava Quiz — haydovchilik imtihoniga tayyorgarlik."
 publish_to: 'none'
 version: 0.2.1+3
 
@@ -20,3 +20,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/logo.png

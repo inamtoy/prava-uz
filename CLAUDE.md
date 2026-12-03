@@ -1,4 +1,4 @@
-# CLAUDE.md — Prava.uz (haydovchilik imtihoniga tayyorlov test sayti)
+# CLAUDE.md — Prava Quiz (haydovchilik imtihoniga tayyorlov test sayti)
 
 > Bu fayl Claude Code uchun. Loyihani **noldan ishlaydigan prototipgacha** shu fayldagi tartibda qur.
 > Muddat qisqa (1 kun): avval hamma narsa **ishlashi** kerak, keyin chiroyli bo'lishi. Ortiqcha narsa qo'shma.
@@ -19,7 +19,7 @@
 
 ## 1. Loyiha haqida qisqacha
 
-**Prava.uz** — haydovchilik guvohnomasi imtihoniga tayyorlanuvchilar uchun bepul onlayn test sayti.
+**Prava Quiz** — haydovchilik guvohnomasi imtihoniga tayyorlanuvchilar uchun bepul onlayn test sayti.
 Universitet loyihasi (TATU, Dasturiy injiniring). Hujjatlarda belgilangan: **Python + Django, MySQL, Bootstrap**. Baza keyinroq **PostgreSQL** ga almashtirildi (sababi — `NOTES.md`).
 
 ### Birinchi versiyaga (MVP) kiradi
@@ -244,7 +244,7 @@ Yagona manba: `static/css/main.css` `:root` tokenlari (sayt) va `static/css/admi
 - `design/` papkasidagi Stitch maketlari ("Asphalt & Signal": to'q navy + sariq) **endi ishlatilmaydi** — tarixiy manba sifatida qoldirilgan, ularga moslashtirma.
 
 ### Komponentlar va oqim
-- Bootstrap komponentlari: navbar (logo "Prava.uz" + menyu: Mavzular, Imtihon, Profil, Chiqish), card, progress, badge, modal, alert.
+- Bootstrap komponentlari: navbar (logo "Prava Quiz" + menyu: Mavzular, Imtihon, Profil, Chiqish), card, progress, badge, modal, alert.
 - Mobile-first. Javob tugmalari kamida 48px balandlik. Matn kamida 16px.
 - Foydalanuvchi yo'li: **Bosh sahifa → Kirish → Mavzular → Test ekrani → Natija → Profil**. Har sahifada keyingi qadam tugmasi aniq ko'rinsin, hech qayerda "boshi berk ko'cha" bo'lmasin.
 - Bo'sh holatlar: imtihon yo'q bo'lsa profilda "Hali imtihon topshirmagansiz — [Boshlash]".
@@ -260,7 +260,7 @@ Yagona manba: `static/css/main.css` `:root` tokenlari (sayt) va `static/css/admi
 - `Topic` admin: `prepopulated_fields = {"slug": ("name",)}`, savollar soni ustuni.
 - `Exam` admin: faqat o'qish (list_display: user, mode, score, is_passed, started_at), `ExamAnswer` inline readonly.
 - `User` admin: `role` maydoni qo'shilgan `UserAdmin`.
-- `admin.site.site_header = "Prava.uz boshqaruv paneli"`.
+- `admin.site.site_header = "Prava Quiz boshqaruv paneli"`.
 - Faqat `is_staff` (role=admin) kira oladi — Django buni o'zi ta'minlaydi.
 
 ---

@@ -1,4 +1,4 @@
-# Prava.uz — haydovchilik imtihoniga tayyorgarlik
+# Prava Quiz — haydovchilik imtihoniga tayyorgarlik
 
 Haydovchilik guvohnomasi nazariy imtihoniga tayyorlanuvchilar uchun bepul onlayn test sayti: biletlar boʻyicha mashq, 25 daqiqalik imtihon simulyatori va xatolar tahlili.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prava.uz — kunlik zaxira: PostgreSQL (pg_dump, custom format) + media/ (savol rasmlari).
+# Prava Quiz — kunlik zaxira: PostgreSQL (pg_dump, custom format) + media/ (savol rasmlari).
 #
 # Cron (deploy/prava_uz.cron -> /etc/cron.d/prava_uz):
 #   30 3 * * * prava /srv/prava_uz/deploy/backup.sh >> /var/log/prava_uz/backup.log 2>&1

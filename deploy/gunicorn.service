@@ -1,11 +1,11 @@
-# Prava.uz — gunicorn (systemd). O'rnatish:
+# Prava Quiz — gunicorn (systemd). O'rnatish:
 #   sudo cp deploy/gunicorn.service /etc/systemd/system/prava_uz.service
 #   sudo systemctl daemon-reload && sudo systemctl enable --now prava_uz
 #   sudo systemctl status prava_uz        # loglar: journalctl -u prava_uz -f
 # Kod yangilangandan keyin: sudo systemctl reload prava_uz  (workerlar uzilishsiz qayta ishga tushadi)
 
 [Unit]
-Description=Prava.uz (gunicorn)
+Description=Prava Quiz (gunicorn)
 After=network.target postgresql.service
 Wants=postgresql.service
 

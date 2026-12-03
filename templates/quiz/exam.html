@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Imtihon — Prava.uz{% endblock %}
+{% block title %}Imtihon — Prava Quiz{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/exam.css' %}">{% endblock %}
 {% block body_class %}{% endblock %}
 {% block navbar %}{% endblock %}
@@ -16,8 +16,8 @@
   <header class="exam-top">
     <div class="container-x exam-top__inner">
       <div class="exam-top__left">
-        <a class="brand" href="{% url 'home' %}" aria-label="Prava.uz bosh sahifa">
-          {% include "partials/logo.html" %}<span class="exam-top__brand-text">Prava<span class="brand__tld">.uz</span></span>
+        <a class="brand" href="{% url 'home' %}" aria-label="Prava Quiz bosh sahifa">
+          {% include "partials/logo.html" %}<span class="exam-top__brand-text">Prava <span class="brand__tld">Quiz</span></span>
         </a>
         <span class="exam-top__divider" aria-hidden="true"></span>
         <span class="chip exam-top__mode"><span class="exam-top__live" aria-hidden="true"></span>Imtihon rejimi</span>

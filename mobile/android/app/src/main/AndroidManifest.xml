@@ -3,7 +3,7 @@
     <!-- Ilova ichidan yangilanish: yuklab olingan APK'ni o'rnatish oynasini ochish -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application
-        android:label="Prava.uz"
+        android:label="Prava Quiz"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

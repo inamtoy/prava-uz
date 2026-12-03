@@ -1,4 +1,4 @@
-# Prava.uz — django-unfold interfeysi uchun o'zbekcha (lotin) tarjimalar.
+# Prava Quiz — django-unfold interfeysi uchun o'zbekcha (lotin) tarjimalar.
 # Unfold o'zbekcha katalog bilan kelmaydi; Django'ning uz katalogida yo'q satrlar shu yerda.
 # Kompilyatsiya: python tools/compile_messages.py  (yoki gettext bo'lsa: python manage.py compilemessages)
 msgid ""

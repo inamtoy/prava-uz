@@ -5,19 +5,14 @@ import '../screens/auth.dart';
 import '../screens/quiz.dart';
 import '../theme.dart';
 
-/// Ko'k kvadrat ichida oq "P" — saytdagi static/img/logo.svg bilan bir xil.
+/// Prava Quiz logotipi (ko'k kvadrat, oq "P" + galochka) — saytdagi static/img/logo.svg dan.
 class Logo extends StatelessWidget {
   const Logo({super.key, this.size = 40});
   final double size;
 
   @override
-  Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(size * .2)),
-        child: Text('P', style: barlow(size: size * .62, weight: FontWeight.w700, color: Colors.white)),
-      );
+  Widget build(BuildContext context) =>
+      Image.asset('assets/logo.png', width: size, height: size, filterQuality: FilterQuality.medium);
 }
 
 /// Cheklov belgisi: oq doira, qalin qizil halqa, ichida raqam (20 savol, 25 daqiqa, 2 xato).

@@ -66,7 +66,7 @@ class _PravaAppState extends State<PravaApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     _dark = _isDark;
     return MaterialApp(
-      title: 'Prava.uz',
+      title: 'Prava Quiz',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(dark: _dark!),
       home: Api.instance.isLoggedIn ? const HomeShell() : const LoginScreen(),

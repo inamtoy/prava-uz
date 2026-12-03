@@ -1,4 +1,4 @@
-# Prava.uz — mobil ilova (Flutter)
+# Prava Quiz — mobil ilova (Flutter)
 
 Saytning mobil versiyasi: biletlar bo'yicha mashq, 20 savollik imtihon (25 daqiqa taymer), natija va xatolar tahlili, profil statistikasi. Ma'lumotlar Django serveridagi `/api/v1/` dan olinadi (internet kerak).
 

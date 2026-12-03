@@ -1,4 +1,4 @@
-"""Prava.uz loyihasi sozlamalari."""
+"""Prava Quiz loyihasi sozlamalari."""
 
 import sys
 from pathlib import Path
@@ -147,8 +147,8 @@ if not DEBUG:
 # Admin panel (django-unfold) — saytdagi "Yo'l belgisi" dizayni (static/css/admin.css)
 # ---------------------------------------------------------------------------
 UNFOLD = {
-    "SITE_TITLE": "Prava.uz boshqaruv paneli",
-    "SITE_HEADER": "Prava.uz",
+    "SITE_TITLE": "Prava Quiz boshqaruv paneli",
+    "SITE_HEADER": "Prava Quiz",
     "SITE_SUBHEADER": "Boshqaruv paneli",
     "SITE_URL": "/",
     "SITE_ICON": lambda request: static("img/logo.svg"),

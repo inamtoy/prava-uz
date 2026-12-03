@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Kirish — Prava.uz{% endblock %}
+{% block title %}Kirish — Prava Quiz{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">{% endblock %}
 {% block body_class %}{% endblock %}
 {% block navbar %}{% endblock %}
@@ -11,8 +11,8 @@
 <div class="auth">
   <aside class="auth__panel">
     <div class="auth__panel-top">
-      <a class="brand brand--light" href="{% url 'home' %}" aria-label="Prava.uz bosh sahifa">
-        {% include "partials/logo.html" %}<span>Prava<span class="brand__tld">.uz</span></span>
+      <a class="brand brand--light" href="{% url 'home' %}" aria-label="Prava Quiz bosh sahifa">
+        {% include "partials/logo.html" %}<span>Prava <span class="brand__tld">Quiz</span></span>
       </a>
       <span class="auth__tag"><i class="bi bi-patch-check" aria-hidden="true"></i> Yoʻl harakati qoidalari asosida</span>
     </div>
@@ -119,7 +119,7 @@
 
     <div class="auth__foot">
       <a href="{% url 'home' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Bosh sahifa</a>
-      <span>&copy; {% now "Y" %} Prava.uz</span>
+      <span>&copy; {% now "Y" %} Prava Quiz</span>
     </div>
   </div>
 </div>

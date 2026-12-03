@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Row(children: [Logo(size: 30), SizedBox(width: 10), Text('Prava.uz')])),
+      appBar: AppBar(title: const Row(children: [Logo(size: 30), SizedBox(width: 10), Text('Prava Quiz')])),
       body: FutureBuilder<dynamic>(
         future: _future,
         builder: (context, snap) {

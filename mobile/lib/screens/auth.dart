@@ -47,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
           children: [
             const Center(child: Logo(size: 64)),
             const SizedBox(height: 16),
-            Center(child: Text('Prava.uz', style: barlow(size: 30, weight: FontWeight.w700))),
+            Center(child: Text('Prava Quiz', style: barlow(size: 30, weight: FontWeight.w700))),
             const SizedBox(height: 4),
             Center(
               child: Text('Haydovchilik imtihoniga tayyorlaning', style: TextStyle(color: AppColors.ink2)),
