@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vaqtinchalik: domen + HTTPS bo'lguncha server IP orqali HTTP. Domen qo'yilgach bu faylni
-     va AndroidManifest.xml dagi networkSecurityConfig'ni olib tashlang (faqat HTTPS qoladi). -->
+<!-- Release: faqat HTTPS (https://pravaquiz.uz). Debug build buni src/debug/ dagi fayl bilan almashtiradi
+     (kompyuterdagi runserver uchun HTTP). -->
 <network-security-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">162.35.55.83</domain>
-    </domain-config>
+    <base-config cleartextTrafficPermitted="false" />
 </network-security-config>

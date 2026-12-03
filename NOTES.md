@@ -187,3 +187,10 @@ Foydalanuvchi so'rovi. Til qo'shilmadi (foydalanuvchi: "hozir shart emas").
 - VPS 162.35.55.83 (InterServer, Ubuntu 26.04, 1 yadro / 1.6 GB RAM). Domen hali yo'q — sayt IP orqali **HTTP**da ishlaydi.
 - Shuning uchun serverdagi `.env` da `SECURE_SSL_REDIRECT=False`, `SECURE_COOKIES=False` (yangi flag, sukut `True`), `SECURE_HSTS_SECONDS=0`. Domen + `certbot` dan keyin bularni `True` / `True` / `3600` ga qaytarish shart.
 - Kod `git archive` bilan yuklandi (private repo — serverda GitHub kaliti yo'q); baza mahalliy Postgres zaxirasidan tiklandi. Gunicorn 2 worker.
+
+## Domen: pravaquiz.uz + HTTPS (2026-12-04)
+- DNS (eskiz.uz): `pravaquiz.uz` A → 162.35.55.83, `www` CNAME. Let's Encrypt sertifikati `certbot --nginx` bilan (email'siz ro'yxat), avto-yangilash `certbot.timer`.
+- Serverdagi `.env`: `ALLOWED_HOSTS=pravaquiz.uz,www.pravaquiz.uz,162.35.55.83`, `SECURE_COOKIES=True`, `SECURE_HSTS_SECONDS=3600` (bir haftadan keyin 31536000).
+- **`SECURE_SSL_REDIRECT=False` ataylab:** HTTP→HTTPS redirectni nginx qiladi. Sabab — 0.2.4 gacha ilovalar `http://162.35.55.83/api/v1` ga ulanadi; Django redirect qilsa ular IP'ning HTTPS'iga (sertifikatsiz) ketib buziladi. nginx'dagi IP bloki faqat `/api/` va `/media/` ni HTTP'da beradi, qolganini domenga 301. Eski ilovalar yangilangach IP blokini o'chirib, `SECURE_SSL_REDIRECT=True` qilish mumkin.
+- Ilova 0.2.5 dan `https://pravaquiz.uz/api/v1`; release build faqat HTTPS (`cleartextTrafficPermitted=false`).
+- Serverga kirish: SSH kalit (`~/.ssh/prava_vps`, root). Parol bilan kirishni o'chirish — keyingi qadam.
