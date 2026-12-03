@@ -182,3 +182,8 @@ Foydalanuvchi so'rovi. Til qo'shilmadi (foydalanuvchi: "hozir shart emas").
 - **Ilova sozlamalari** (faqat qurilmada, `shared_preferences`): vibratsiya (sukut: yoqiq), ovoz (sukut: o'chiq), animatsiyalar (yoqiq), mavzu — yorug'/qorong'i/tizim. Ovoz — Android `ToneGenerator` tizim ohanglari (fayl va paketsiz, `MainActivity.kt` "tone"). Telefonning "animatsiyalarni kamaytirish" sozlamasi ham hurmat qilinadi.
 - **Qorong'i rejim**: `AppColors` endi `const` emas — `AppColors.dark` ga qarab qiymat qaytaradi; mavzu o'zgarganda `main.dart` butun element daraxtini qayta chizadi (ekranlar holati saqlanadi). Yo'l belgisi doirasi (oq fon, qora raqam) har ikki rejimda bir xil. Qorong'i palitra: fon #0F1215, karta #1A1E23, primary #3A7FC2.
 - Saytda qorong'i rejim qilinmadi (so'rov ilova uchun edi).
+
+## Server: domensiz HTTP deploy (2026-12-03)
+- VPS 162.35.55.83 (InterServer, Ubuntu 26.04, 1 yadro / 1.6 GB RAM). Domen hali yo'q — sayt IP orqali **HTTP**da ishlaydi.
+- Shuning uchun serverdagi `.env` da `SECURE_SSL_REDIRECT=False`, `SECURE_COOKIES=False` (yangi flag, sukut `True`), `SECURE_HSTS_SECONDS=0`. Domen + `certbot` dan keyin bularni `True` / `True` / `3600` ga qaytarish shart.
+- Kod `git archive` bilan yuklandi (private repo — serverda GitHub kaliti yo'q); baza mahalliy Postgres zaxirasidan tiklandi. Gunicorn 2 worker.
