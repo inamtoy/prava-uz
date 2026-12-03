@@ -20,7 +20,9 @@ class _ExamStartScreenState extends State<ExamStartScreen> {
   Future<List<dynamic>> _load() =>
       Future.wait([Api.instance.get('/config/'), Api.instance.get('/exams/')]);
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   Future<void> _start() async {
     setState(() => _busy = true);

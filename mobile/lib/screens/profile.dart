@@ -18,7 +18,9 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late Future<dynamic> _future = Api.instance.get('/stats/');
 
-  void _reload() => setState(() => _future = Api.instance.get('/stats/'));
+  void _reload() => setState(() {
+    _future = Api.instance.get('/stats/');
+  });
 
   Future<void> _openSettings() async {
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));

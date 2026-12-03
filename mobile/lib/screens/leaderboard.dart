@@ -16,7 +16,9 @@ class LeaderboardScreen extends StatefulWidget {
 class _LeaderboardScreenState extends State<LeaderboardScreen> {
   late Future<dynamic> _future = Api.instance.get('/leaderboard/');
 
-  void _reload() => setState(() => _future = Api.instance.get('/leaderboard/'));
+  void _reload() => setState(() {
+    _future = Api.instance.get('/leaderboard/');
+  });
 
   @override
   Widget build(BuildContext context) => Scaffold(

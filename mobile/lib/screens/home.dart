@@ -22,7 +22,9 @@ class _HomeScreenState extends State<HomeScreen> {
   late Future<dynamic> _future = Api.instance.get('/home/');
   bool _busy = false;
 
-  void _reload() => setState(() => _future = Api.instance.get('/home/'));
+  void _reload() => setState(() {
+    _future = Api.instance.get('/home/');
+  });
 
   Future<void> _openSession(Future<dynamic> Function() request) async {
     if (_busy) return;

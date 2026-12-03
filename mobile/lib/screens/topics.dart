@@ -17,7 +17,9 @@ class _TopicsScreenState extends State<TopicsScreen> {
 
   Future<List<dynamic>> _load() async => List<dynamic>.from(await Api.instance.get('/topics/'));
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   Future<void> _open(Map topic) async {
     await startPractice(context, topic['slug'] as String);
