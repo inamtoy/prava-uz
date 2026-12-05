@@ -23,3 +23,6 @@ savollar/rasmlar_asl/
 # match_images / compare_answer_keys hisobotlari
 match_images.csv
 answer_keys_diff.csv
+
+# 3D avtodrom o'yini — alohida git repo
+3dgame/
