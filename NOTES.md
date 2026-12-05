@@ -194,3 +194,12 @@ Foydalanuvchi so'rovi. Til qo'shilmadi (foydalanuvchi: "hozir shart emas").
 - **`SECURE_SSL_REDIRECT=False` ataylab:** HTTP→HTTPS redirectni nginx qiladi. Sabab — 0.2.4 gacha ilovalar `http://162.35.55.83/api/v1` ga ulanadi; Django redirect qilsa ular IP'ning HTTPS'iga (sertifikatsiz) ketib buziladi. nginx'dagi IP bloki faqat `/api/` va `/media/` ni HTTP'da beradi, qolganini domenga 301. Eski ilovalar yangilangach IP blokini o'chirib, `SECURE_SSL_REDIRECT=True` qilish mumkin.
 - Ilova 0.2.5 dan `https://pravaquiz.uz/api/v1`; release build faqat HTTPS (`cleartextTrafficPermitted=false`).
 - Serverga kirish: SSH kalit (`~/.ssh/prava_vps`, root). Parol bilan kirishni o'chirish — keyingi qadam.
+
+## Mobil ilova: dizayn tizimi v2 (2026-12-06)
+- Foydalanuvchi qarori: ilova UI'si UXPeak qoidalari bo'yicha qayta qurildi (biznes mantiq, API va state o'zgarmadi). Yagona manba — `mobile/lib/theme.dart` (`AppColors`, `AppSpace`, `AppRadius`, `AppText`, `AppShadow`, `AppMotion`, `AppIcon`); komponentlar — `mobile/lib/widgets/ui.dart`.
+- **Shrift:** barcha matn Inter; Barlow faqat raqam/display (ball, taymer, belgi raqamlari). Saytdagi "Barlow sarlavhalar" qoidasidan mobil uchun ataylab chetlashildi — bitta matn oilasi.
+- **Radius:** 8 / 12 / 16 / 24 / to'liq (saytda 6–10). Kartalar 1px chegara bilan, soya faqat suzuvchi elementlarda (pastki menyu, sticky panel, sheet) — ko'k tusli, past opacity.
+- **Primary** faqat CTA va aktiv holat uchun; ko'k "yo'l belgisi" paneli har ekranda bittadan ko'p emas. Qizil/yashil faqat xato/to'g'ri ma'nosida (reyting podiumi va seriya olovidan olib tashlandi).
+- **Ogohlantirish:** `#F2A900` faqat fon/ikon; matn uchun `warningText` (`#8A5A00`) — oq fonda ≥ 4.5:1. Qorong'i rejimda primary `#2F74B8` (oq matn bilan ≥ 4.5:1), havola/aktiv tab uchun `primaryText` `#8AB4E0`.
+- Tasdiqlash oynalari (`AlertDialog`) bottom sheet'ga o'tdi; yuklanishda skeleton; xato/bo'sh holatlar uchun `ErrorState`/`EmptyState`. Yangi paket qo'shilmagan.
+- `mobile/test/layout_360_test.dart` — asosiy ekranlar 360px'da yorug'/qorong'i rejimda overflow'siz chizilishini tekshiradi.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 import '../updater.dart';
+import 'ui.dart';
 
 /// "Yangi versiya" oynasi: nima yangi, "Yangilash" → yuklab olish (progress) → o'rnatish oynasi.
 /// Majburiy yangilanishda yopib bo'lmaydi.
@@ -88,54 +89,54 @@ class _UpdateDialogState extends State<UpdateDialog> with WidgetsBindingObserver
       icon: Container(
         width: 56,
         height: 56,
-        decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(10)),
-        child: const Icon(Icons.system_update_rounded, color: Colors.white, size: 32),
+        decoration: BoxDecoration(color: AppColors.primarySoft, borderRadius: AppRadius.rLg),
+        child: Icon(Icons.system_update_outlined, color: AppColors.primaryText, size: 30),
       ),
-      title: Text('Yangi versiya: ${u.versionName}', textAlign: TextAlign.center),
+      title: Text('Yangi versiya: ${u.versionName}', textAlign: TextAlign.center, style: AppText.h2),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (u.notes.isNotEmpty) ...[
-            Text(u.notes, style: const TextStyle(fontSize: 15, height: 1.4)),
-            const SizedBox(height: 12),
+            Text(u.notes, style: AppText.bodyMd.c(AppColors.ink2)),
+            const SizedBox(height: AppSpace.md),
           ],
           if (u.required && _stage == _Stage.idle)
             Text(
               'Bu yangilanish majburiy — davom etish uchun ilovani yangilang.',
-              style: TextStyle(color: AppColors.danger, fontSize: 14),
+              style: AppText.bodySm.c(AppColors.danger),
             ),
           if (_stage == _Stage.downloading) ...[
             ClipRRect(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: AppRadius.rFull,
               child: LinearProgressIndicator(value: _progress, minHeight: 8),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpace.sm),
             Text(
               _progress == null
                   ? 'Yuklab olinmoqda...'
                   : 'Yuklab olinmoqda: ${(_progress! * 100).round()}%'
                         '${u.size != null ? ' · ${_mb((u.size! * _progress!).round())} / ${_mb(u.size!)} MB' : ''}',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.ink2, fontSize: 14),
+              style: AppText.bodySm.c(AppColors.ink3),
             ),
           ],
           if (_stage == _Stage.needPermission)
-            const Text(
+            Text(
               'Telefon ilovaga yangilanishni oʻrnatishga ruxsat soʻraydi. “Sozlamalar”da '
               '“Ushbu manbadan ruxsat berish”ni yoqing va orqaga qayting.',
-              style: TextStyle(fontSize: 14, height: 1.4),
+              style: AppText.bodySm,
             ),
           if (_stage == _Stage.installing)
-            const Text(
+            Text(
               'Oʻrnatish oynasida “Yangilash” (yoki “Oʻrnatish”) tugmasini bosing.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, height: 1.4),
+              style: AppText.bodySm,
             ),
-          if (_stage == _Stage.error) Text(_error, style: TextStyle(color: AppColors.danger, fontSize: 14)),
+          if (_stage == _Stage.error) FormErrorBanner(_error),
           if (_stage == _Stage.idle && u.size != null) ...[
-            const SizedBox(height: 4),
-            Text('Hajmi: ${_mb(u.size!)} MB', style: TextStyle(color: AppColors.ink2, fontSize: 13)),
+            const SizedBox(height: AppSpace.xs),
+            Text('Hajmi: ${_mb(u.size!)} MB', style: AppText.caption.c(AppColors.ink3)),
           ],
         ],
       ),
@@ -165,26 +166,20 @@ class UpdateBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: AppColors.primary,
+    color: AppColors.primarySoft,
     child: InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
         child: Row(
           children: [
-            const Icon(Icons.system_update_rounded, color: Colors.white),
-            const SizedBox(width: 10),
+            Icon(Icons.system_update_outlined, color: AppColors.primaryText),
+            const SizedBox(width: AppSpace.md),
             Expanded(
-              child: Text(
-                'Yangi versiya ${update.versionName} mavjud',
-                style: const TextStyle(color: Colors.white, fontSize: 15),
-              ),
+              child: Text('Yangi versiya ${update.versionName} mavjud', style: AppText.bodySm.c(AppColors.ink)),
             ),
-            Text(
-              'Yangilash',
-              style: barlow(size: 16, weight: FontWeight.w700, color: Colors.white),
-            ),
-            const Icon(Icons.chevron_right_rounded, color: Colors.white),
+            Text('Yangilash', style: AppText.label.c(AppColors.primaryText)),
+            Icon(Icons.chevron_right_rounded, color: AppColors.primaryText),
           ],
         ),
       ),

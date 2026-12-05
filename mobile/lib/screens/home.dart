@@ -5,6 +5,7 @@ import '../settings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/motion.dart';
+import '../widgets/ui.dart';
 import 'quiz.dart';
 
 /// Bosh ekran: davom ettirish, kunlik maqsad, seriya, "Xatolarim" va bo'limlar.
@@ -50,35 +51,24 @@ class _HomeScreenState extends State<HomeScreen> {
   );
 
   Future<void> _pickGoal(int goal, List<int> choices) async {
-    final picked = await showModalBottomSheet<int>(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Kunlik maqsad', style: barlow(size: 22, weight: FontWeight.w700)),
-              const SizedBox(height: 4),
-              Text('Har kuni nechta savol yechmoqchisiz?', style: TextStyle(color: AppColors.ink2)),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final c in choices)
-                    ChoiceChip(
-                      label: Text('$c ta', style: barlow(size: 17, weight: FontWeight.w600)),
-                      selected: c == goal,
-                      onSelected: (_) => Navigator.pop(ctx, c),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
+    final picked = await showAppSheet<int>(
+      context,
+      title: 'Kunlik maqsad',
+      message: 'Har kuni nechta savol yechmoqchisiz? Keyin istalgan vaqt oʻzgartirasiz.',
+      builder: (ctx) => Wrap(
+        spacing: AppSpace.sm,
+        runSpacing: AppSpace.sm,
+        children: [
+          for (final c in choices)
+            ChoiceChip(
+              label: Text('$c ta'),
+              selected: c == goal,
+              onSelected: (_) => Navigator.pop(ctx, c),
+              labelStyle: AppText.button.c(c == goal ? AppColors.primaryText : AppColors.ink),
+              side: BorderSide(color: c == goal ? AppColors.primary : AppColors.lineStrong),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
+            ),
+        ],
       ),
     );
     if (picked == null || picked == goal) return;
@@ -93,34 +83,34 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Row(children: [Logo(size: 30), SizedBox(width: 10), Text('Prava Quiz')])),
-      body: FutureBuilder<dynamic>(
-        future: _future,
-        builder: (context, snap) {
-          if (snap.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snap.hasError) {
-            final e = snap.error;
-            if (e is ApiException && e.unauthorized) {
-              WidgetsBinding.instance.addPostFrameCallback((_) => showError(context, e));
+      body: SafeArea(
+        bottom: false,
+        child: FutureBuilder<dynamic>(
+          future: _future,
+          builder: (context, snap) {
+            if (snap.connectionState != ConnectionState.done) return const SkeletonPage(cards: 3);
+            if (snap.hasError) {
+              final e = snap.error;
+              if (e is ApiException && e.unauthorized) {
+                WidgetsBinding.instance.addPostFrameCallback((_) => showError(context, e));
+              }
+              return ErrorState(error: e, onRetry: _reload);
             }
-            return ErrorView(message: e.toString(), onRetry: _reload);
-          }
-          final data = Map<String, dynamic>.from(snap.data as Map);
-          return RefreshIndicator(
-            onRefresh: () async => _reload(),
-            child: HomeDashboard(
-              data: data,
-              userName: _userName(),
-              busy: _busy,
-              onResume: _resume,
-              onMistakes: () => _openSession(() => Api.instance.post('/mistakes/')),
-              onGoal: () => _pickGoal(data['daily']['goal'] as int, List<int>.from(data['goal_choices'] as List)),
-              onOpenTab: widget.onOpenTab,
-            ),
-          );
-        },
+            final data = Map<String, dynamic>.from(snap.data as Map);
+            return RefreshIndicator(
+              onRefresh: () async => _reload(),
+              child: HomeDashboard(
+                data: data,
+                userName: _userName(),
+                busy: _busy,
+                onResume: _resume,
+                onMistakes: () => _openSession(() => Api.instance.post('/mistakes/')),
+                onGoal: () => _pickGoal(data['daily']['goal'] as int, List<int>.from(data['goal_choices'] as List)),
+                onOpenTab: widget.onOpenTab,
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -133,6 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 /// Bosh ekran tarkibi — faqat ma'lumotdan chiziladi (testlash uchun alohida).
+/// Yangi foydalanuvchi: "3 qadam" kartasi. Faol foydalanuvchi: maqsad, tayyorgarlik, xatolar, seriya.
 class HomeDashboard extends StatelessWidget {
   const HomeDashboard({
     super.key,
@@ -159,66 +150,91 @@ class HomeDashboard extends StatelessWidget {
     final current = data['current'] as Map?;
     final mistakes = data['mistakes_count'] as int;
     final overall = Map<String, dynamic>.from(data['overall'] as Map);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      children: [
-        Text(userName.isEmpty ? 'Salom!' : 'Salom, $userName!', style: barlow(size: 26, weight: FontWeight.w700)),
-        const SizedBox(height: 14),
-        if (current != null) ...[
-          _ResumeCard(current: current, onTap: busy ? null : () => onResume(current)),
-          const SizedBox(height: 12),
+    final streak = daily['streak'] as int;
+    final solved = overall['solved'] as int;
+    final reached = daily['reached'] == true;
+    final isNew = solved == 0 && streak == 0;
+    final showSteps = !(solved > 0 && (reached || streak > 0));
+
+    final subtitle = isNew
+        ? 'Imtihonga tayyorgarlikni bugun boshlaymiz.'
+        : (streak > 0 ? '$streak kunlik seriyani davom ettiring.' : 'Bugungi mashqqa tayyormisiz?');
+
+    final children = <Widget>[
+      Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(userName.isEmpty ? 'Salom!' : 'Salom, $userName!', style: AppText.h1),
+                const SizedBox(height: AppSpace.xs),
+                Text(subtitle, style: AppText.bodySm.c(AppColors.ink3)),
+              ],
+            ),
+          ),
+          const Logo(size: 36),
         ],
-        _GoalCard(daily: daily, onGoal: onGoal),
-        const SizedBox(height: 12),
-        _StreakCard(daily: daily),
-        const SizedBox(height: 12),
-        _MistakesCard(count: mistakes, busy: busy, onStart: onMistakes),
-        const SizedBox(height: 20),
-        Text('Boʻlimlar', style: barlow(size: 20, weight: FontWeight.w700)),
-        const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              child: _Tile(icon: Icons.grid_view_rounded, label: 'Biletlar', onTap: () => onOpenTab(1)),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _Tile(icon: Icons.timer_outlined, label: 'Imtihon', onTap: () => onOpenTab(2)),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _Tile(icon: Icons.emoji_events_rounded, label: 'Reyting', onTap: () => onOpenTab(3)),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        _Overall(percent: overall['percent'] as int, solved: overall['solved'] as int, total: overall['total'] as int),
+      ),
+      const SizedBox(height: AppSpace.xl),
+      if (current != null) ...[
+        _ResumeCard(current: current, onTap: busy ? null : () => onResume(current)),
+        const SizedBox(height: AppSpace.md),
+      ],
+      if (showSteps) ...[
+        _StartSteps(solved: solved, reached: reached || streak > 0, onStart: () => onOpenTab(1)),
+        const SizedBox(height: AppSpace.md),
+      ],
+      _GoalCard(daily: daily, onGoal: onGoal, onStart: showSteps || current != null ? null : () => onOpenTab(1)),
+      const SizedBox(height: AppSpace.md),
+      if (!isNew) ...[
+        _Overall(percent: overall['percent'] as int, solved: solved, total: overall['total'] as int),
+        const SizedBox(height: AppSpace.md),
+        if (mistakes > 0) ...[
+          _MistakesCard(count: mistakes, busy: busy, onStart: onMistakes),
+          const SizedBox(height: AppSpace.md),
+        ],
+      ],
+      _StreakCard(daily: daily),
+      const SizedBox(height: AppSpace.md),
+      _ExamCard(onOpen: () => onOpenTab(2)),
+    ];
+
+    return ListView(
+      padding: AppSpace.screenPadding,
+      children: [
+        for (var i = 0; i < children.length; i++)
+          children[i] is SizedBox ? children[i] : Appear(delay: Duration(milliseconds: 30 * i.clamp(0, 8)), child: children[i]),
       ],
     );
   }
 }
 
-/// Ko'k axborot belgisi uslubidagi panel: oq ichki hoshiya.
+/// Ko'k axborot belgisi uslubidagi panel: oq ichki hoshiya (ekranda bittadan ko'p emas).
 class _SignPanel extends StatelessWidget {
   const _SignPanel({required this.child, this.onTap});
   final Widget child;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: AppColors.primary,
-    borderRadius: BorderRadius.circular(10),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        margin: const EdgeInsets.all(5),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.white, width: 2),
-          borderRadius: BorderRadius.circular(6),
+  Widget build(BuildContext context) => Pressable(
+    enabled: onTap != null,
+    scale: .985,
+    child: Material(
+      color: AppColors.primary,
+      borderRadius: AppRadius.rMd,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AppRadius.rMd,
+        child: Container(
+          margin: const EdgeInsets.all(AppSpace.xs + 2),
+          padding: const EdgeInsets.all(AppSpace.md + 2),
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.signWhite, width: 2),
+            borderRadius: AppRadius.rSm,
+          ),
+          child: child,
         ),
-        child: child,
       ),
     ),
   );
@@ -235,33 +251,102 @@ class _ResumeCard extends StatelessWidget {
     final what = isExam
         ? 'Imtihon · ${((current['time_left'] as int? ?? 0) ~/ 60)} daqiqa qoldi'
         : (current['topic'] as String? ?? 'Xatolar ustida ishlash');
+    final answered = current['answered_count'] as int? ?? 0;
+    final total = current['total_questions'] as int? ?? 0;
     return _SignPanel(
       onTap: onTap,
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4)),
-            child: Icon(Icons.play_arrow_rounded, color: AppColors.primary, size: 30),
+          Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(color: AppColors.signWhite, borderRadius: AppRadius.rSm),
+                child: Icon(Icons.play_arrow_rounded, color: AppColors.primary, size: 30),
+              ),
+              const SizedBox(width: AppSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Davom ettirish', style: AppText.h2.c(AppColors.onPrimary)),
+                    Text(
+                      '$what · $answered / $total javob',
+                      style: AppText.bodySm.c(AppColors.onPrimary.withValues(alpha: .85)),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.arrow_forward_rounded, color: AppColors.onPrimary),
+            ],
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Davom ettirish',
-                  style: barlow(size: 20, weight: FontWeight.w700, color: Colors.white),
-                ),
-                Text(
-                  '$what · ${current['answered_count']} / ${current['total_questions']} javob',
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
-                ),
-              ],
+          const SizedBox(height: AppSpace.md),
+          AppProgressBar(
+            value: total == 0 ? 0 : answered / total,
+            height: 6,
+            color: AppColors.signWhite,
+            track: AppColors.onPrimary.withValues(alpha: .25),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Yangi foydalanuvchi uchun "3 qadam": birinchisi doim bajarilgan (goal gradient — 0% dan boshlanmaydi).
+class _StartSteps extends StatelessWidget {
+  const _StartSteps({required this.solved, required this.reached, required this.onStart});
+  final int solved;
+  final bool reached;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final steps = [
+      ('Hisob yaratildi', true),
+      ('Birinchi biletni yeching', solved > 0),
+      ('Kunlik maqsadni bajaring', reached),
+    ];
+    final done = steps.where((s) => s.$2).length;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('Tayyorgarlikni boshlang', style: AppText.h3)),
+              AppBadge('$done / ${steps.length}', color: AppColors.success),
+            ],
+          ),
+          const SizedBox(height: AppSpace.md),
+          AppProgressBar(value: done / steps.length, color: AppColors.success, height: 6),
+          const SizedBox(height: AppSpace.md),
+          for (final s in steps)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+              child: Row(
+                children: [
+                  Icon(
+                    s.$2 ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                    size: AppIcon.sm,
+                    color: s.$2 ? AppColors.success : AppColors.ink4,
+                  ),
+                  const SizedBox(width: AppSpace.md),
+                  Expanded(
+                    child: Text(
+                      s.$1,
+                      style: s.$2
+                          ? AppText.bodyMd.copyWith(color: AppColors.ink3, decoration: TextDecoration.lineThrough)
+                          : AppText.bodyMd,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const Icon(Icons.arrow_forward_rounded, color: Colors.white),
+          const SizedBox(height: AppSpace.md),
+          AppButton(label: 'Biletni tanlash', icon: Icons.arrow_forward_rounded, iconAfter: true, onPressed: onStart),
         ],
       ),
     );
@@ -269,9 +354,12 @@ class _ResumeCard extends StatelessWidget {
 }
 
 class _GoalCard extends StatelessWidget {
-  const _GoalCard({required this.daily, required this.onGoal});
+  const _GoalCard({required this.daily, required this.onGoal, this.onStart});
   final Map<String, dynamic> daily;
   final VoidCallback onGoal;
+
+  /// `null` — CTA ko'rsatilmaydi (yuqorida "3 qadam" kartasi o'z tugmasi bilan turibdi).
+  final VoidCallback? onStart;
 
   @override
   Widget build(BuildContext context) {
@@ -279,65 +367,80 @@ class _GoalCard extends StatelessWidget {
     final today = daily['today'] as int;
     final reached = daily['reached'] == true;
     final left = daily['left'] as int;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            GoalRing(
-              value: goal == 0 ? 0 : today / goal,
-              color: reached ? AppColors.success : AppColors.primary,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('$today', style: barlow(size: 30, weight: FontWeight.w700)),
-                  Text(
-                    '/ $goal',
-                    style: barlow(size: 14, weight: FontWeight.w600, color: AppColors.ink2),
-                  ),
-                ],
+    final ratio = goal == 0 ? 0.0 : today / goal;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              GoalRing(
+                size: 96,
+                stroke: 9,
+                // Halqa hech qachon butunlay bo'sh ko'rinmaydi — kichik "boshlang'ich" qadam
+                value: ratio == 0 ? .02 : ratio,
+                color: reached ? AppColors.success : AppColors.primary,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('$today', style: AppText.numLg),
+                    Text('/ $goal', style: AppText.caption.c(AppColors.ink3)),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'KUNLIK MAQSAD',
-                    style: barlow(size: 13, weight: FontWeight.w600, color: AppColors.ink2),
-                  ),
-                  const SizedBox(height: 4),
-                  if (reached)
-                    Row(
-                      children: [
-                        Icon(Icons.check_circle, color: AppColors.success, size: 20),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            'Bajarildi!',
-                            style: barlow(size: 20, weight: FontWeight.w700, color: AppColors.success),
-                          ),
+              const SizedBox(width: AppSpace.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Kunlik maqsad', style: AppText.label.c(AppColors.ink3)),
+                    const SizedBox(height: AppSpace.xs),
+                    if (reached)
+                      Row(
+                        children: [
+                          Icon(Icons.check_circle_rounded, color: AppColors.success, size: AppIcon.sm),
+                          const SizedBox(width: AppSpace.xs),
+                          Expanded(child: Text('Bajarildi!', style: AppText.h2.c(AppColors.success))),
+                        ],
+                      )
+                    else
+                      Text(
+                        today == 0 ? 'Bugun birinchi savolni yeching' : 'Yana $left ta savol qoldi',
+                        style: AppText.h3,
+                      ),
+                    const SizedBox(height: AppSpace.sm),
+                    InkWell(
+                      onTap: onGoal,
+                      borderRadius: AppRadius.rFull,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 36),
+                        padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.xs),
+                        decoration: BoxDecoration(
+                          borderRadius: AppRadius.rFull,
+                          border: Border.all(color: AppColors.lineStrong),
                         ),
-                      ],
-                    )
-                  else
-                    Text(
-                      today == 0 ? 'Bugun hali savol yechilmadi' : 'Yana $left ta savol qoldi',
-                      style: const TextStyle(fontSize: 16, height: 1.3),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.tune_rounded, size: AppIcon.xs, color: AppColors.ink2),
+                            const SizedBox(width: AppSpace.xs),
+                            Flexible(
+                              child: Text('Maqsad: $goal ta', style: AppText.label.c(AppColors.ink2), overflow: TextOverflow.ellipsis),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  const SizedBox(height: 8),
-                  TextButton.icon(
-                    onPressed: onGoal,
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 36)),
-                    icon: const Icon(Icons.tune_rounded, size: 18),
-                    label: Text('Maqsad: $goal ta'),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            ],
+          ),
+          if (!reached && onStart != null) ...[
+            const SizedBox(height: AppSpace.lg),
+            AppButton(label: 'Mashqni boshlash', icon: Icons.play_arrow_rounded, onPressed: onStart),
           ],
-        ),
+        ],
       ),
     );
   }
@@ -351,66 +454,56 @@ class _StreakCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final streak = daily['streak'] as int;
     final week = List<Map>.from(daily['week'] as List);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                _Flame(on: streak > 0),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'SERIYA',
-                        style: barlow(size: 13, weight: FontWeight.w600, color: AppColors.ink2),
-                      ),
+    return AppCard(
+      child: Column(
+        children: [
+          Row(
+            children: [
+              _Flame(on: streak > 0),
+              const SizedBox(width: AppSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Seriya', style: AppText.label.c(AppColors.ink3)),
+                    if (streak > 0)
                       Text.rich(
                         TextSpan(
                           children: [
-                            TextSpan(
-                              text: '$streak',
-                              style: barlow(size: 28, weight: FontWeight.w700),
-                            ),
-                            TextSpan(
-                              text: ' kun ketma-ket',
-                              style: TextStyle(fontSize: 16, color: AppColors.ink2),
-                            ),
+                            TextSpan(text: '$streak', style: AppText.numLg),
+                            TextSpan(text: ' kun ketma-ket', style: AppText.bodyMd.c(AppColors.ink2)),
                           ],
+                        ),
+                      )
+                    else
+                      Text('Bugun maqsadni bajarib, seriyani boshlang', style: AppText.h3),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpace.lg),
+          Row(
+            children: [
+              for (final w in week)
+                Expanded(
+                  child: Column(
+                    children: [
+                      _DayDot(day: w),
+                      const SizedBox(height: AppSpace.xs),
+                      Text(
+                        w['label'] as String,
+                        style: AppText.caption.copyWith(
+                          color: w['is_today'] == true ? AppColors.primaryText : AppColors.ink3,
+                          fontWeight: w['is_today'] == true ? FontWeight.w700 : FontWeight.w500,
                         ),
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                for (final w in week)
-                  Expanded(
-                    child: Column(
-                      children: [
-                        _DayDot(day: w),
-                        const SizedBox(height: 4),
-                        Text(
-                          w['label'] as String,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: w['is_today'] == true ? AppColors.primary : AppColors.ink2,
-                            fontWeight: w['is_today'] == true ? FontWeight.w700 : FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -426,22 +519,22 @@ class _DayDot extends StatelessWidget {
     final part = !done && (day['count'] as int) > 0;
     final isToday = day['is_today'] == true;
     return Container(
-      width: 34,
-      height: 34,
+      width: 32,
+      height: 32,
       decoration: BoxDecoration(
-        color: done ? AppColors.success : (part ? AppColors.primarySoft : AppColors.bg),
-        borderRadius: BorderRadius.circular(6),
+        color: done ? AppColors.success : (part ? AppColors.successSoft : AppColors.surface2),
+        borderRadius: AppRadius.rSm,
         border: Border.all(
           color: isToday ? AppColors.primary : (done ? AppColors.success : AppColors.line),
-          width: isToday ? 2 : 1.5,
+          width: isToday ? 2 : 1,
         ),
       ),
-      child: done ? const Icon(Icons.check_rounded, color: Colors.white, size: 20) : null,
+      child: done ? const Icon(Icons.check_rounded, color: AppColors.onPrimary, size: AppIcon.sm) : null,
     );
   }
 }
 
-/// Seriya belgisi: faol bo'lsa qizil doirada "yonib turgan" olov.
+/// Seriya belgisi: faol bo'lsa yumshoq fonda "yonib turgan" olov.
 class _Flame extends StatefulWidget {
   const _Flame({required this.on});
   final bool on;
@@ -467,15 +560,15 @@ class _FlameState extends State<_Flame> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: 52,
-    height: 52,
-    decoration: BoxDecoration(color: widget.on ? AppColors.danger : AppColors.bg, shape: BoxShape.circle),
+    width: 48,
+    height: 48,
+    decoration: BoxDecoration(color: widget.on ? AppColors.dangerSoft : AppColors.surface2, borderRadius: AppRadius.rMd),
     child: ScaleTransition(
       scale: Tween(begin: 1.0, end: 1.12).animate(CurvedAnimation(parent: _c, curve: Curves.easeInOut)),
       child: Icon(
-        Icons.local_fire_department_rounded,
-        size: 30,
-        color: widget.on ? Colors.white : AppColors.ink2.withValues(alpha: .5),
+        widget.on ? Icons.local_fire_department_rounded : Icons.local_fire_department_outlined,
+        size: 28,
+        color: widget.on ? AppColors.danger : AppColors.ink4,
       ),
     ),
   );
@@ -488,98 +581,66 @@ class _MistakesCard extends StatelessWidget {
   final VoidCallback onStart;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  color: count > 0 ? AppColors.danger : AppColors.successSoft,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  count > 0 ? Icons.gps_fixed_rounded : Icons.done_all_rounded,
-                  color: count > 0 ? Colors.white : AppColors.success,
-                  size: 28,
-                ),
+  Widget build(BuildContext context) => AppCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            IconTile(icon: Icons.replay_rounded, color: AppColors.danger, background: AppColors.dangerSoft, size: 48),
+            const SizedBox(width: AppSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Xatolarim', style: AppText.label.c(AppColors.ink3)),
+                  Text('$count ta savol', style: AppText.numMd),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'XATOLARIM',
-                      style: barlow(size: 13, weight: FontWeight.w600, color: AppColors.ink2),
-                    ),
-                    Text(count > 0 ? '$count ta savol' : 'Xato yoʻq', style: barlow(size: 22, weight: FontWeight.w700)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            count > 0
-                ? 'Har birini 2 marta ketma-ket toʻgʻri yeching — roʻyxatdan chiqadi.'
-                : 'Biletlarni yechganingizda xato qilingan savollar shu yerga yigʻiladi.',
-            style: TextStyle(color: AppColors.ink2, height: 1.35),
-          ),
-          if (count > 0) ...[
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: busy ? null : onStart,
-              icon: const Icon(Icons.bolt_rounded),
-              label: const Text('Xatolar ustida ishlash'),
             ),
           ],
-        ],
-      ),
+        ),
+        const SizedBox(height: AppSpace.sm),
+        Text(
+          'Har birini 2 marta ketma-ket toʻgʻri yeching — roʻyxatdan chiqadi.',
+          style: AppText.bodySm.c(AppColors.ink3),
+        ),
+        const SizedBox(height: AppSpace.md),
+        AppButton(
+          label: 'Xatolar ustida ishlash',
+          kind: ButtonKind.secondary,
+          icon: Icons.bolt_rounded,
+          loading: busy,
+          onPressed: onStart,
+        ),
+      ],
     ),
   );
 }
 
-class _Tile extends StatelessWidget {
-  const _Tile({required this.icon, required this.label, required this.onTap});
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
+class _ExamCard extends StatelessWidget {
+  const _ExamCard({required this.onOpen});
+  final VoidCallback onOpen;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: AppColors.surface,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(10),
-      side: BorderSide(color: AppColors.line),
-    ),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
-        child: Column(
-          children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(6)),
-              child: Icon(icon, color: Colors.white),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              label,
-              style: barlow(size: 15, weight: FontWeight.w600),
-              textAlign: TextAlign.center,
-            ),
-          ],
+  Widget build(BuildContext context) => AppCard(
+    onTap: onOpen,
+    child: Row(
+      children: [
+        IconTile(icon: Icons.timer_outlined, color: AppColors.violet, background: AppColors.violetSoft, size: 48),
+        const SizedBox(width: AppSpace.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Imtihonni sinab koʻring', style: AppText.h3),
+              const SizedBox(height: 2),
+              Text('Haqiqiy sharoit: taymer va tasodifiy savollar', style: AppText.bodySm.c(AppColors.ink3)),
+            ],
+          ),
         ),
-      ),
+        Icon(Icons.chevron_right_rounded, color: AppColors.ink4),
+      ],
     ),
   );
 }
@@ -589,35 +650,22 @@ class _Overall extends StatelessWidget {
   final int percent, solved, total;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Row(
-        children: [
-          const Expanded(child: Text('Umumiy tayyorgarlik', style: TextStyle(fontSize: 15))),
-          Text('$percent%', style: barlow(size: 18, weight: FontWeight.w700)),
-        ],
-      ),
-      const SizedBox(height: 6),
-      ClipRRect(
-        borderRadius: BorderRadius.circular(4),
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: percent / 100),
-          duration: const Duration(milliseconds: 900),
-          curve: Curves.easeOutCubic,
-          builder: (context, v, _) => LinearProgressIndicator(
-            value: v,
-            minHeight: 8,
-            backgroundColor: AppColors.line,
-            color: AppColors.primary,
-          ),
+  Widget build(BuildContext context) => AppCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(child: Text('Imtihonga tayyorgarlik', style: AppText.label.c(AppColors.ink3))),
+            Text('$percent%', style: AppText.numMd),
+          ],
         ),
-      ),
-      const SizedBox(height: 6),
-      Text(
-        '$solved / $total savol mashqda toʻgʻri yechilgan',
-        style: TextStyle(color: AppColors.ink2, fontSize: 13),
-      ),
-    ],
+        const SizedBox(height: AppSpace.sm),
+        AppProgressBar(value: percent == 0 ? .02 : percent / 100, color: percent >= 90 ? AppColors.success : AppColors.primary),
+        const SizedBox(height: AppSpace.sm),
+        Text('$solved / $total savol mashqda toʻgʻri yechilgan', style: AppText.caption.c(AppColors.ink3)),
+      ],
+    ),
   );
 }

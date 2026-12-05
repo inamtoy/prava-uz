@@ -54,7 +54,7 @@ void main() {
     expect(find.text('2 / 2'), findsOneWidget);
     expect(find.text('Savol 2'), findsOneWidget);
 
-    await tester.tap(find.text('‹ Oldingi'));
+    await tester.tap(find.byTooltip('Oldingi savol'));
     await tester.pump();
     expect(find.text('Savol 1'), findsOneWidget);
     expect(find.text('Notoʻgʻri'), findsOneWidget);
@@ -130,7 +130,11 @@ void main() {
     expect(find.text('Yana 8 ta savol qoldi'), findsOneWidget);
     expect(find.text('5 ta savol'), findsOneWidget);
     expect(find.textContaining('7-bilet · 4 / 15 javob'), findsOneWidget);
+    // Seriya kartasi ekranning pastrog'ida — ListView uni ko'ringanda quradi
+    await tester.dragUntilVisible(find.text('3 kun ketma-ket', findRichText: true), find.byType(ListView), const Offset(0, -200));
     expect(find.text('3 kun ketma-ket', findRichText: true), findsOneWidget); // seriya
+    await tester.drag(find.byType(ListView), const Offset(0, 2000)); // tepaga qaytish
+    await tester.pump(const Duration(seconds: 1));
 
     await tester.tap(find.text('Davom ettirish'));
     expect(resumed?['id'], 9);
@@ -138,9 +142,9 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Xatolar ustida ishlash'));
     expect(mistakesTapped, 1);
-    await tester.ensureVisible(find.text('Imtihon'));
+    await tester.ensureVisible(find.text('Imtihonni sinab koʻring'));
     await tester.pump();
-    await tester.tap(find.text('Imtihon'));
+    await tester.tap(find.text('Imtihonni sinab koʻring'));
     expect(openedTab, 2);
   });
 

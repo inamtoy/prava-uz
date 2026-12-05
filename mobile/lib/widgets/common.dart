@@ -17,26 +17,27 @@ class Logo extends StatelessWidget {
 
 /// Cheklov belgisi: oq doira, qalin qizil halqa, ichida raqam (20 savol, 25 daqiqa, 2 xato).
 class LimitSign extends StatelessWidget {
-  const LimitSign({super.key, required this.value, required this.label});
+  const LimitSign({super.key, required this.value, required this.label, this.size = 72});
   final String value;
   final String label;
+  final double size;
 
   @override
   Widget build(BuildContext context) => Column(
         children: [
           Container(
-            width: 72,
-            height: 72,
+            width: size,
+            height: size,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.signWhite,
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.danger, width: 8),
+              border: Border.all(color: AppColors.danger, width: size / 9),
             ),
-            child: Text(value, style: barlow(size: 24, weight: FontWeight.w700, color: AppColors.signInk)),
+            child: Text(value, style: AppText.numMd.c(AppColors.signInk)),
           ),
-          const SizedBox(height: 6),
-          Text(label, style: TextStyle(color: AppColors.ink2, fontSize: 14)),
+          const SizedBox(height: AppSpace.sm),
+          Text(label, style: AppText.label.c(AppColors.ink2)),
         ],
       );
 }
@@ -52,27 +53,6 @@ void showError(BuildContext context, Object error) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(error.toString())));
-}
-
-/// Xato yoki bo'sh holat uchun markazdagi blok + "Qayta urinish".
-class ErrorView extends StatelessWidget {
-  const ErrorView({super.key, required this.message, required this.onRetry});
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.wifi_off_rounded, size: 48, color: AppColors.ink2),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            OutlinedButton(onPressed: onRetry, child: const Text('Qayta urinish')),
-          ]),
-        ),
-      );
 }
 
 Future<void> startPractice(BuildContext context, String slug) async {

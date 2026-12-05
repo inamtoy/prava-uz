@@ -84,8 +84,8 @@ class _Piece {
       color = _colors[r.nextInt(_colors.length)];
   final double x, delay, speed, drift, spin, size;
   final Color color;
-  // "Yo'l belgisi" palitrasi: ko'k, yashil, qizil, och ko'k (sariq — faqat ogohlantirish uchun)
-  static List<Color> get _colors => [AppColors.primary, AppColors.success, AppColors.danger, Color(0xFF6FA2D6)];
+  // "Yo'l belgisi" palitrasi + yumshoq accentlar (sariq — faqat ogohlantirish uchun)
+  static List<Color> get _colors => [AppColors.primary, AppColors.success, AppColors.danger, AppColors.teal, AppColors.violet];
 }
 
 class _ConfettiState extends State<Confetti> with SingleTickerProviderStateMixin {

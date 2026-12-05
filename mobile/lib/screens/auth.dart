@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../api.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/ui.dart';
 import 'home_shell.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -19,6 +20,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _error;
 
   Future<void> _submit() async {
+    if (_busy) return;
     if (_login.text.trim().isEmpty || _password.text.isEmpty) {
       setState(() => _error = 'Login va parolni kiriting.');
       return;
@@ -39,51 +41,63 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   @override
+  void dispose() {
+    _login.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
-          children: [
-            const Center(child: Logo(size: 64)),
-            const SizedBox(height: 16),
-            Center(child: Text('Prava Quiz', style: barlow(size: 30, weight: FontWeight.w700))),
-            const SizedBox(height: 4),
-            Center(
-              child: Text('Haydovchilik imtihoniga tayyorlaning', style: TextStyle(color: AppColors.ink2)),
-            ),
-            const SizedBox(height: 32),
-            TextField(
-              controller: _login,
-              decoration: const InputDecoration(labelText: 'Login yoki email'),
-              keyboardType: TextInputType.emailAddress,
-              autocorrect: false,
-              textInputAction: TextInputAction.next,
-            ),
-            const SizedBox(height: 14),
-            TextField(
-              controller: _password,
-              decoration: const InputDecoration(labelText: 'Parol'),
-              obscureText: true,
-              onSubmitted: (_) => _submit(),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 12),
-              Text(_error!, style: TextStyle(color: AppColors.danger)),
+        child: AutofillGroup(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.x4, AppSpace.xl, AppSpace.xl),
+            children: [
+              const Center(child: Logo(size: 72)),
+              const SizedBox(height: AppSpace.xl),
+              Text('Prava Quiz', style: AppText.h1, textAlign: TextAlign.center),
+              const SizedBox(height: AppSpace.xs),
+              Text(
+                'Haydovchilik imtihoniga tayyorlaning — biletlar, imtihon va xatolar tahlili bir joyda.',
+                style: AppText.bodyMd.c(AppColors.ink3),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppSpace.xxl),
+              TextField(
+                controller: _login,
+                decoration: const InputDecoration(labelText: 'Login yoki email', prefixIcon: Icon(Icons.person_outline_rounded)),
+                keyboardType: TextInputType.emailAddress,
+                autocorrect: false,
+                autofillHints: const [AutofillHints.username, AutofillHints.email],
+                textInputAction: TextInputAction.next,
+              ),
+              const SizedBox(height: AppSpace.md),
+              PasswordField(
+                controller: _password,
+                label: 'Parol',
+                autofillHints: const [AutofillHints.password],
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _submit(),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: AppSpace.md),
+                FormErrorBanner(_error!),
+              ],
+              const SizedBox(height: AppSpace.xl),
+              AppButton(label: 'Kirish', loading: _busy, onPressed: _submit),
+              const SizedBox(height: AppSpace.lg),
+              Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Text('Hisobingiz yoʻqmi?', style: AppText.bodySm.c(AppColors.ink3)),
+                AppButton(
+                  label: 'Roʻyxatdan oʻtish',
+                  kind: ButtonKind.text,
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RegisterScreen())),
+                ),
+              ]),
             ],
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: _busy ? null : _submit,
-              child: _busy
-                  ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                  : const Text('Kirish'),
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RegisterScreen())),
-              child: const Text('Roʻyxatdan oʻtish'),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -106,6 +120,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _busy = false;
 
   Future<void> _submit() async {
+    if (_busy) return;
     setState(() {
       _busy = true;
       _errors = {};
@@ -126,14 +141,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
   }
 
-  Widget _field(String key, String label, {bool obscure = false, TextInputType? type}) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
+  @override
+  void dispose() {
+    for (final c in _c.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Widget _field(String key, String label, {required IconData icon, TextInputType? type, String? helper, Iterable<String>? hints}) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: AppSpace.md),
         child: TextField(
           controller: _c[key],
-          obscureText: obscure,
           keyboardType: type,
           autocorrect: false,
-          decoration: InputDecoration(labelText: label, errorText: _errors[key]),
+          autofillHints: hints,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(labelText: label, errorText: _errors[key], helperText: helper, prefixIcon: Icon(icon)),
         ),
       );
 
@@ -142,25 +167,49 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Roʻyxatdan oʻtish')),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            _field('first_name', 'Ismingiz'),
-            _field('username', 'Foydalanuvchi nomi (login)'),
-            _field('email', 'Email', type: TextInputType.emailAddress),
-            _field('password', 'Parol', obscure: true),
-            _field('password2', 'Parolni takrorlang', obscure: true),
-            if (_error != null) ...[
-              Text(_error!, style: TextStyle(color: AppColors.danger)),
-              const SizedBox(height: 12),
+        child: AutofillGroup(
+          child: ListView(
+            padding: AppSpace.screenPadding.copyWith(left: AppSpace.xl, right: AppSpace.xl),
+            children: [
+              Text('Bepul hisob oching', style: AppText.h2),
+              const SizedBox(height: AppSpace.xs),
+              Text('Natijalaringiz, xatolaringiz va seriyangiz saqlanib boradi.', style: AppText.bodySm.c(AppColors.ink3)),
+              const SizedBox(height: AppSpace.xl),
+              _field('first_name', 'Ismingiz', icon: Icons.badge_outlined, hints: const [AutofillHints.givenName]),
+              _field(
+                'username',
+                'Login',
+                icon: Icons.person_outline_rounded,
+                helper: 'Kirishda ishlatiladi, keyin oʻzgartirilmaydi',
+                hints: const [AutofillHints.newUsername],
+              ),
+              _field('email', 'Email', icon: Icons.alternate_email_rounded, type: TextInputType.emailAddress, hints: const [AutofillHints.email]),
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.md),
+                child: PasswordField(
+                  controller: _c['password']!,
+                  label: 'Parol',
+                  errorText: _errors['password'],
+                  helperText: 'Kamida 8 ta belgi, faqat raqamlardan iborat boʻlmasin',
+                  autofillHints: const [AutofillHints.newPassword],
+                  textInputAction: TextInputAction.next,
+                ),
+              ),
+              PasswordField(
+                controller: _c['password2']!,
+                label: 'Parolni takrorlang',
+                errorText: _errors['password2'],
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _submit(),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: AppSpace.md),
+                FormErrorBanner(_error!),
+              ],
+              const SizedBox(height: AppSpace.xl),
+              AppButton(label: 'Hisob yaratish', loading: _busy, onPressed: _submit),
             ],
-            FilledButton(
-              onPressed: _busy ? null : _submit,
-              child: _busy
-                  ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                  : const Text('Roʻyxatdan oʻtish'),
-            ),
-          ],
+          ),
         ),
       ),
     );

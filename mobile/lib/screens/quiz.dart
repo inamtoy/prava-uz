@@ -8,6 +8,7 @@ import '../settings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/motion.dart';
+import '../widgets/ui.dart';
 import 'result.dart';
 
 /// Mashq va imtihon uchun umumiy test ekrani.
@@ -33,6 +34,7 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _finishing = false;
   int _shake = 0; // xato javobda karta silkinadi
   final _navScroll = ScrollController();
+  final _bodyScroll = ScrollController();
 
   @override
   void initState() {
@@ -51,6 +53,7 @@ class _QuizScreenState extends State<QuizScreen> {
   void dispose() {
     _timer?.cancel();
     _navScroll.dispose();
+    _bodyScroll.dispose();
     super.dispose();
   }
 
@@ -62,11 +65,21 @@ class _QuizScreenState extends State<QuizScreen> {
     setState(() => _index = i);
     if (_navScroll.hasClients) {
       _navScroll.animateTo(
-        (i * 46.0 - 120).clamp(0, _navScroll.position.maxScrollExtent),
+        (i * 48.0 - 120).clamp(0, _navScroll.position.maxScrollExtent),
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOut,
       );
     }
+  }
+
+  /// Javobdan keyin izoh ko'rinmay qolsa (kichik ekran, rasm) — unga yumshoq aylantiramiz.
+  void _revealFeedback() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_bodyScroll.hasClients) return;
+      final max = _bodyScroll.position.maxScrollExtent;
+      if (max <= _bodyScroll.offset) return;
+      _bodyScroll.animateTo(max, duration: AppMotion.slow, curve: AppMotion.curve);
+    });
   }
 
   Future<void> _answer(Map<String, dynamic> item, int answerId) async {
@@ -88,6 +101,7 @@ class _QuizScreenState extends State<QuizScreen> {
         if (r['is_correct'] != true) _shake++;
       });
       answerHaptic(r['is_correct'] == true);
+      _revealFeedback();
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.expired) {
@@ -106,20 +120,25 @@ class _QuizScreenState extends State<QuizScreen> {
     if (_finishing) return;
     if (!auto) {
       final unanswered = _items.length - _answered;
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(_isExam ? 'Imtihonni yakunlaysizmi?' : 'Mashqni yakunlaysizmi?'),
-          content: Text(unanswered > 0
-              ? 'Javob berilmagan savollar: $unanswered ta.${_isExam ? ' Ular xato hisoblanadi.' : ''}'
-              : 'Barcha savollarga javob berdingiz.'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Davom etish')),
-            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Yakunlash')),
-          ],
-        ),
+      final ok = await showConfirmSheet(
+        context,
+        title: _isExam ? 'Imtihonni yakunlaysizmi?' : 'Mashqni yakunlaysizmi?',
+        message: unanswered > 0
+            ? 'Javob berilmagan savollar: $unanswered ta.${_isExam ? ' Ular xato hisoblanadi.' : ''}'
+            : 'Barcha savollarga javob berdingiz.',
+        content: Row(children: [
+          Expanded(child: _MiniStat(value: '$_answered', label: 'javob berildi', color: AppColors.ink)),
+          const SizedBox(width: AppSpace.sm),
+          Expanded(child: _MiniStat(value: '$_correct', label: 'toʻgʻri', color: AppColors.success)),
+          const SizedBox(width: AppSpace.sm),
+          Expanded(
+            child: _MiniStat(value: '$unanswered', label: 'javobsiz', color: unanswered > 0 ? AppColors.warningText : AppColors.ink3),
+          ),
+        ]),
+        confirmLabel: 'Yakunlash',
+        cancelLabel: 'Davom etish',
       );
-      if (ok != true) return;
+      if (!ok) return;
     }
     _finishing = true;
     _timer?.cancel();
@@ -149,26 +168,19 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Future<bool> _confirmLeave() async {
     if (!_isExam) return true;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Imtihondan chiqasizmi?'),
-        content: const Text('Vaqt toʻxtamaydi. Imtihonni keyin “Imtihon” boʻlimidan davom ettirishingiz mumkin.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Qolish')),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Chiqish')),
-        ],
-      ),
+    return showConfirmSheet(
+      context,
+      title: 'Imtihondan chiqasizmi?',
+      message: 'Vaqt toʻxtamaydi. Imtihonni keyin “Imtihon” boʻlimidan davom ettirishingiz mumkin.',
+      confirmLabel: 'Chiqish',
+      cancelLabel: 'Qolish',
+      destructive: true,
     );
-    return ok == true;
   }
 
   @override
   Widget build(BuildContext context) {
     final item = _items[_index];
-    final timerColor = _timeLeft <= 60
-        ? AppColors.danger
-        : (_timeLeft <= 300 ? AppColors.warning : AppColors.ink);
     return PopScope(
       canPop: !_isExam,
       onPopInvokedWithResult: (didPop, _) async {
@@ -176,43 +188,47 @@ class _QuizScreenState extends State<QuizScreen> {
         if (await _confirmLeave() && context.mounted) Navigator.of(context).pop();
       },
       child: Scaffold(
+        backgroundColor: AppColors.surface,
         appBar: AppBar(
-          title: Text('${_index + 1} / ${_items.length}'),
+          backgroundColor: AppColors.surface,
+          title: Text('${_index + 1} / ${_items.length}', style: AppText.numSm),
           actions: [
             if (_isExam)
-              Padding(
-                padding: const EdgeInsets.only(right: 4),
-                child: Row(children: [
-                  Icon(Icons.timer_outlined, color: timerColor, size: 20),
-                  const SizedBox(width: 4),
-                  Text(formatSeconds(_timeLeft), style: barlow(size: 20, weight: FontWeight.w700, color: timerColor)),
-                ]),
-              )
+              _TimerPill(seconds: _timeLeft)
             else
-              Center(
-                child: Text('$_correct / $_answered toʻgʻri',
-                    style: TextStyle(color: AppColors.ink2, fontSize: 14)),
+              Semantics(
+                label: '$_answered tadan $_correct ta toʻgʻri',
+                child: AppBadge('$_correct / $_answered', color: AppColors.success, icon: Icons.check_rounded),
               ),
+            const SizedBox(width: AppSpace.xs),
             TextButton(onPressed: _finishing ? null : () => _finish(), child: const Text('Yakunlash')),
+            const SizedBox(width: AppSpace.xs),
           ],
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(3),
+            child: AppProgressBar(value: _answered / _items.length, height: 3, track: AppColors.line),
+          ),
         ),
         body: Column(children: [
           _NavMap(items: _items, current: _index, controller: _navScroll, onTap: _go),
-          const Divider(height: 1),
           Expanded(
-            child: ListView(
-              key: ValueKey(_index),
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-              children: [
-                Shake(
-                  trigger: _shake,
-                  child: _QuestionCard(
-                    item: item,
-                    sending: _sending == item['question_id'],
-                    onAnswer: (id) => _answer(item, id),
+            child: ColoredBox(
+              color: AppColors.bg,
+              child: ListView(
+                key: ValueKey(_index),
+                controller: _bodyScroll,
+                padding: const EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.lg, AppSpace.screen, AppSpace.xl),
+                children: [
+                  Shake(
+                    trigger: _shake,
+                    child: _QuestionCard(
+                      item: item,
+                      sending: _sending == item['question_id'],
+                      onAnswer: (id) => _answer(item, id),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           _BottomBar(
@@ -230,6 +246,55 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 }
 
+/// Taymer: 5 daqiqadan kam — ogohlantirish, 1 daqiqadan kam — qizil va yumshoq "puls".
+class _TimerPill extends StatelessWidget {
+  const _TimerPill({required this.seconds});
+  final int seconds;
+
+  @override
+  Widget build(BuildContext context) {
+    final critical = seconds <= 60;
+    final warn = seconds <= 300;
+    final (fg, bg) = critical
+        ? (AppColors.danger, AppColors.dangerSoft)
+        : warn
+            ? (AppColors.warningText, AppColors.warningSoft)
+            : (AppColors.ink, AppColors.surface2);
+    return AnimatedScale(
+      scale: critical && seconds.isEven && AppSettings.motionOn(context) ? 1.06 : 1,
+      duration: AppMotion.normal,
+      curve: AppMotion.curve,
+      child: AnimatedContainer(
+        duration: AppMotion.normal,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.xs + 2),
+        decoration: BoxDecoration(color: bg, borderRadius: AppRadius.rFull),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(critical ? Icons.alarm_rounded : Icons.timer_outlined, color: fg, size: AppIcon.sm),
+          const SizedBox(width: AppSpace.xs),
+          Text(formatSeconds(seconds), style: AppText.numSm.c(fg)),
+        ]),
+      ),
+    );
+  }
+}
+
+class _MiniStat extends StatelessWidget {
+  const _MiniStat({required this.value, required this.label, required this.color});
+  final String value;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(vertical: AppSpace.md),
+        decoration: BoxDecoration(color: AppColors.surface2, borderRadius: AppRadius.rMd),
+        child: Column(children: [
+          Text(value, style: AppText.numMd.c(color)),
+          Text(label, style: AppText.caption.c(AppColors.ink3)),
+        ]),
+      );
+}
+
 class _NavMap extends StatelessWidget {
   const _NavMap({required this.items, required this.current, required this.controller, required this.onTap});
   final List<Map<String, dynamic>> items;
@@ -239,34 +304,47 @@ class _NavMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        color: AppColors.surface,
-        height: 58,
+        decoration: BoxDecoration(color: AppColors.surface, border: Border(bottom: BorderSide(color: AppColors.line))),
+        height: 60,
         child: ListView.separated(
           controller: controller,
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.sm),
           itemCount: items.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 6),
+          separatorBuilder: (_, __) => const SizedBox(width: AppSpace.sm),
           itemBuilder: (context, i) {
             final it = items[i];
             final answered = it['answered'] == true;
-            final bg = !answered ? AppColors.bg : (it['is_correct'] == true ? AppColors.success : AppColors.danger);
-            return InkWell(
-              onTap: () => onTap(i),
-              borderRadius: BorderRadius.circular(6),
-              child: Container(
-                width: 40,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: BorderRadius.circular(6),
-                  border: Border.all(
-                    color: i == current ? AppColors.primary : (answered ? bg : AppColors.line),
-                    width: i == current ? 2.5 : 1.5,
+            final isCurrent = i == current;
+            final ok = it['is_correct'] == true;
+            final bg = answered ? (ok ? AppColors.success : AppColors.danger) : (isCurrent ? AppColors.primarySoft : AppColors.surface);
+            return Semantics(
+              button: true,
+              selected: isCurrent,
+              label: '${i + 1}-savol${answered ? (ok ? ', toʻgʻri' : ', xato') : ''}',
+              child: InkWell(
+                onTap: () => onTap(i),
+                borderRadius: AppRadius.rSm,
+                child: AnimatedContainer(
+                  duration: AppMotion.fast,
+                  curve: AppMotion.curve,
+                  width: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: AppRadius.rSm,
+                    border: Border.all(
+                      color: isCurrent ? AppColors.primary : (answered ? bg : AppColors.lineStrong),
+                      width: isCurrent ? 2 : 1,
+                    ),
+                  ),
+                  child: Text(
+                    '${i + 1}',
+                    style: AppText.numXs.copyWith(
+                      color: answered ? AppColors.onPrimary : (isCurrent ? AppColors.primaryText : AppColors.ink2),
+                    ),
                   ),
                 ),
-                child: Text('${i + 1}',
-                    style: barlow(size: 16, weight: FontWeight.w600, color: answered ? Colors.white : AppColors.ink)),
               ),
             );
           },
@@ -280,6 +358,15 @@ class _QuestionCard extends StatelessWidget {
   final bool sending;
   final ValueChanged<int> onAnswer;
 
+  void _zoom(BuildContext context, String url) => showDialog<void>(
+        context: context,
+        barrierColor: AppColors.scrimStrong,
+        builder: (ctx) => GestureDetector(
+          onTap: () => Navigator.pop(ctx),
+          child: InteractiveViewer(maxScale: 4, child: Center(child: Image.network(url))),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final answered = item['answered'] == true;
@@ -287,27 +374,49 @@ class _QuestionCard extends StatelessWidget {
     final correct = item['correct_answer_id'];
     final answers = item['answers'] as List;
     final explanation = (item['explanation'] as String?) ?? '';
+    final isOk = item['is_correct'] == true;
+    final image = item['image'] as String?;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (item['image'] != null) ...[
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.network(
-            item['image'] as String,
-            fit: BoxFit.contain,
-            loadingBuilder: (c, child, p) =>
-                p == null ? child : const AspectRatio(aspectRatio: 4 / 3, child: Center(child: CircularProgressIndicator())),
-            errorBuilder: (c, e, s) => Container(
-              height: 120,
-              color: AppColors.line,
-              alignment: Alignment.center,
-              child: Text('Rasm yuklanmadi', style: TextStyle(color: AppColors.ink2)),
-            ),
+      if (image != null) ...[
+        GestureDetector(
+          onTap: () => _zoom(context, image),
+          child: Container(
+            decoration: BoxDecoration(color: AppColors.surface, borderRadius: AppRadius.rMd, border: Border.all(color: AppColors.line)),
+            clipBehavior: Clip.antiAlias,
+            child: Stack(children: [
+              Image.network(
+                image,
+                fit: BoxFit.contain,
+                width: double.infinity,
+                loadingBuilder: (c, child, p) =>
+                    p == null ? child : const AspectRatio(aspectRatio: 4 / 3, child: Skeleton(radius: 0)),
+                errorBuilder: (c, e, s) => Container(
+                  height: 120,
+                  color: AppColors.surface2,
+                  alignment: Alignment.center,
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(Icons.broken_image_outlined, color: AppColors.ink4),
+                    const SizedBox(height: AppSpace.xs),
+                    Text('Rasm yuklanmadi', style: AppText.bodySm.c(AppColors.ink3)),
+                  ]),
+                ),
+              ),
+              Positioned(
+                right: AppSpace.sm,
+                bottom: AppSpace.sm,
+                child: Container(
+                  padding: const EdgeInsets.all(AppSpace.xs),
+                  decoration: BoxDecoration(color: AppColors.scrim, borderRadius: AppRadius.rSm),
+                  child: const Icon(Icons.zoom_in_rounded, color: AppColors.onPrimary, size: AppIcon.sm),
+                ),
+              ),
+            ]),
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpace.lg),
       ],
-      Text(item['text'] as String, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600, height: 1.35)),
-      const SizedBox(height: 16),
+      Text(item['text'] as String, style: AppText.bodyLg.w(FontWeight.w600)),
+      const SizedBox(height: AppSpace.lg),
       for (var n = 0; n < answers.length; n++) ...[
         _AnswerButton(
           number: n + 1,
@@ -319,33 +428,32 @@ class _QuestionCard extends StatelessWidget {
                   : (answers[n]['id'] == selected ? _AnswerState.wrong : _AnswerState.dim),
           onTap: answered || sending ? null : () => onAnswer(answers[n]['id'] as int),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AppSpace.sm),
       ],
-      if (sending) const LinearProgressIndicator(),
+      if (sending) const Padding(padding: EdgeInsets.only(top: AppSpace.xs), child: AppProgressBar(value: 1, height: 3)),
       if (answered) ...[
-        const SizedBox(height: 6),
-        _Appear(
+        const SizedBox(height: AppSpace.sm),
+        Appear(
           child: Container(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(AppSpace.lg),
             decoration: BoxDecoration(
-              color: item['is_correct'] == true ? AppColors.successSoft : AppColors.dangerSoft,
-              borderRadius: BorderRadius.circular(8),
+              color: isOk ? AppColors.successSoft : AppColors.dangerSoft,
+              borderRadius: AppRadius.rMd,
             ),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(
-                item['is_correct'] == true ? 'Toʻgʻri!' : 'Notoʻgʻri',
-                style: barlow(
-                  size: 18,
-                  weight: FontWeight.w700,
-                  color: item['is_correct'] == true ? AppColors.success : AppColors.danger,
-                ),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(isOk ? Icons.check_circle_rounded : Icons.cancel_rounded, color: isOk ? AppColors.success : AppColors.danger),
+              const SizedBox(width: AppSpace.md),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(isOk ? 'Toʻgʻri!' : 'Notoʻgʻri', style: AppText.h3.c(isOk ? AppColors.success : AppColors.danger)),
+                  if (explanation.isNotEmpty) ...[
+                    const SizedBox(height: AppSpace.xs),
+                    Text(explanation, style: AppText.bodyMd.c(AppColors.ink2)),
+                  ],
+                ]),
               ),
-              if (explanation.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(explanation, style: const TextStyle(fontSize: 16, height: 1.4)),
-              ],
             ]),
-            ),
+          ),
         ),
       ],
     ]);
@@ -363,71 +471,67 @@ class _AnswerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (bg, border, badge) = switch (state) {
-      _AnswerState.correct => (AppColors.successSoft, AppColors.success, AppColors.success),
-      _AnswerState.wrong => (AppColors.dangerSoft, AppColors.danger, AppColors.danger),
-      _AnswerState.dim => (AppColors.surface, AppColors.line, AppColors.ink2),
-      _AnswerState.idle => (AppColors.surface, AppColors.line, AppColors.primary),
+    final (bg, border, badgeBg, badgeFg) = switch (state) {
+      _AnswerState.correct => (AppColors.successSoft, AppColors.success, AppColors.success, AppColors.onPrimary),
+      _AnswerState.wrong => (AppColors.dangerSoft, AppColors.danger, AppColors.danger, AppColors.onPrimary),
+      _AnswerState.dim => (AppColors.surface, AppColors.line, AppColors.surface2, AppColors.ink3),
+      _AnswerState.idle => (AppColors.surface, AppColors.lineStrong, AppColors.surface2, AppColors.ink2),
     };
+    final strong = state == _AnswerState.correct || state == _AnswerState.wrong;
     // To'g'ri javob belgilanganda tugma bir marta "chaqnaydi" (kattalashib qaytadi)
     final pop = state == _AnswerState.correct && AppSettings.motionOn(context) ? 1.0 : 0.0;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: pop, end: pop),
-      duration: const Duration(milliseconds: 450),
-      curve: Curves.easeOut,
-      builder: (context, t, child) => Transform.scale(scale: 1 + .035 * math.sin(math.pi * t), child: child),
-      child: Material(
-        color: bg,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-          side: BorderSide(color: border, width: state == _AnswerState.idle || state == _AnswerState.dim ? 1.5 : 2),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(8),
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              child: Row(children: [
-                Container(
-                  width: 34,
-                  height: 34,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: badge, borderRadius: BorderRadius.circular(6)),
-                  child: Text('F$number', style: barlow(size: 14, weight: FontWeight.w700, color: Colors.white)),
+    return AnimatedOpacity(
+      opacity: state == _AnswerState.dim ? .55 : 1,
+      duration: AppMotion.normal,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: pop, end: pop),
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOut,
+        builder: (context, t, child) => Transform.scale(scale: 1 + .03 * math.sin(math.pi * t), child: child),
+        child: Pressable(
+          enabled: onTap != null,
+          scale: .985,
+          child: Material(
+            color: bg,
+            shape: RoundedRectangleBorder(
+              borderRadius: AppRadius.rMd,
+              side: BorderSide(color: border, width: strong ? 2 : 1),
+            ),
+            child: InkWell(
+              borderRadius: AppRadius.rMd,
+              onTap: onTap,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.md),
+                  child: Row(children: [
+                    AnimatedContainer(
+                      duration: AppMotion.fast,
+                      width: 36,
+                      height: 36,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: badgeBg, borderRadius: AppRadius.rSm),
+                      child: Text('F$number', style: AppText.numXs.c(badgeFg)),
+                    ),
+                    const SizedBox(width: AppSpace.md),
+                    Expanded(child: Text(text, style: AppText.bodyMd)),
+                    if (state == _AnswerState.correct) ...[
+                      const SizedBox(width: AppSpace.sm),
+                      Icon(Icons.check_circle_rounded, color: AppColors.success),
+                    ],
+                    if (state == _AnswerState.wrong) ...[
+                      const SizedBox(width: AppSpace.sm),
+                      Icon(Icons.cancel_rounded, color: AppColors.danger),
+                    ],
+                  ]),
                 ),
-                const SizedBox(width: 12),
-                Expanded(child: Text(text, style: const TextStyle(fontSize: 16, height: 1.3))),
-                if (state == _AnswerState.correct) Icon(Icons.check_circle, color: AppColors.success),
-                if (state == _AnswerState.wrong) Icon(Icons.cancel, color: AppColors.danger),
-              ]),
+              ),
             ),
           ),
         ),
       ),
     );
   }
-}
-
-/// Izoh bloki paydo bo'lganda yumshoq ko'tarilib chiqadi.
-class _Appear extends StatelessWidget {
-  const _Appear({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => !AppSettings.motionOn(context)
-      ? child
-      : TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: const Duration(milliseconds: 260),
-        curve: Curves.easeOut,
-        builder: (context, t, child) => Opacity(
-          opacity: t,
-          child: Transform.translate(offset: Offset(0, 8 * (1 - t)), child: child),
-        ),
-        child: child,
-      );
 }
 
 class _BottomBar extends StatelessWidget {
@@ -444,20 +548,30 @@ class _BottomBar extends StatelessWidget {
   final VoidCallback onPrev, onNext, onFinish;
 
   @override
-  Widget build(BuildContext context) => Container(
-        color: AppColors.surface,
-        padding: EdgeInsets.fromLTRB(16, 10, 16, 10 + MediaQuery.of(context).padding.bottom),
+  Widget build(BuildContext context) => StickyActionBar(
         child: Row(children: [
-          Expanded(
-            child: OutlinedButton(onPressed: canPrev ? onPrev : null, child: const Text('‹ Oldingi')),
+          SizedBox(
+            width: 52,
+            height: 52,
+            child: OutlinedButton(
+              onPressed: canPrev ? onPrev : null,
+              style: OutlinedButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(52, 52)),
+              child: const Tooltip(message: 'Oldingi savol', child: Icon(Icons.arrow_back_rounded)),
+            ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpace.md),
           Expanded(
             child: isLast
-                ? FilledButton(onPressed: onFinish, child: Text(isExam ? 'Yakunlash' : 'Natijani koʻrish'))
-                : FilledButton(
+                ? AppButton(
+                    label: isExam ? 'Yakunlash' : 'Natijani koʻrish',
+                    icon: Icons.flag_outlined,
+                    onPressed: onFinish,
+                  )
+                : AppButton(
+                    label: !isExam && answered ? 'Keyingi savol' : 'Keyingi',
+                    icon: Icons.arrow_forward_rounded,
+                    iconAfter: true,
                     onPressed: onNext,
-                    child: Text(!isExam && answered ? 'Keyingi savol' : 'Keyingi ›'),
                   ),
           ),
         ]),

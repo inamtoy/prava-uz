@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../api.dart';
 import '../theme.dart';
-import '../widgets/common.dart';
+import '../widgets/ui.dart';
 import 'settings.dart';
+import 'topics.dart';
 
 /// Haftalik TOP-10: dushanbadan beri to'g'ri javoblar soni.
 class LeaderboardScreen extends StatefulWidget {
@@ -26,16 +27,18 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         body: FutureBuilder<dynamic>(
           future: _future,
           builder: (context, snap) {
-            if (snap.connectionState != ConnectionState.done) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (snap.hasError) return ErrorView(message: snap.error.toString(), onRetry: _reload);
+            if (snap.connectionState != ConnectionState.done) return const SkeletonPage(cards: 5);
+            if (snap.hasError) return ErrorState(error: snap.error, onRetry: _reload);
             return RefreshIndicator(
               onRefresh: () async => _reload(),
               child: LeaderboardView(
                 data: Map<String, dynamic>.from(snap.data as Map),
                 onSettings: () async {
                   await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+                  _reload();
+                },
+                onStart: () async {
+                  await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TopicsScreen()));
                   _reload();
                 },
               ),
@@ -47,9 +50,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 
 /// Reyting tarkibi — faqat ma'lumotdan chiziladi (testlash uchun alohida).
 class LeaderboardView extends StatelessWidget {
-  const LeaderboardView({super.key, required this.data, required this.onSettings});
+  const LeaderboardView({super.key, required this.data, required this.onSettings, this.onStart});
   final Map<String, dynamic> data;
   final VoidCallback onSettings;
+
+  /// Bo'sh holatdagi "Mashq boshlash" (bo'lmasa tugma ko'rsatilmaydi).
+  final VoidCallback? onStart;
 
   String _date(String iso) {
     final p = iso.split('-');
@@ -63,53 +69,58 @@ class LeaderboardView extends StatelessWidget {
     final hidden = data['hidden'] == true;
     final toTop = data['to_top'] as int? ?? 0;
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpace.screenPadding,
       children: [
-        Text('${_date(data['week_start'] as String)} – ${_date(data['week_end'] as String)}',
-            style: barlow(size: 14, weight: FontWeight.w600, color: AppColors.ink2)),
-        Text('Haftalik TOP-10', style: barlow(size: 28, weight: FontWeight.w700)),
-        const SizedBox(height: 4),
+        Row(children: [
+          Expanded(child: Text('Haftalik TOP-10', style: AppText.h1)),
+          AppBadge(
+            '${_date(data['week_start'] as String)} – ${_date(data['week_end'] as String)}',
+            color: AppColors.ink2,
+            background: AppColors.surface2,
+            icon: Icons.calendar_today_outlined,
+          ),
+        ]),
+        const SizedBox(height: AppSpace.xs),
         Text('Shu hafta eng koʻp toʻgʻri javob berganlar. Har dushanba yangidan boshlanadi.',
-            style: TextStyle(color: AppColors.ink2, height: 1.35)),
-        const SizedBox(height: 16),
-        _MyCard(
-          correct: data['my_correct'] as int,
-          rank: me?['rank'] as int?,
-          participants: data['participants'] as int,
-          hidden: hidden,
+            style: AppText.bodySm.c(AppColors.ink3)),
+        const SizedBox(height: AppSpace.lg),
+        Appear(
+          child: _MyCard(
+            correct: data['my_correct'] as int,
+            rank: me?['rank'] as int?,
+            participants: data['participants'] as int,
+            hidden: hidden,
+            toTop: toTop,
+          ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpace.lg),
         if (top.isEmpty)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(children: [
-                Icon(Icons.emoji_events_outlined, size: 48, color: AppColors.primary),
-                const SizedBox(height: 8),
-                const Text('Shu hafta hali hech kim savol yechmadi. Birinchi boʻling!', textAlign: TextAlign.center),
-              ]),
-            ),
+          EmptyState(
+            compact: true,
+            icon: Icons.emoji_events_outlined,
+            title: 'Bu hafta birinchi boʻling!',
+            message: 'Hali hech kim savol yechmadi — birinchi toʻgʻri javob sizni TOP-10 ga olib chiqadi.',
+            actionLabel: onStart == null ? null : 'Mashq boshlash',
+            onAction: onStart,
           )
         else
-          Card(
-            clipBehavior: Clip.antiAlias,
+          AppCard(
+            padding: EdgeInsets.zero,
             child: Column(children: [
               for (var i = 0; i < top.length; i++) ...[
-                if (i > 0) Divider(height: 1, color: AppColors.line),
+                if (i > 0) const Divider(),
                 _Row(r: top[i]),
               ],
             ]),
           ),
-        if (toTop > 0) ...[
-          const SizedBox(height: 12),
-          Text('TOP-10 ga kirish uchun yana $toTop ta toʻgʻri javob kerak.',
-              style: const TextStyle(fontSize: 15), textAlign: TextAlign.center),
-        ],
-        const SizedBox(height: 8),
-        TextButton.icon(
-          onPressed: onSettings,
-          icon: Icon(hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 18),
-          label: Text(hidden ? 'Siz reytingda yashiringansiz — sozlash' : 'Reytingda koʻrinishni sozlash'),
+        const SizedBox(height: AppSpace.sm),
+        Center(
+          child: AppButton(
+            kind: ButtonKind.text,
+            onPressed: onSettings,
+            icon: hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+            label: hidden ? 'Siz reytingda yashiringansiz — sozlash' : 'Reytingda koʻrinishni sozlash',
+          ),
         ),
       ],
     );
@@ -117,42 +128,62 @@ class LeaderboardView extends StatelessWidget {
 }
 
 class _MyCard extends StatelessWidget {
-  const _MyCard({required this.correct, required this.rank, required this.participants, required this.hidden});
+  const _MyCard({required this.correct, required this.rank, required this.participants, required this.hidden, required this.toTop});
   final int correct;
   final int? rank;
   final int participants;
   final bool hidden;
+  final int toTop;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(5),
-        decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(10)),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.white, width: 2),
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: Row(children: [
+  Widget build(BuildContext context) {
+    final soft = AppColors.onPrimary.withValues(alpha: .85);
+    return Container(
+      padding: const EdgeInsets.all(AppSpace.xs + 2),
+      decoration: BoxDecoration(color: AppColors.primary, borderRadius: AppRadius.rMd),
+      child: Container(
+        padding: const EdgeInsets.all(AppSpace.lg),
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.signWhite, width: 2),
+          borderRadius: AppRadius.rSm,
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Sizning natijangiz', style: TextStyle(color: Colors.white70, fontSize: 14)),
+                Text('Sizning natijangiz', style: AppText.caption.c(soft)),
                 Text.rich(TextSpan(children: [
-                  TextSpan(text: '$correct', style: barlow(size: 36, weight: FontWeight.w700, color: Colors.white)),
-                  const TextSpan(text: '  toʻgʻri javob', style: TextStyle(color: Colors.white, fontSize: 15)),
+                  TextSpan(text: '$correct', style: AppText.numLg.c(AppColors.onPrimary)),
+                  TextSpan(text: '  toʻgʻri javob', style: AppText.bodySm.c(AppColors.onPrimary)),
                 ])),
               ]),
             ),
             if (rank != null)
-              Column(children: [
-                Text('$rank', style: barlow(size: 32, weight: FontWeight.w700, color: Colors.white)),
-                Text('oʻrin / $participants', style: const TextStyle(color: Colors.white70, fontSize: 13)),
-              ])
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.sm),
+                decoration: BoxDecoration(color: AppColors.signWhite, borderRadius: AppRadius.rSm),
+                child: Column(children: [
+                  Text('$rank', style: AppText.numLg.c(AppColors.primary)),
+                  Text('oʻrin / $participants', style: AppText.caption.c(AppColors.signInk)),
+                ]),
+              )
             else if (hidden)
-              const Icon(Icons.visibility_off_outlined, color: Colors.white70),
+              Icon(Icons.visibility_off_outlined, color: soft),
           ]),
-        ),
-      );
+          if (toTop > 0) ...[
+            const SizedBox(height: AppSpace.md),
+            Row(children: [
+              Icon(Icons.trending_up_rounded, size: AppIcon.sm, color: AppColors.onPrimary),
+              const SizedBox(width: AppSpace.sm),
+              Expanded(
+                child: Text('TOP-10 ga kirish uchun yana $toTop ta toʻgʻri javob kerak.', style: AppText.bodySm.c(AppColors.onPrimary)),
+              ),
+            ]),
+          ],
+        ]),
+      ),
+    );
+  }
 }
 
 class _Row extends StatelessWidget {
@@ -164,40 +195,41 @@ class _Row extends StatelessWidget {
     final rank = r['rank'] as int;
     final isMe = r['is_me'] == true;
     final name = r['name'] as String;
-    // 1–3 o'rin: ko'k, yashil, qizil doira (palitradan — sariq faqat ogohlantirish uchun)
-    final podium = switch (rank) { 1 => AppColors.primary, 2 => AppColors.success, 3 => AppColors.danger, _ => null };
+    final podium = rank <= 3;
     return Container(
       color: isMe ? AppColors.primarySoft : null,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
       child: Row(children: [
+        // 1–3 o'rin: halqali "medal" (rang semantikasiz — qizil/yashil xato/to'g'ri uchun band)
         Container(
           width: 36,
           height: 36,
           alignment: Alignment.center,
-          decoration: podium != null ? BoxDecoration(color: podium, shape: BoxShape.circle) : null,
-          child: Text('$rank',
-              style: barlow(size: 18, weight: FontWeight.w700, color: podium != null ? Colors.white : AppColors.ink2)),
+          decoration: podium
+              ? BoxDecoration(
+                  color: AppColors.surface,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: rank == 1 ? AppColors.primary : AppColors.lineStrong, width: 2),
+                )
+              : null,
+          child: Text('$rank', style: AppText.numSm.c(podium ? AppColors.ink : AppColors.ink3)),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpace.md),
         Expanded(
           child: Row(children: [
             Flexible(
-              child: Text(name,
-                  overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              child: Text(name, overflow: TextOverflow.ellipsis, style: AppText.bodyMd.w(FontWeight.w600)),
             ),
             if (isMe) ...[
-              const SizedBox(width: 6),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(4)),
-                child: const Text('Siz', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
-              ),
+              const SizedBox(width: AppSpace.sm),
+              AppBadge('Siz', color: AppColors.primary, solid: true),
             ],
           ]),
         ),
-        Text('${r['correct']}', style: barlow(size: 22, weight: FontWeight.w700)),
-        const SizedBox(width: 4),
-        Text('toʻgʻri', style: TextStyle(color: AppColors.ink2, fontSize: 13)),
+        const SizedBox(width: AppSpace.sm),
+        Text('${r['correct']}', style: AppText.numMd),
+        const SizedBox(width: AppSpace.xs),
+        Text('toʻgʻri', style: AppText.caption.c(AppColors.ink3)),
       ]),
     );
   }
