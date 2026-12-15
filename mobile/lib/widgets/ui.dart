@@ -463,6 +463,7 @@ class FigureTile extends StatelessWidget {
       borderRadius: AppRadius.rButton,
     ),
     child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -477,6 +478,22 @@ class FigureTile extends StatelessWidget {
         ),
       ],
     ),
+  );
+}
+
+/// Bir qator [FigureTile]: teng kenglik va teng balandlik (izoh ikki qatorga tushsa ham).
+class FigureRow extends StatelessWidget {
+  const FigureRow({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => IntrinsicHeight(
+    child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (var i = 0; i < children.length; i++) ...[
+        if (i > 0) const SizedBox(width: AppSpace.sm),
+        Expanded(child: children[i]),
+      ],
+    ]),
   );
 }
 

@@ -18,8 +18,7 @@ class _ExamStartScreenState extends State<ExamStartScreen> {
   late Future<List<dynamic>> _future = _load();
   bool _busy = false;
 
-  Future<List<dynamic>> _load() =>
-      Future.wait([Api.instance.get('/config/'), Api.instance.get('/exams/')]);
+  Future<List<dynamic>> _load() => Future.wait([Api.instance.get('/config/'), Api.instance.get('/exams/')]);
 
   void _reload() => setState(() {
     _future = _load();
@@ -32,9 +31,7 @@ class _ExamStartScreenState extends State<ExamStartScreen> {
       final session = await Api.instance.post('/exams/');
       if (!mounted) return;
       if (session['resumed'] == true) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Sizda tugallanmagan imtihon bor — davom ettiryapsiz.')),
-        );
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sizda tugallanmagan imtihon bor — davom ettiryapsiz.')));
       }
       await Navigator.of(context).push(MaterialPageRoute(builder: (_) => QuizScreen(session: session)));
       if (mounted) _reload();
@@ -66,82 +63,71 @@ class _ExamStartScreenState extends State<ExamStartScreen> {
           final count = cfg['exam_question_count'] as int;
           final minutes = (cfg['exam_duration_seconds'] as int) ~/ 60;
           final mistakes = cfg['exam_max_mistakes'] as int;
-          return Column(children: [
-            Expanded(
-              child: ListView(
-                padding: AppSpace.screenPadding,
-                children: [
-                  Text('Haqiqiy imtihon sharoitida oʻzingizni sinang', style: AppText.h2),
-                  const SizedBox(height: AppSpace.xs),
-                  Text('Natija va xatolar tahlili yakunlagach darrov chiqadi.', style: AppText.bodySm.c(AppColors.ink3)),
-                  const SizedBox(height: AppSpace.xl),
-                  if (current != null) ...[
-                    Appear(
-                      child: AppCard(
-                        color: AppColors.warningSoft,
-                        borderColor: AppColors.warning.withValues(alpha: .5),
-                        child: Row(children: [
-                          Icon(Icons.hourglass_top_rounded, color: AppColors.warningText),
-                          const SizedBox(width: AppSpace.md),
-                          Expanded(
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text('Tugallanmagan imtihon bor', style: AppText.h3),
-                              const SizedBox(height: 2),
-                              Text(
-                                'Soat ${_time(current['started_at'] as String?)} da boshlangan. Vaqt hisoblanishda davom etmoqda.',
-                                style: AppText.bodySm.c(AppColors.ink2),
-                              ),
-                            ]),
-                          ),
-                        ]),
+          return ScreenList(
+            children: [
+              // Hero: shartlar (serverdagi sozlamadan) va yagona asosiy tugma
+              HeroPanel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 80),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(current != null ? 'Tugallanmagan imtihon' : 'Haqiqiy imtihon sharoitida', style: HeroPanel.sub),
+                          const SizedBox(height: AppSpace.xs),
+                          Text(current != null ? 'Davom ettiring' : 'Oʻzingizni sinang', style: HeroPanel.title),
+                        ],
                       ),
                     ),
                     const SizedBox(height: AppSpace.lg),
+                    FigureRow(
+                      children: [
+                        FigureTile(value: '$count', label: 'savol', onHero: true),
+                        FigureTile(value: '$minutes', label: 'daqiqa', onHero: true),
+                        FigureTile(value: '$mistakes', label: 'xatoga ruxsat', onHero: true),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    HeroButton(
+                      label: current != null ? 'Imtihonni davom ettirish' : 'Imtihonni boshlash',
+                      loading: _busy,
+                      onPressed: _start,
+                    ),
                   ],
-                  AppCard(
-                    padding: const EdgeInsets.symmetric(vertical: AppSpace.xl, horizontal: AppSpace.lg),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-                      FigureTile(value: '$count', label: 'savol'),
-                      FigureTile(value: '$minutes', label: 'daqiqa'),
-                      FigureTile(value: '$mistakes', label: 'xato'),
-                    ]),
+                ),
+              ),
+              if (current != null)
+                AppCard(
+                  color: AppColors.warningSoft,
+                  child: Row(
+                    children: [
+                      Icon(Icons.hourglass_top_rounded, color: AppColors.warningText),
+                      const SizedBox(width: AppSpace.md),
+                      Expanded(
+                        child: Text(
+                          'Soat ${_time(current['started_at'] as String?)} da boshlangan. Vaqt hisoblanishda davom etmoqda.',
+                          style: AppText.bodySm.c(AppColors.ink),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: AppSpace.xl),
-                  const SectionHeader('Qoidalar'),
-                  _Rule(icon: Icons.shuffle_rounded, text: 'Savollar barcha biletlardan tasodifiy tanlanadi.'),
-                  _Rule(icon: Icons.verified_outlined, text: 'Oʻtish uchun kamida ${count - mistakes} ta toʻgʻri javob kerak.'),
-                  const _Rule(icon: Icons.lock_outline_rounded, text: 'Har bir savolga birinchi javobingiz yakuniy.'),
-                  const _Rule(icon: Icons.help_outline_rounded, text: 'Javob berilmagan savol xato hisoblanadi.'),
+                ),
+              const SectionHeader('Qoidalar', top: AppSpace.sm),
+              ListGroup(
+                children: [
+                  const ListRow(icon: Icons.shuffle_rounded, label: 'Savollar barcha biletlardan tasodifiy tanlanadi'),
+                  ListRow(icon: Icons.verified_outlined, label: 'Oʻtish uchun kamida ${count - mistakes} ta toʻgʻri javob kerak'),
+                  const ListRow(icon: Icons.lock_outline_rounded, label: 'Har bir savolga birinchi javobingiz yakuniy'),
+                  const ListRow(icon: Icons.help_outline_rounded, label: 'Javob berilmagan savol xato hisoblanadi'),
+                  const ListRow(icon: Icons.insights_outlined, label: 'Natija va xatolar tahlili yakunlagach darrov chiqadi'),
                 ],
               ),
-            ),
-            StickyActionBar(
-              child: AppButton(
-                label: current != null ? 'Imtihonni davom ettirish' : 'Imtihonni boshlash',
-                icon: current != null ? Icons.play_arrow_rounded : Icons.flag_outlined,
-                loading: _busy,
-                onPressed: _start,
-              ),
-            ),
-          ]);
+            ],
+          );
         },
       ),
     );
   }
-}
-
-class _Rule extends StatelessWidget {
-  const _Rule({required this.icon, required this.text});
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: AppSpace.md),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          IconTile(icon: icon, color: AppColors.ink2, background: AppColors.surface2, size: 36),
-          const SizedBox(width: AppSpace.md),
-          Expanded(child: Padding(padding: const EdgeInsets.only(top: AppSpace.sm), child: Text(text, style: AppText.bodyMd))),
-        ]),
-      );
 }

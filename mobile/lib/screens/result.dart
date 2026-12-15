@@ -142,12 +142,10 @@ class _Hero extends StatelessWidget {
         ),
         if (isExam) ...[const SizedBox(height: AppSpace.md), _VerdictPill(passed: passed)],
         const SizedBox(height: 18),
-        Row(children: [
-          Expanded(child: FigureTile(value: '$score', label: 'toʻgʻri', onHero: true)),
-          const SizedBox(width: AppSpace.sm),
-          Expanded(child: FigureTile(value: '$wrong', label: 'xato', onHero: true)),
-          const SizedBox(width: AppSpace.sm),
-          Expanded(child: FigureTile(value: formatSeconds(result['elapsed_seconds'] as int), label: 'vaqt', onHero: true)),
+        FigureRow(children: [
+          FigureTile(value: '$score', label: 'toʻgʻri', onHero: true),
+          FigureTile(value: '$wrong', label: 'xato', onHero: true),
+          FigureTile(value: formatSeconds(result['elapsed_seconds'] as int), label: 'vaqt', onHero: true),
         ]),
       ]),
     );

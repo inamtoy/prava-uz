@@ -46,3 +46,5 @@ List<Map<String, dynamic>> topicsList() => [
           'progress': i <= 5 ? 100 : (i == 6 ? 45 : (i == 7 ? 10 : 0)),
         },
     ];
+
+const examConfig = {'exam_question_count': 20, 'exam_duration_seconds': 1500, 'exam_max_mistakes': 2};

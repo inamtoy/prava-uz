@@ -126,14 +126,10 @@ class _QuizScreenState extends State<QuizScreen> {
         message: unanswered > 0
             ? 'Javob berilmagan savollar: $unanswered ta.${_isExam ? ' Ular xato hisoblanadi.' : ''}'
             : 'Barcha savollarga javob berdingiz.',
-        content: Row(children: [
-          Expanded(child: FigureTile(value: '$_answered', label: 'javob berildi')),
-          const SizedBox(width: AppSpace.sm),
-          Expanded(child: FigureTile(value: '$_correct', label: 'toʻgʻri', color: AppColors.success)),
-          const SizedBox(width: AppSpace.sm),
-          Expanded(
-            child: FigureTile(value: '$unanswered', label: 'javobsiz', color: unanswered > 0 ? AppColors.warningText : AppColors.ink3),
-          ),
+        content: FigureRow(children: [
+          FigureTile(value: '$_answered', label: 'javob berildi'),
+          FigureTile(value: '$_correct', label: 'toʻgʻri', color: AppColors.success),
+          FigureTile(value: '$unanswered', label: 'javobsiz', color: unanswered > 0 ? AppColors.warningText : AppColors.ink3),
         ]),
         confirmLabel: 'Yakunlash',
         cancelLabel: 'Davom etish',
