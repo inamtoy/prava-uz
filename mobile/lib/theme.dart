@@ -235,7 +235,7 @@ ThemeData buildTheme({bool dark = false}) {
   const btnSize = Size(48, 50);
   const btnPadding = EdgeInsets.symmetric(horizontal: AppSpace.lg);
   OutlineInputBorder border(Color c, [double w = 1]) =>
-      OutlineInputBorder(borderRadius: AppRadius.rMd, borderSide: BorderSide(color: c, width: w));
+      OutlineInputBorder(borderRadius: AppRadius.rButton, borderSide: BorderSide(color: c, width: w)); // tugmalar bilan bir xil (14)
 
   return base.copyWith(
     textTheme: base.textTheme.apply(fontFamily: AppText.family, bodyColor: AppColors.ink, displayColor: AppColors.ink),

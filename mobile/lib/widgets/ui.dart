@@ -985,7 +985,7 @@ class FormErrorBanner extends StatelessWidget {
   Widget build(BuildContext context) => Appear(
     child: Container(
       padding: const EdgeInsets.all(AppSpace.md),
-      decoration: BoxDecoration(color: AppColors.dangerSoft, borderRadius: AppRadius.rMd),
+      decoration: BoxDecoration(color: AppColors.dangerSoft, borderRadius: AppRadius.rButton),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(Icons.error_outline_rounded, color: AppColors.danger, size: AppIcon.sm),
         const SizedBox(width: AppSpace.sm),
