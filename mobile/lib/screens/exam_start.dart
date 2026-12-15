@@ -114,7 +114,7 @@ class _ExamStartScreenState extends State<ExamStartScreen> {
                     ],
                   ),
                 ),
-              const SectionHeader('Qoidalar', top: AppSpace.sm),
+              const SectionHeader('Qoidalar', top: AppSpace.sm, bottom: 0),
               ListGroup(
                 children: [
                   const ListRow(icon: Icons.shuffle_rounded, label: 'Savollar barcha biletlardan tasodifiy tanlanadi'),

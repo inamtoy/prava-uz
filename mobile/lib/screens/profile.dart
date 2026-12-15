@@ -78,7 +78,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               else
                 _StatsHero(st: st),
               if (weakest.isNotEmpty) ...[
-                const SectionHeader('Eʼtibor bering', top: AppSpace.sm),
+                const SectionHeader('Eʼtibor bering', top: AppSpace.sm, bottom: 0),
                 ListGroup(children: [
                   for (final t in weakest)
                     _WeakTopic(
@@ -94,6 +94,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 SectionHeader(
                   'Biletlar boʻyicha',
                   top: AppSpace.sm,
+                  bottom: 0,
                   action: practiced.length > 5 ? (_showAllTopics ? 'Yigʻish' : 'Hammasi (${practiced.length})') : null,
                   onAction: () => setState(() => _showAllTopics = !_showAllTopics),
                 ),
@@ -106,13 +107,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ]),
                 ),
               ],
-              const SectionHeader('Oxirgi urinishlar', top: AppSpace.sm),
+              const SectionHeader('Oxirgi urinishlar', top: AppSpace.sm, bottom: 0),
               if (recent.isEmpty)
                 AppCard(child: Text('Mashq yoki imtihon yakunlagach, natijalar shu yerda chiqadi.', style: AppText.bodySm.c(AppColors.ink3)))
               else
                 ListGroup(children: [for (final e in recent) _RecentRow(e: e, onTap: () => _openResult(e))]),
               // 2. Hisob va Sozlamalar — pastda
-              const SectionHeader('Hisob', top: AppSpace.sm),
+              const SectionHeader('Hisob', top: AppSpace.sm, bottom: 0),
               ListGroup(children: [
                 ListRow(
                   leading: InitialAvatar(name: name, size: 40),

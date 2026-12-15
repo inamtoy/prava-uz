@@ -71,7 +71,7 @@ class _ResultScreenState extends State<ResultScreen> {
               ]),
             )
           else ...[
-            SectionHeader('Xatolar tahlili (${mistakes.length})', top: AppSpace.sm),
+            SectionHeader('Xatolar tahlili (${mistakes.length})', top: AppSpace.sm, bottom: 0),
             for (final m in mistakes) _MistakeCard(m: m),
           ],
         ]),
@@ -181,7 +181,7 @@ class _MistakeCard extends StatelessWidget {
     final ok = verdict == Verdict.ok;
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(top: AppSpace.sm),
+      margin: const EdgeInsets.only(top: AppSpace.sm, bottom: 0),
       padding: const EdgeInsets.all(AppSpace.md),
       decoration: BoxDecoration(color: ok ? AppColors.successSoft : AppColors.dangerSoft, borderRadius: AppRadius.rButton),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

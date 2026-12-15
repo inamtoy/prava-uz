@@ -98,7 +98,7 @@ class LeaderboardView extends StatelessWidget {
           onAction: onStart,
         )
       else
-        ListGroup(children: [for (final r in top) _Row(r: r)]),
+        ListGroup(padding: EdgeInsets.zero, children: [for (final r in top) _Row(r: r)]),
       Text(
         'Shu hafta eng koʻp toʻgʻri javob berganlar. Har dushanba yangidan boshlanadi.',
         textAlign: TextAlign.center,

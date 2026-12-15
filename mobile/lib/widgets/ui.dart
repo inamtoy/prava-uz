@@ -153,15 +153,17 @@ class AppCard extends StatelessWidget {
 /// Bo'lim sarlavhasi (namunadagi `.section`: 16 px, qalin, chetdan 4 px) + ixtiyoriy "Hammasi (60)" havolasi.
 /// `top` — oldingi blokdan ajratuvchi bo'shliq (ro'yxat ichida bo'lim boshlanganda).
 class SectionHeader extends StatelessWidget {
-  const SectionHeader(this.title, {super.key, this.action, this.onAction, this.top = 0});
+  const SectionHeader(this.title, {super.key, this.action, this.onAction, this.top = 0, this.bottom = AppSpace.md});
   final String title;
+  /// ScreenList ichida 0: ro'yxat oralig'i (12) yetarli, aks holda sarlavha kartadan uzilib qoladi.
+  final double bottom;
   final String? action;
   final VoidCallback? onAction;
   final double top;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(AppSpace.xs, top, AppSpace.xs, AppSpace.md),
+    padding: EdgeInsets.fromLTRB(AppSpace.xs, top, AppSpace.xs, bottom),
     child: Row(
       children: [
         Expanded(child: Semantics(header: true, child: Text(title, style: AppText.h3))),
@@ -514,12 +516,14 @@ class ActionCard extends StatelessWidget {
 
 /// Ro'yxat guruhi (namunadagi `.card.list`): bitta karta ichida qatorlar, orasida nozik chiziq.
 class ListGroup extends StatelessWidget {
-  const ListGroup({super.key, required this.children});
+  const ListGroup({super.key, required this.children, this.padding = const EdgeInsets.symmetric(vertical: AppSpace.xs)});
   final List<Widget> children;
+  /// Belgilangan (rangli fonli) qator chetgacha yetishi kerak bo'lsa — EdgeInsets.zero.
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) => AppCard(
-    padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+    padding: padding,
     child: Column(children: [
       for (var i = 0; i < children.length; i++) ...[
         if (i > 0) const Divider(indent: AppSpace.cardPad, endIndent: AppSpace.cardPad),
