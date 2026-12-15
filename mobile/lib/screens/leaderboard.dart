@@ -68,11 +68,18 @@ class LeaderboardView extends StatelessWidget {
     final me = data['me'] as Map?;
     final hidden = data['hidden'] == true;
     final toTop = data['to_top'] as int? ?? 0;
-    return ListView(
-      padding: AppSpace.screenPadding,
-      children: [
-        Row(children: [
-          Expanded(child: Text('Haftalik TOP-10', style: AppText.h1)),
+    return ScreenList(children: [
+      _MyHero(
+        correct: data['my_correct'] as int,
+        rank: me?['rank'] as int?,
+        participants: data['participants'] as int,
+        hidden: hidden,
+        toTop: toTop,
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpace.xs, AppSpace.sm, AppSpace.xs, 0),
+        child: Row(children: [
+          Expanded(child: Semantics(header: true, child: Text('Haftalik TOP-10', style: AppText.h3))),
           AppBadge(
             '${_date(data['week_start'] as String)} – ${_date(data['week_end'] as String)}',
             color: AppColors.ink2,
@@ -80,55 +87,38 @@ class LeaderboardView extends StatelessWidget {
             icon: Icons.calendar_today_outlined,
           ),
         ]),
-        const SizedBox(height: AppSpace.xs),
-        Text('Shu hafta eng koʻp toʻgʻri javob berganlar. Har dushanba yangidan boshlanadi.',
-            style: AppText.bodySm.c(AppColors.ink3)),
-        const SizedBox(height: AppSpace.lg),
-        Appear(
-          child: _MyCard(
-            correct: data['my_correct'] as int,
-            rank: me?['rank'] as int?,
-            participants: data['participants'] as int,
-            hidden: hidden,
-            toTop: toTop,
-          ),
+      ),
+      if (top.isEmpty)
+        EmptyState(
+          compact: true,
+          icon: Icons.emoji_events_outlined,
+          title: 'Bu hafta birinchi boʻling!',
+          message: 'Hali hech kim savol yechmadi — birinchi toʻgʻri javob sizni TOP-10 ga olib chiqadi.',
+          actionLabel: onStart == null ? null : 'Mashq boshlash',
+          onAction: onStart,
+        )
+      else
+        ListGroup(children: [for (final r in top) _Row(r: r)]),
+      Text(
+        'Shu hafta eng koʻp toʻgʻri javob berganlar. Har dushanba yangidan boshlanadi.',
+        textAlign: TextAlign.center,
+        style: AppText.sub,
+      ),
+      Center(
+        child: AppButton(
+          kind: ButtonKind.text,
+          onPressed: onSettings,
+          icon: hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+          label: hidden ? 'Siz reytingda yashiringansiz — sozlash' : 'Reytingda koʻrinishni sozlash',
         ),
-        const SizedBox(height: AppSpace.lg),
-        if (top.isEmpty)
-          EmptyState(
-            compact: true,
-            icon: Icons.emoji_events_outlined,
-            title: 'Bu hafta birinchi boʻling!',
-            message: 'Hali hech kim savol yechmadi — birinchi toʻgʻri javob sizni TOP-10 ga olib chiqadi.',
-            actionLabel: onStart == null ? null : 'Mashq boshlash',
-            onAction: onStart,
-          )
-        else
-          AppCard(
-            padding: EdgeInsets.zero,
-            child: Column(children: [
-              for (var i = 0; i < top.length; i++) ...[
-                if (i > 0) const Divider(),
-                _Row(r: top[i]),
-              ],
-            ]),
-          ),
-        const SizedBox(height: AppSpace.sm),
-        Center(
-          child: AppButton(
-            kind: ButtonKind.text,
-            onPressed: onSettings,
-            icon: hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-            label: hidden ? 'Siz reytingda yashiringansiz — sozlash' : 'Reytingda koʻrinishni sozlash',
-          ),
-        ),
-      ],
-    );
+      ),
+    ]);
   }
 }
 
-class _MyCard extends StatelessWidget {
-  const _MyCard({required this.correct, required this.rank, required this.participants, required this.hidden, required this.toTop});
+/// Sizning natijangiz — hero: to'g'ri javoblar katta raqamda, o'rin alohida plitkada.
+class _MyHero extends StatelessWidget {
+  const _MyHero({required this.correct, required this.rank, required this.participants, required this.hidden, required this.toTop});
   final int correct;
   final int? rank;
   final int participants;
@@ -136,56 +126,36 @@ class _MyCard extends StatelessWidget {
   final int toTop;
 
   @override
-  Widget build(BuildContext context) {
-    final soft = AppColors.onPrimary.withValues(alpha: .85);
-    return Container(
-      padding: const EdgeInsets.all(AppSpace.xs + 2),
-      decoration: BoxDecoration(color: AppColors.primary, borderRadius: AppRadius.rMd),
-      child: Container(
-        padding: const EdgeInsets.all(AppSpace.lg),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.signWhite, width: 2),
-          borderRadius: AppRadius.rSm,
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Sizning natijangiz', style: AppText.caption.c(soft)),
-                Text.rich(TextSpan(children: [
-                  TextSpan(text: '$correct', style: AppText.numLg.c(AppColors.onPrimary)),
-                  TextSpan(text: '  toʻgʻri javob', style: AppText.bodySm.c(AppColors.onPrimary)),
-                ])),
-              ]),
-            ),
-            if (rank != null)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.sm),
-                decoration: BoxDecoration(color: AppColors.signWhite, borderRadius: AppRadius.rSm),
-                child: Column(children: [
-                  Text('$rank', style: AppText.numLg.c(AppColors.primary)),
-                  Text('oʻrin / $participants', style: AppText.caption.c(AppColors.signInk)),
-                ]),
-              )
-            else if (hidden)
-              Icon(Icons.visibility_off_outlined, color: soft),
-          ]),
+  Widget build(BuildContext context) => HeroPanel(
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.only(right: 80),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Sizning natijangiz', style: HeroPanel.sub),
+          Text('$correct', style: HeroPanel.number),
+          Text('toʻgʻri javob shu hafta', style: HeroPanel.sub),
           if (toTop > 0) ...[
-            const SizedBox(height: AppSpace.md),
-            Row(children: [
-              Icon(Icons.trending_up_rounded, size: AppIcon.sm, color: AppColors.onPrimary),
+            const SizedBox(height: AppSpace.sm),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Icon(Icons.trending_up_rounded, size: AppIcon.sm, color: AppColors.onPrimary),
               const SizedBox(width: AppSpace.sm),
               Expanded(
-                child: Text('TOP-10 ga kirish uchun yana $toTop ta toʻgʻri javob kerak.', style: AppText.bodySm.c(AppColors.onPrimary)),
+                child: Text('TOP-10 ga kirish uchun yana $toTop ta toʻgʻri javob kerak', style: AppText.bodySm.c(AppColors.onPrimary)),
               ),
             ]),
           ],
         ]),
       ),
-    );
-  }
+      const SizedBox(height: AppSpace.lg),
+      FigureRow(children: [
+        FigureTile(value: rank != null ? '$rank' : '—', label: hidden ? 'yashirin' : 'oʻrin', onHero: true),
+        FigureTile(value: '$participants', label: 'ishtirokchi', onHero: true),
+      ]),
+    ]),
+  );
 }
 
+/// Reyting qatori. O'z qatoringiz: fon, chapda ko'k chiziq, "Siz" belgisi va qalin ism (faqat rangga tayanmaydi).
 class _Row extends StatelessWidget {
   const _Row({required this.r});
   final Map r;
@@ -196,41 +166,43 @@ class _Row extends StatelessWidget {
     final isMe = r['is_me'] == true;
     final name = r['name'] as String;
     final podium = rank <= 3;
-    return Container(
-      color: isMe ? AppColors.primarySoft : null,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
-      child: Row(children: [
-        // 1–3 o'rin: halqali "medal" (rang semantikasiz — qizil/yashil xato/to'g'ri uchun band)
-        Container(
-          width: 36,
-          height: 36,
-          alignment: Alignment.center,
-          decoration: podium
-              ? BoxDecoration(
-                  color: AppColors.surface,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: rank == 1 ? AppColors.primary : AppColors.lineStrong, width: 2),
-                )
-              : null,
-          child: Text('$rank', style: AppText.numSm.c(podium ? AppColors.ink : AppColors.ink3)),
+    return Semantics(
+      label: '$rank-oʻrin, $name${isMe ? ' (siz)' : ''}, ${r['correct']} ta toʻgʻri',
+      excludeSemantics: true,
+      child: Container(
+        decoration: BoxDecoration(
+          color: isMe ? AppColors.primarySoft : null,
+          border: isMe ? Border(left: BorderSide(color: AppColors.primary, width: 4)) : null,
         ),
-        const SizedBox(width: AppSpace.md),
-        Expanded(
-          child: Row(children: [
-            Flexible(
-              child: Text(name, overflow: TextOverflow.ellipsis, style: AppText.bodyMd.w(FontWeight.w600)),
-            ),
-            if (isMe) ...[
-              const SizedBox(width: AppSpace.sm),
-              AppBadge('Siz', color: AppColors.primary, solid: true),
-            ],
-          ]),
-        ),
-        const SizedBox(width: AppSpace.sm),
-        Text('${r['correct']}', style: AppText.numMd),
-        const SizedBox(width: AppSpace.xs),
-        Text('toʻgʻri', style: AppText.caption.c(AppColors.ink3)),
-      ]),
+        constraints: const BoxConstraints(minHeight: 56),
+        padding: EdgeInsets.fromLTRB(isMe ? AppSpace.cardPad - 4 : AppSpace.cardPad, AppSpace.sm, AppSpace.cardPad, AppSpace.sm),
+        child: Row(children: [
+          // O'rin: 1–3 — ko'k doira, qolganlari — kulrang raqam
+          Container(
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: podium ? AppColors.primarySoft : null, shape: BoxShape.circle),
+            child: Text('$rank', style: AppText.numXs.c(podium ? AppColors.onPrimarySoft : AppColors.ink3)),
+          ),
+          const SizedBox(width: AppSpace.sm),
+          InitialAvatar(name: name, size: 36, filled: isMe),
+          const SizedBox(width: AppSpace.md),
+          Expanded(
+            child: Row(children: [
+              Flexible(
+                child: Text(name, overflow: TextOverflow.ellipsis, style: AppText.bodyMd.w(isMe ? FontWeight.w700 : FontWeight.w500)),
+              ),
+              if (isMe) ...[
+                const SizedBox(width: AppSpace.sm),
+                AppBadge('Siz', color: AppColors.primary, solid: true),
+              ],
+            ]),
+          ),
+          const SizedBox(width: AppSpace.sm),
+          Text('${r['correct']}', style: AppText.numSm),
+        ]),
+      ),
     );
   }
 }

@@ -270,7 +270,8 @@ void main() {
     expect(find.text('23.11 – 29.11'), findsOneWidget);
     expect(find.text('Vali'), findsOneWidget);
     expect(find.text('Siz'), findsOneWidget);
-    expect(find.text('oʻrin / 2'), findsOneWidget);
+    expect(find.text('oʻrin'), findsOneWidget);
+    expect(find.text('ishtirokchi'), findsOneWidget);
   });
 
   testWidgets('Sozlamalar: vibratsiya va ovoz saqlanadi', (tester) async {
