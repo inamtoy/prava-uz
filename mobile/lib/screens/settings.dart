@@ -8,8 +8,10 @@ import '../widgets/common.dart';
 import '../widgets/ui.dart';
 import '../widgets/update_dialog.dart';
 import 'auth.dart';
+import 'profile_edit.dart';
 
-/// Sozlamalar: ko'rinish, javob berganda (vibratsiya/ovoz/animatsiya), profil, parol, ilova haqida.
+/// Sozlamalar: profil kartasi, ko'rinish, javob berganda (vibratsiya/ovoz/animatsiya),
+/// mashq va hisob (kunlik maqsad, parol, reyting), ilova haqida, chiqish.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -41,41 +43,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Map get _user => Api.instance.user ?? const {};
 
-  Future<void> _saveProfile(Map<String, dynamic> changes, String done) async {
+  void _toast(String text) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _editProfile() async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProfileEditScreen()));
+    if (mounted) setState(() {}); // ism/email yangilangan bo'lishi mumkin
+  }
+
+  Future<void> _setLeaderboard(bool v) async {
     try {
-      final u = await Api.instance.post('/me/', changes);
+      final u = await Api.instance.post('/me/', {'show_in_leaderboard': v});
       Api.instance.user = Map<String, dynamic>.from(u as Map);
       if (!mounted) return;
       setState(() {});
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
+      _toast(v ? 'Endi reytingda koʻrinasiz.' : 'Reytingda yashirindingiz.');
     } catch (e) {
       if (mounted) showError(context, e);
     }
   }
 
-  Future<void> _editText({
-    required String title,
-    required String field,
-    required String initial,
-    required String label,
-    String? helper,
-    TextInputType? type,
-    String? Function(String)? validate,
-  }) async {
-    final value = await showAppSheet<String>(
+  Future<void> _pickGoal() async {
+    final goal = _user['daily_goal'] as int? ?? 20;
+    final choices = List<int>.from((_user['daily_goal_choices'] as List?) ?? const [10, 20, 30, 50]);
+    final picked = await showAppSheet<int>(
       context,
-      title: title,
-      builder: (ctx) => _EditForm(initial: initial, label: label, helper: helper, type: type, validate: validate),
+      title: 'Kunlik maqsad',
+      message: 'Har kuni nechta savol yechmoqchisiz? Keyin istalgan vaqt oʻzgartirasiz.',
+      builder: (ctx) => Wrap(
+        spacing: AppSpace.sm,
+        runSpacing: AppSpace.sm,
+        children: [
+          for (final c in choices)
+            ChoiceChip(
+              label: Text('$c ta'),
+              selected: c == goal,
+              onSelected: (_) => Navigator.pop(ctx, c),
+              labelStyle: AppText.button.c(c == goal ? AppColors.primaryText : AppColors.ink),
+              side: BorderSide(color: c == goal ? AppColors.primary : AppColors.lineStrong),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
+            ),
+        ],
+      ),
     );
-    if (value == null || value.isEmpty || value == initial) return;
-    await _saveProfile({field: value}, 'Saqlandi.');
+    if (picked == null || picked == goal) return;
+    try {
+      await Api.instance.post('/me/goal/', {'daily_goal': picked});
+      Api.instance.user = {...?Api.instance.user, 'daily_goal': picked};
+      if (mounted) setState(() {});
+    } catch (e) {
+      if (mounted) showError(context, e);
+    }
   }
 
   Future<void> _changePassword() async {
     final ok = await showAppSheet<bool>(context, title: 'Parolni oʻzgartirish', builder: (_) => const _PasswordForm());
-    if (ok == true && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Parol oʻzgartirildi.')));
-    }
+    if (ok == true && mounted) _toast('Parol oʻzgartirildi.');
   }
 
   Future<void> _checkUpdate() async {
@@ -86,7 +108,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (update != null) {
       await showUpdateDialog(context, update);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sizda eng soʻnggi versiya.')));
+      _toast('Sizda eng soʻnggi versiya.');
     }
   }
 
@@ -108,130 +130,116 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final user = _user;
     final firstName = (user['first_name'] as String?) ?? '';
+    final name = firstName.isNotEmpty ? firstName : (user['username'] as String? ?? '');
+    final goal = user['daily_goal'] as int? ?? 20;
     return Scaffold(
       appBar: AppBar(title: const Text('Sozlamalar')),
       body: ListView(
-        padding: AppSpace.screenPadding,
+        padding: const EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.sm, AppSpace.screen, AppSpace.xl),
         children: [
+          // Profil kartasi → ism, email va login turgan tahrirlash sahifasi
+          AppCard(
+            onTap: _editProfile,
+            child: Semantics(
+              button: true,
+              hint: 'Profilni tahrirlash',
+              child: Row(
+                children: [
+                  InitialAvatar(name: name, size: 52, filled: true),
+                  const SizedBox(width: AppSpace.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(name, style: AppText.h3),
+                        if ((user['email'] as String? ?? '').isNotEmpty)
+                          Text(user['email'] as String, style: AppText.caption.c(AppColors.ink3)),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.edit_outlined, size: AppIcon.sm, color: AppColors.primaryText),
+                ],
+              ),
+            ),
+          ),
           const _Header('Koʻrinish'),
-          SegmentedButton<ThemeMode>(
-            segments: const [
-              ButtonSegment(value: ThemeMode.light, label: Text('Yorugʻ')),
-              ButtonSegment(value: ThemeMode.dark, label: Text('Qorongʻi')),
-              ButtonSegment(value: ThemeMode.system, label: Text('Tizim')),
-            ],
-            selected: {_s.themeMode},
-            showSelectedIcon: false,
-            onSelectionChanged: (v) => _s.setThemeMode(v.first),
+          AppCard(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (mode, label) in const [
+                  (ThemeMode.light, 'Yorugʻ'),
+                  (ThemeMode.dark, 'Qorongʻi'),
+                  (ThemeMode.system, 'Tizim'),
+                ]) ...[
+                  if (mode != ThemeMode.light) const SizedBox(width: 10),
+                  Expanded(
+                    child: _ThemeOption(
+                      mode: mode,
+                      label: label,
+                      selected: _s.themeMode == mode,
+                      onTap: () => _s.setThemeMode(mode),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
           const _Header('Javob berganda'),
           _Group(children: [
-            SwitchListTile(
-              secondary: const Icon(Icons.vibration_outlined),
-              title: const Text('Vibratsiya'),
-              subtitle: const Text('Toʻgʻri va xato javobda telefon titraydi'),
-              value: _s.vibration,
-              onChanged: _s.setVibration,
-            ),
-            SwitchListTile(
-              secondary: const Icon(Icons.volume_up_outlined),
-              title: const Text('Ovoz'),
-              subtitle: const Text('Toʻgʻri va xato javobda qisqa ovoz'),
-              value: _s.sound,
-              onChanged: _s.setSound,
-            ),
-            SwitchListTile(
-              secondary: const Icon(Icons.auto_awesome_outlined),
-              title: const Text('Animatsiyalar'),
-              subtitle: const Text('Silkinish, chaqnash, konfetti'),
-              value: _s.animations,
-              onChanged: _s.setAnimations,
-            ),
+            _SwitchRow(icon: Icons.vibration_outlined, label: 'Vibratsiya', value: _s.vibration, onChanged: _s.setVibration),
+            _SwitchRow(icon: Icons.volume_up_outlined, label: 'Ovoz', value: _s.sound, onChanged: _s.setSound),
+            _SwitchRow(icon: Icons.auto_awesome_outlined, label: 'Animatsiyalar', value: _s.animations, onChanged: _s.setAnimations),
           ]),
-          const _Header('Profil'),
+          const _Header('Mashq va hisob'),
           _Group(children: [
-            ListTile(
-              leading: const Icon(Icons.badge_outlined),
-              title: const Text('Ism'),
-              subtitle: Text(firstName.isNotEmpty ? firstName : 'Kiritilmagan'),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => _editText(
-                title: 'Ismingiz',
-                field: 'first_name',
-                initial: firstName,
-                label: 'Ism',
-                helper: 'Salomlashuvda va reytingda koʻrinadi',
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.alternate_email_rounded),
-              title: const Text('Email'),
-              subtitle: Text(user['email'] ?? ''),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => _editText(
-                title: 'Email',
-                field: 'email',
-                initial: user['email'] ?? '',
-                label: 'Email',
-                type: TextInputType.emailAddress,
-                validate: (v) => v.contains('@') && v.contains('.') ? null : 'Email manzilini toʻgʻri kiriting.',
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.person_outline_rounded),
-              title: const Text('Login'),
-              subtitle: Text('${user['username'] ?? ''} (oʻzgartirilmaydi)'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.lock_outline_rounded),
-              title: const Text('Parolni oʻzgartirish'),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: _changePassword,
-            ),
-            SwitchListTile(
-              secondary: const Icon(Icons.emoji_events_outlined),
-              title: const Text('Reytingda koʻrinish'),
-              subtitle: const Text('Oʻchirilsa, haftalik TOP-10 da ismingiz chiqmaydi'),
+            _Row(icon: Icons.track_changes_outlined, label: 'Kunlik maqsad', value: '$goal savol', onTap: _pickGoal),
+            _Row(icon: Icons.lock_outline, label: 'Parolni oʻzgartirish', onTap: _changePassword),
+            _SwitchRow(
+              icon: Icons.emoji_events_outlined,
+              label: 'Reytingda koʻrinish',
               value: user['show_in_leaderboard'] != false,
-              onChanged: (v) => _saveProfile(
-                {'show_in_leaderboard': v},
-                v ? 'Endi reytingda koʻrinasiz.' : 'Reytingda yashirindingiz.',
-              ),
+              onChanged: _setLeaderboard,
             ),
           ]),
           const _Header('Ilova haqida'),
           _Group(children: [
-            ListTile(
-              leading: const Icon(Icons.info_outline_rounded),
-              title: const Text('Versiya'),
-              subtitle: Text(_version ?? '—'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.system_update_outlined),
-              title: const Text('Yangilanishni tekshirish'),
+            _Row(icon: Icons.info_outline, label: 'Versiya', value: _version ?? '—'),
+            _Row(
+              icon: Icons.system_update_outlined,
+              label: 'Yangilanishni tekshirish',
+              onTap: _checking ? null : _checkUpdate,
               trailing: _checking
                   ? const SizedBox(width: AppIcon.sm, height: AppIcon.sm, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.chevron_right_rounded),
-              onTap: _checking ? null : _checkUpdate,
+                  : null,
             ),
           ]),
-          const SizedBox(height: AppSpace.xl),
-          AppButton(label: 'Chiqish', kind: ButtonKind.secondary, danger: true, icon: Icons.logout_rounded, onPressed: _logout),
+          const SizedBox(height: AppSpace.md),
+          TextButton(
+            onPressed: _logout,
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.danger,
+              minimumSize: const Size(double.infinity, 50),
+              textStyle: AppText.button.copyWith(fontSize: 15, fontWeight: FontWeight.w500),
+            ),
+            child: const Text('Hisobdan chiqish'),
+          ),
         ],
       ),
     );
   }
 }
 
+/// Bo'lim sarlavhasi (namunadagi `.section`: 16px, qalin).
 class _Header extends StatelessWidget {
   const _Header(this.text);
   final String text;
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpace.xs, AppSpace.xl, AppSpace.xs, AppSpace.sm),
-        child: Text(text, style: AppText.label.c(AppColors.ink3)),
-      );
+    padding: const EdgeInsets.fromLTRB(AppSpace.xs, AppSpace.xl - 4, AppSpace.xs, AppSpace.md),
+    child: Semantics(header: true, child: Text(text, style: AppText.h3)),
+  );
 }
 
 /// Sozlamalar guruhi: bitta karta ichida, qatorlar orasida nozik chiziq.
@@ -241,61 +249,152 @@ class _Group extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppCard(
-        padding: EdgeInsets.zero,
-        child: Column(children: [
-          for (var i = 0; i < children.length; i++) ...[
-            if (i > 0) const Divider(indent: 56),
-            children[i],
-          ],
-        ]),
-      );
+    padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+    child: Column(children: [
+      for (var i = 0; i < children.length; i++) ...[
+        if (i > 0) const Divider(indent: AppSpace.cardPad, endIndent: AppSpace.cardPad),
+        children[i],
+      ],
+    ]),
+  );
 }
 
-class _EditForm extends StatefulWidget {
-  const _EditForm({required this.initial, required this.label, this.helper, this.type, this.validate});
-  final String initial;
+/// Ro'yxat qatori: ikon, nom, o'ngda qiymat/strelka. Balandligi kamida 52, matn kerak bo'lsa o'raladi.
+class _Row extends StatelessWidget {
+  const _Row({required this.icon, required this.label, this.value, this.onTap, this.trailing});
+  final IconData icon;
   final String label;
-  final String? helper;
-  final TextInputType? type;
-  final String? Function(String)? validate;
+  final String? value;
+  final VoidCallback? onTap;
+  final Widget? trailing;
 
   @override
-  State<_EditForm> createState() => _EditFormState();
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 52),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpace.cardPad, vertical: AppSpace.sm),
+        child: Row(
+          children: [
+            Icon(icon, size: AppIcon.sm, color: AppColors.ink3),
+            const SizedBox(width: AppSpace.md),
+            Expanded(child: Text(label, style: AppText.bodyMd)),
+            if (value != null) ...[
+              const SizedBox(width: AppSpace.sm),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 140),
+                child: Text(value!, textAlign: TextAlign.end, style: AppText.bodySm.copyWith(fontSize: 13, color: AppColors.ink3)),
+              ),
+            ],
+            if (trailing != null) ...[const SizedBox(width: AppSpace.sm), trailing!]
+            else if (onTap != null) ...[
+              const SizedBox(width: AppSpace.xs),
+              Icon(Icons.chevron_right_outlined, size: AppIcon.sm, color: AppColors.ink3),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
-class _EditFormState extends State<_EditForm> {
-  late final _c = TextEditingController(text: widget.initial);
-  String? _error;
+/// Kalitli qator: butun qator bosiladi (48+ px), kalit holati ekran o'quvchiga aytiladi.
+class _SwitchRow extends StatelessWidget {
+  const _SwitchRow({required this.icon, required this.label, required this.value, required this.onChanged});
+  final IconData icon;
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
 
   @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  void _save() {
-    final v = _c.text.trim();
-    final err = v.isEmpty ? 'Maydon boʻsh boʻlmasin.' : widget.validate?.call(v);
-    if (err != null) {
-      setState(() => _error = err);
-      return;
-    }
-    Navigator.pop(context, v);
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        TextField(
-          controller: _c,
-          autofocus: true,
-          keyboardType: widget.type,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _save(),
-          decoration: InputDecoration(labelText: widget.label, helperText: widget.helper, errorText: _error),
+  Widget build(BuildContext context) => MergeSemantics(
+    child: InkWell(
+      onTap: () => onChanged(!value),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
+        child: Padding(
+          padding: const EdgeInsets.only(left: AppSpace.cardPad, right: AppSpace.sm),
+          child: Row(
+            children: [
+              Icon(icon, size: AppIcon.sm, color: AppColors.ink3),
+              const SizedBox(width: AppSpace.md),
+              Expanded(child: Text(label, style: AppText.bodyMd)),
+              Switch(value: value, onChanged: onChanged),
+            ],
+          ),
         ),
-        const SizedBox(height: AppSpace.xl),
-        AppButton(label: 'Saqlash', onPressed: _save),
-      ]);
+      ),
+    ),
+  );
+}
+
+/// Mavzu plitkasi: o'sha mavzuning kichik ko'rinishi (fon, urg'u chizig'i, karta) va nomi.
+class _ThemeOption extends StatelessWidget {
+  const _ThemeOption({required this.mode, required this.label, required this.selected, required this.onTap});
+  final ThemeMode mode;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final (bg, accent, card) = switch (mode) {
+      ThemeMode.light => (AppColors.previewLight.bg, AppColors.previewLight.accent, AppColors.previewLight.card),
+      ThemeMode.dark => (AppColors.previewDark.bg, AppColors.previewDark.accent, AppColors.previewDark.card),
+      ThemeMode.system => (null, AppColors.previewSystem.accent, AppColors.previewSystem.card),
+    };
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '$label mavzu',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AppRadius.rMd,
+        child: Column(
+          children: [
+            AnimatedContainer(
+              duration: AppMotion.fast,
+              height: 64,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: bg,
+                gradient: bg == null
+                    ? LinearGradient(
+                        colors: [AppColors.previewLight.bg, AppColors.previewLight.bg, AppColors.previewDark.bg, AppColors.previewDark.bg],
+                        stops: const [0, .5, .5, 1],
+                      )
+                    : null,
+                borderRadius: AppRadius.rButton,
+                border: Border.all(color: selected ? AppColors.primary : AppColors.lineStrong, width: 2),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FractionallySizedBox(
+                    widthFactor: .7,
+                    child: Container(height: 8, decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(4))),
+                  ),
+                  const SizedBox(height: 6),
+                  Container(height: 20, decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(5))),
+                ],
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: AppText.caption.copyWith(
+                color: selected ? AppColors.primaryText : AppColors.ink3,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _PasswordForm extends StatefulWidget {

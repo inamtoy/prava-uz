@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// "Yo'l belgisi" dizayn tizimi — yagona manba (saytdagi static/css/main.css bilan bir palitrada).
 ///
 /// Qoidalar:
 /// * Primary (`AppColors.primary`) — faqat asosiy harakat (CTA) va aktiv holat uchun.
 /// * Matn: `ink` (asosiy) → `ink2` (ikkinchi daraja) → `ink3` (izoh, sana) → `ink4` (nofaol ikon/label, ≥ 3:1).
-/// * Shrift: barcha matn — Inter; Barlow — faqat raqamlar va display (ball, taymer, belgilar).
+/// * Shrift: Onest (400/500/700) — ilova ichida (`assets/fonts/`), internetsiz ham ishlaydi.
 /// * O'lchamlar faqat `AppSpace`, `AppRadius`, `AppText` dan olinadi.
 ///
 /// Qorong'i rejimda ranglar almashadi (`AppColors.dark`), shuning uchun ular `const` emas:
@@ -14,18 +13,26 @@ import 'package:google_fonts/google_fonts.dart';
 class AppColors {
   static bool dark = false;
 
-  // Asosiy — axborot belgisi ko'ki
-  static Color get primary => dark ? const Color(0xFF2F74B8) : const Color(0xFF0055A4);
-  static Color get primaryPressed => dark ? const Color(0xFF2867A5) : const Color(0xFF004588);
-  /// Primary rangdagi matn/ikon (havola, aktiv tab) — qorong'i fonda ham ≥ 4.5:1.
-  static Color get primaryText => dark ? const Color(0xFF8AB4E0) : const Color(0xFF0055A4);
-  static Color get primarySoft => dark ? const Color(0xFF1B2B3D) : const Color(0xFFE7EFF8);
+  // Asosiy — axborot belgisi ko'ki (design/prava-redesign.html :root)
+  /// To'ldirish rangi: CTA, hero, aktiv kalit. Ustidagi oq matn ≥ 4.5:1 (yorug' 7.4, qorong'i 6.0).
+  static Color get primary => dark ? const Color(0xFF1F64AC) : const Color(0xFF0054A6);
+  /// Bosilgan holat va hero ichidagi yo'l (`--primary-dark`).
+  static Color get primaryPressed => dark ? const Color(0xFF174F8A) : const Color(0xFF00468C);
+  /// Primary rangdagi matn/ikon (havola, aktiv tab) — sirt va fonda ≥ 4.5:1.
+  static Color get primaryText => dark ? const Color(0xFF7DBBF5) : const Color(0xFF0054A6);
+  static Color get primarySoft => dark ? const Color(0xFF1D3A5C) : const Color(0xFFD9E8F8);
+  /// [primarySoft] ustidagi matn (avatar harfi).
+  static Color get onPrimarySoft => dark ? const Color(0xFFCFE3F8) : const Color(0xFF00396F);
   static const onPrimary = Color(0xFFFFFFFF);
+  /// Primary fon ustidagi ikkinchi darajali matn (hero izohlari) — ≥ 4.5:1.
+  static const onPrimaryMuted = Color(0xFFD3E5F8);
+  /// Hero ichidagi oq tugma matni (`--primary-dark`, oq fonda 9.3:1) — ikkala mavzuda bir xil.
+  static const onHeroButton = Color(0xFF00468C);
 
   // Holatlar
   static Color get success => dark ? const Color(0xFF3DB874) : const Color(0xFF00843D);
   static Color get successSoft => dark ? const Color(0xFF15301F) : const Color(0xFFE5F3EB);
-  static Color get danger => dark ? const Color(0xFFEF5B60) : const Color(0xFFC8102E);
+  static Color get danger => dark ? const Color(0xFFF28B8F) : const Color(0xFFB81C24);
   static Color get dangerSoft => dark ? const Color(0xFF3A1A1F) : const Color(0xFFFBE8EB);
 
   /// Ogohlantirish to'ldirish rangi (fon, ikon). Matn uchun — [warningText] (kontrast ≥ 4.5:1).
@@ -39,29 +46,46 @@ class AppColors {
   static Color get violet => dark ? const Color(0xFFA898F0) : const Color(0xFF5B3FB8);
   static Color get violetSoft => dark ? const Color(0xFF26213D) : const Color(0xFFEEEAFB);
 
-  // Matn darajalari
-  static Color get ink => dark ? const Color(0xFFE8EAED) : const Color(0xFF14171A);
-  static Color get ink2 => dark ? const Color(0xFFB4BAC1) : const Color(0xFF4A5058);
-  static Color get ink3 => dark ? const Color(0xFF9CA3AB) : const Color(0xFF666C73);
-  static Color get ink4 => dark ? const Color(0xFF7A828B) : const Color(0xFF858B92);
+  // Matn darajalari (`--text`, `--text-muted`)
+  static Color get ink => dark ? const Color(0xFFE8EEF5) : const Color(0xFF0E1B2C);
+  static Color get ink2 => dark ? const Color(0xFFC3CDD9) : const Color(0xFF3A4757);
+  static Color get ink3 => dark ? const Color(0xFF9DAABA) : const Color(0xFF5A6778);
+  /// Nofaol ikon/label (≥ 3:1, matn uchun emas).
+  static Color get ink4 => dark ? const Color(0xFF7D8B9C) : const Color(0xFF7E8896);
 
-  // Sirtlar va chiziqlar
-  static Color get bg => dark ? const Color(0xFF0F1215) : const Color(0xFFF3F4F5);
-  static Color get surface => dark ? const Color(0xFF1A1E23) : const Color(0xFFFFFFFF);
-  static Color get surface2 => dark ? const Color(0xFF22272D) : const Color(0xFFF7F8F9);
-  static Color get line => dark ? const Color(0xFF2E343B) : const Color(0xFFE2E4E7);
-  static Color get lineStrong => dark ? const Color(0xFF3A414A) : const Color(0xFFCDD1D6);
+  // Sirtlar va chiziqlar (`--bg`, `--card`, `--divider`, `--track`)
+  static Color get bg => dark ? const Color(0xFF0E1B2C) : const Color(0xFFF4F6FA);
+  static Color get surface => dark ? const Color(0xFF182A40) : const Color(0xFFFFFFFF);
+  /// Karta ichidagi to'ldirilgan bo'sh joy (hafta kuni doirasi, chip).
+  static Color get surface2 => dark ? const Color(0xFF22344B) : const Color(0xFFEDF0F5);
+  static Color get line => dark ? const Color(0xFF2A3D55) : const Color(0xFFE2E6EC);
+  static Color get lineStrong => dark ? const Color(0xFF3A4E68) : const Color(0xFFCDD3DC);
+  /// Ro'yxat qatorlari orasidagi nozik chiziq.
+  static Color get divider => dark ? const Color(0xFF22344B) : const Color(0xFFEEF1F5);
+  /// Progress chizig'ining bo'sh qismi.
+  static Color get track => dark ? const Color(0xFF2A3D55) : const Color(0xFFE6EAF0);
+  /// O'chiq kalit (switch) fon rangi — sirtga nisbatan ≥ 3:1.
+  static Color get switchOff => dark ? const Color(0xFF6B7A8C) : const Color(0xFF8793A3);
 
   /// Soyalar shu rangdan (ko'k tusli) olinadi — sof qora emas.
   static Color get shadow => dark ? const Color(0xFF000000) : const Color(0xFF0B2545);
 
-  /// Yo'l belgisining oq foni va undagi qora yozuv — mavzudan qat'i nazar o'zgarmaydi.
+  /// Yo'l belgilari ranglari — mavzudan qat'i nazar o'zgarmaydi (haqiqiy belgi ranglari).
   static const signWhite = Color(0xFFFFFFFF);
-  static const signInk = Color(0xFF14171A);
+  static const signInk = Color(0xFF0E1B2C);
+  static const signRed = Color(0xFFD3222A);
+  static const signBlue = Color(0xFF0054A6);
+  static const signYellow = Color(0xFFF8B800);
 
   /// Rasm ustidagi qorong'i parda (ikonni istalgan rasmda o'qiladigan qiladi).
   static const scrim = Color(0x73000000);
   static const scrimStrong = Color(0xDD000000);
+
+  /// Sozlamalardagi mavzu plitkalari: har biri o'sha mavzuning o'z ranglarini ko'rsatadi
+  /// (fon, urg'u, karta), shuning uchun joriy mavzuga bog'liq emas.
+  static const previewLight = (bg: Color(0xFFF4F6FA), accent: Color(0xFF0054A6), card: Color(0xFFFFFFFF));
+  static const previewDark = (bg: Color(0xFF0E1B2C), accent: Color(0xFF7DBBF5), card: Color(0xFF22344B));
+  static const previewSystem = (accent: Color(0xFF3E8AD6), card: Color(0xFF8C9AAC));
 
   // Eski nom (moslik uchun)
   static Color get primaryHover => primaryPressed;
@@ -78,16 +102,25 @@ class AppSpace {
   static const double x3 = 40;
   static const double x4 = 48;
   static const double screen = 16;
+  /// Karta ichki chekinishi (`--pad`) va kartalar orasidagi oraliq (`--gap`).
+  static const double cardPad = 16;
+  static const double gap = 12;
   static const screenPadding = EdgeInsets.fromLTRB(screen, lg, screen, xl);
 }
 
-/// Burchaklar oilasi: 8 / 12 / 16 / 24 / to'liq.
+/// Burchaklar oilasi: 8 / 12 / 16 / 24 / to'liq + komponent rollari (hero 24, karta 20, tugma 14).
 class AppRadius {
   static const double sm = 8;
   static const double md = 12;
   static const double lg = 16;
   static const double xl = 24;
   static const double full = 999;
+  static const double hero = 24;
+  static const double card = 20;
+  static const double button = 14;
+  static BorderRadius get rHero => BorderRadius.circular(hero);
+  static BorderRadius get rCard => BorderRadius.circular(card);
+  static BorderRadius get rButton => BorderRadius.circular(button);
   static BorderRadius get rSm => BorderRadius.circular(sm);
   static BorderRadius get rMd => BorderRadius.circular(md);
   static BorderRadius get rLg => BorderRadius.circular(lg);
@@ -120,34 +153,35 @@ class AppIcon {
   static const double xs = 16;
 }
 
-/// Tipografiya. Sarlavhalar line-height 1.1–1.3, matn 1.4–1.5.
+/// Tipografiya — Onest (400/500/700, `assets/fonts/`, internetsiz ishlaydi).
+/// Sarlavhalar line-height 1.1–1.3, matn 1.4–1.5.
 class AppText {
-  static TextStyle _inter(double size, FontWeight w, double h, {double ls = 0}) =>
-      GoogleFonts.inter(fontSize: size, fontWeight: w, height: h, letterSpacing: ls, color: AppColors.ink);
-  static TextStyle _barlow(double size, double h) =>
-      GoogleFonts.barlow(fontSize: size, fontWeight: FontWeight.w700, height: h, color: AppColors.ink);
+  static const family = 'Onest';
+  static TextStyle _f(double size, FontWeight w, double h, {double ls = 0}) =>
+      TextStyle(fontFamily: family, fontSize: size, fontWeight: w, height: h, letterSpacing: ls, color: AppColors.ink);
 
-  // Raqamlar va display — Barlow
-  static TextStyle get display => _barlow(44, 1.1);
-  static TextStyle get numLg => _barlow(32, 1.1);
-  static TextStyle get numMd => _barlow(24, 1.15);
-  static TextStyle get numSm => _barlow(18, 1.2);
-  static TextStyle get numXs => _barlow(16, 1.2);
+  // Raqamlar va display
+  static TextStyle get hero => _f(60, FontWeight.w700, 1.05, ls: -2);
+  static TextStyle get display => _f(44, FontWeight.w700, 1.1, ls: -1);
+  static TextStyle get numLg => _f(32, FontWeight.w700, 1.1, ls: -.5);
+  static TextStyle get numMd => _f(24, FontWeight.w700, 1.15);
+  static TextStyle get numSm => _f(18, FontWeight.w700, 1.2);
+  static TextStyle get numXs => _f(16, FontWeight.w700, 1.2);
 
-  // Sarlavhalar — Inter
-  static TextStyle get h1 => _inter(24, FontWeight.w700, 1.25, ls: -.3);
-  static TextStyle get h2 => _inter(20, FontWeight.w700, 1.3, ls: -.2);
-  static TextStyle get h3 => _inter(17, FontWeight.w600, 1.3);
+  // Sarlavhalar
+  static TextStyle get h1 => _f(22, FontWeight.w700, 1.25, ls: -.3);
+  static TextStyle get h2 => _f(20, FontWeight.w700, 1.3, ls: -.2);
+  static TextStyle get h3 => _f(16, FontWeight.w700, 1.3);
 
   // Matn
-  static TextStyle get bodyLg => _inter(18, FontWeight.w500, 1.45);
-  static TextStyle get bodyMd => _inter(16, FontWeight.w400, 1.5);
-  static TextStyle get bodySm => _inter(14, FontWeight.w400, 1.45);
+  static TextStyle get bodyLg => _f(18, FontWeight.w500, 1.45);
+  static TextStyle get bodyMd => _f(16, FontWeight.w400, 1.5);
+  static TextStyle get bodySm => _f(14, FontWeight.w400, 1.4);
 
   // UI
-  static TextStyle get button => _inter(16, FontWeight.w600, 1.2);
-  static TextStyle get label => _inter(13, FontWeight.w600, 1.3, ls: .2);
-  static TextStyle get caption => _inter(12, FontWeight.w500, 1.35);
+  static TextStyle get button => _f(16, FontWeight.w700, 1.2);
+  static TextStyle get label => _f(13, FontWeight.w500, 1.3, ls: .1);
+  static TextStyle get caption => _f(12, FontWeight.w400, 1.35);
 }
 
 extension TextStyleX on TextStyle {
@@ -155,9 +189,9 @@ extension TextStyleX on TextStyle {
   TextStyle w(FontWeight weight) => copyWith(fontWeight: weight);
 }
 
-/// Eski helper (Barlow raqamlar uchun). Yangi kodda — `AppText.num*`.
-TextStyle barlow({double size = 16, FontWeight weight = FontWeight.w600, Color? color}) =>
-    GoogleFonts.barlow(fontSize: size, fontWeight: weight, color: color ?? AppColors.ink);
+/// Eski helper (raqamlar uchun, endi Onest). Yangi kodda — `AppText.num*`.
+TextStyle barlow({double size = 16, FontWeight weight = FontWeight.w700, Color? color}) =>
+    TextStyle(fontFamily: AppText.family, fontSize: size, fontWeight: weight, color: color ?? AppColors.ink);
 
 ThemeData buildTheme({bool dark = false}) {
   AppColors.dark = dark;
@@ -179,16 +213,16 @@ ThemeData buildTheme({bool dark = false}) {
     ),
     scaffoldBackgroundColor: AppColors.bg,
   );
-  final btnShape = RoundedRectangleBorder(borderRadius: AppRadius.rMd);
-  const btnSize = Size(48, 52);
+  final btnShape = RoundedRectangleBorder(borderRadius: AppRadius.rButton);
+  const btnSize = Size(48, 50);
   const btnPadding = EdgeInsets.symmetric(horizontal: AppSpace.lg);
   OutlineInputBorder border(Color c, [double w = 1]) =>
       OutlineInputBorder(borderRadius: AppRadius.rMd, borderSide: BorderSide(color: c, width: w));
 
   return base.copyWith(
-    textTheme: GoogleFonts.interTextTheme(base.textTheme).apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
+    textTheme: base.textTheme.apply(fontFamily: AppText.family, bodyColor: AppColors.ink, displayColor: AppColors.ink),
     iconTheme: IconThemeData(color: AppColors.ink2, size: AppIcon.md),
-    dividerTheme: DividerThemeData(color: AppColors.line, thickness: 1, space: 1),
+    dividerTheme: DividerThemeData(color: AppColors.divider, thickness: 1, space: 1),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
         TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
@@ -210,7 +244,7 @@ ThemeData buildTheme({bool dark = false}) {
       color: AppColors.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.rMd, side: BorderSide(color: AppColors.line)),
+      shape: RoundedRectangleBorder(borderRadius: AppRadius.rCard),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -239,7 +273,7 @@ ThemeData buildTheme({bool dark = false}) {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: AppColors.primaryText,
-        minimumSize: const Size(48, 44),
+        minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: AppSpace.md),
         shape: btnShape,
         textStyle: AppText.button,
@@ -307,9 +341,10 @@ ThemeData buildTheme({bool dark = false}) {
       shape: RoundedRectangleBorder(borderRadius: AppRadius.rMd),
     ),
     switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.onPrimary : AppColors.ink4),
-      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.primary : AppColors.surface2),
-      trackOutlineColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.primary : AppColors.lineStrong),
+      thumbColor: const WidgetStatePropertyAll(AppColors.onPrimary),
+      thumbIcon: const WidgetStatePropertyAll(null),
+      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.primary : AppColors.switchOff),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: SegmentedButton.styleFrom(
@@ -325,7 +360,7 @@ ThemeData buildTheme({bool dark = false}) {
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: AppColors.primary,
-      linearTrackColor: AppColors.line,
+      linearTrackColor: AppColors.track,
       circularTrackColor: Colors.transparent,
     ),
     navigationBarTheme: NavigationBarThemeData(

@@ -172,7 +172,7 @@ class _Overview extends StatelessWidget {
             Text('$percent%', style: AppText.numMd),
           ]),
           const SizedBox(height: AppSpace.sm),
-          AppProgressBar(value: percent == 0 ? .02 : percent / 100, color: percent >= 90 ? AppColors.success : AppColors.primary),
+          AppProgressBar(value: percent / 100, color: percent >= 90 ? AppColors.success : AppColors.primary),
           const SizedBox(height: AppSpace.sm),
           Text('$solved / $total savol mashqda toʻgʻri yechilgan', style: AppText.caption.c(AppColors.ink3)),
         ]),

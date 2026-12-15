@@ -203,12 +203,16 @@ def home(request):
     """Bosh ekran: kunlik maqsad va seriya, xatolar soni, davom ettiriladigan sessiya, umumiy progress."""
     user = request.user
     current = services.current_session(user)
+    tickets = services.ticket_progress(user)
     return Response({
         "daily": s.daily_data(services.daily_progress(user)),
         "goal_choices": [v for v, _ in user.DAILY_GOAL_CHOICES],
         "mistakes_count": len(services.mistake_question_ids(user)),
         "current": s.current_data(current) if current else None,
         "overall": services.overall_progress(user),
+        "next_ticket": tickets["next"],  # None — hamma bilet yechilgan
+        "tickets_solved": tickets["solved"],
+        "tickets_total": tickets["total"],
     })
 
 

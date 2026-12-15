@@ -87,30 +87,26 @@ class _HomeShellState extends State<HomeShell> with SingleTickerProviderStateMix
               selectedIndex: _index,
               onDestinationSelected: _open,
               animationDuration: AppMotion.normal,
+              // Ikonkalar bitta uslubda (outline); tanlangan tab rang va indikator bilan ajraladi
               destinations: const [
                 NavigationDestination(
                   icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home_rounded),
                   label: 'Bosh',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.style_outlined),
-                  selectedIcon: Icon(Icons.style_rounded),
                   label: 'Biletlar',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.timer_outlined),
-                  selectedIcon: Icon(Icons.timer_rounded),
                   label: 'Imtihon',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.emoji_events_outlined),
-                  selectedIcon: Icon(Icons.emoji_events_rounded),
                   label: 'Reyting',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.person_outline_rounded),
-                  selectedIcon: Icon(Icons.person_rounded),
+                  icon: Icon(Icons.person_outline),
                   label: 'Profil',
                 ),
               ],

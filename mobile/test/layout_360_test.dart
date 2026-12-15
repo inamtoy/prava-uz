@@ -1,10 +1,10 @@
 // 360px telefon ekranida asosiy ekranlar buzilmasdan (overflow'siz) chiziladi — yorug' va qorong'i rejimda.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:prava_uz/screens/auth.dart';
 import 'package:prava_uz/screens/home.dart';
 import 'package:prava_uz/screens/leaderboard.dart';
+import 'package:prava_uz/screens/profile_edit.dart';
 import 'package:prava_uz/screens/quiz.dart';
 import 'package:prava_uz/screens/result.dart';
 import 'package:prava_uz/screens/settings.dart';
@@ -29,7 +29,7 @@ Map<String, dynamic> _item(int n, {bool answered = false, bool correct = false})
       },
     };
 
-Map<String, dynamic> _home({bool fresh = false}) => {
+Map<String, dynamic> _home({bool fresh = false, bool allDone = false}) => {
       'daily': {
         'goal': 20,
         'today': fresh ? 0 : 12,
@@ -37,9 +37,17 @@ Map<String, dynamic> _home({bool fresh = false}) => {
         'reached': false,
         'left': fresh ? 20 : 8,
         'streak': fresh ? 0 : 12,
-        'week': [
+        'week': const [],
+        'calendar_week': [
           for (var i = 0; i < 7; i++)
-            {'date': '2026-11-${19 + i}', 'label': ['Ch', 'Pa', 'Ju', 'Sh', 'Ya', 'Du', 'Se'][i], 'count': fresh ? 0 : 20, 'reached': !fresh && i != 6, 'is_today': i == 6},
+            {
+              'date': '2026-12-${14 + i}',
+              'label': ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'][i],
+              'count': fresh ? 0 : 20,
+              'reached': !fresh && i < 3,
+              'is_today': i == 3,
+              'is_future': i > 3,
+            },
         ],
       },
       'goal_choices': [10, 20, 30, 50],
@@ -48,6 +56,14 @@ Map<String, dynamic> _home({bool fresh = false}) => {
           ? null
           : {'id': 9, 'mode': 'exam', 'topic': null, 'answered_count': 14, 'total_questions': 20, 'time_left': 754},
       'overall': {'percent': fresh ? 0 : 64, 'solved': fresh ? 0 : 864, 'total': 1350},
+      'next_ticket': allDone
+          ? null
+          : {
+              'slug': 'bilet-12', 'name': '12-bilet', 'number': fresh ? 1 : 12, 'question_count': 15,
+              'session': fresh ? null : {'id': 4, 'answered_count': 6, 'total_questions': 15},
+            },
+      'tickets_solved': fresh ? 0 : 11,
+      'tickets_total': 91,
     };
 
 const _result = {
@@ -79,18 +95,29 @@ final _leaders = {
   'to_top': 0,
 };
 
-Future<void> _pump(WidgetTester tester, Widget home, {required bool dark}) async {
+Widget _dash(Map<String, dynamic> data, String name) => Scaffold(
+      body: HomeDashboard(data: data, userName: name, onTicket: (_) {}, onResume: (_) {}, onMistakes: () {}, onOpenTab: (_) {}),
+    );
+
+Future<void> _pump(WidgetTester tester, Widget home, {required bool dark, double textScale = 1}) async {
   tester.view.physicalSize = const Size(360, 760);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final theme = buildTheme(dark: dark);
-  await tester.pumpWidget(MaterialApp(theme: theme, home: home, debugShowCheckedModeBanner: false));
+  await tester.pumpWidget(MaterialApp(
+    theme: theme,
+    debugShowCheckedModeBanner: false,
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+      child: child!,
+    ),
+    home: home,
+  ));
   await tester.pump(const Duration(seconds: 2));
 }
 
 void main() {
   setUpAll(() async {
-    GoogleFonts.config.allowRuntimeFetching = false;
     SharedPreferences.setMockInitialValues({});
     await AppSettings.instance.load();
   });
@@ -99,12 +126,10 @@ void main() {
   final screens = <String, Widget Function()>{
     'login': () => const LoginScreen(),
     'register': () => const RegisterScreen(),
-    'home-active': () => Scaffold(
-          body: HomeDashboard(data: _home(), userName: 'Abdurahmon', onResume: (_) {}, onMistakes: () {}, onGoal: () {}, onOpenTab: (_) {}),
-        ),
-    'home-new': () => Scaffold(
-          body: HomeDashboard(data: _home(fresh: true), userName: 'Ali', onResume: (_) {}, onMistakes: () {}, onGoal: () {}, onOpenTab: (_) {}),
-        ),
+    'home-active': () => _dash(_home(), 'Abdurahmon Abdulazizov'),
+    'home-new': () => _dash(_home(fresh: true), 'Ali'),
+    'home-all-done': () => _dash(_home(allDone: true), 'Ali'),
+    'profile-edit': () => const ProfileEditScreen(),
     'quiz-exam': () => QuizScreen(session: {
           'id': 1,
           'mode': 'exam',
@@ -126,6 +151,17 @@ void main() {
     for (final e in screens.entries) {
       testWidgets('360px ${dark ? 'dark' : 'light'}: ${e.key}', (tester) async {
         await _pump(tester, e.value(), dark: dark);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  // Katta shrift sozlamasi: yangi dizayndagi ekranlar 360px'da 1.3× va 2× shriftda ham overflow'siz
+  const bigText = ['home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit'];
+  for (final scale in [1.3, 2.0]) {
+    for (final key in bigText) {
+      testWidgets('360px shrift ${scale}x: $key', (tester) async {
+        await _pump(tester, screens[key]!(), dark: false, textScale: scale);
         expect(tester.takeException(), isNull);
       });
     }

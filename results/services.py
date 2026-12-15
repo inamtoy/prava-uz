@@ -166,6 +166,18 @@ def daily_progress(user, today=None):
         day -= timedelta(days=1)
 
     done = counts.get(today, 0)
+    monday = today - timedelta(days=today.weekday())
+    calendar_week = []
+    for i in range(7):
+        d = monday + timedelta(days=i)
+        calendar_week.append({
+            "date": d,
+            "label": WEEKDAYS_UZ[i],
+            "count": counts.get(d, 0),
+            "reached": reached(d),
+            "is_today": d == today,
+            "is_future": d > today,
+        })
     week = []
     for i in range(6, -1, -1):
         d = today - timedelta(days=i)
@@ -183,8 +195,52 @@ def daily_progress(user, today=None):
         "reached": done >= goal,
         "left": max(0, goal - done),
         "streak": streak,
-        "week": week,
+        "week": week,  # oxirgi 7 kun (eski ilova versiyalari uchun)
+        "calendar_week": calendar_week,  # joriy hafta, dushanbadan yakshanbagacha
     }
+
+
+def ticket_progress(user):
+    """Biletlar bo'yicha holat: {"next": keyingi yechilmagan bilet yoki None, "solved": n, "total": n}.
+
+    `next` — tartib bo'yicha birinchi yechilmagan bilet (bosh ekrandagi asosiy tugma uchun).
+
+    Bilet yechilgan: shu bilet bo'yicha mashq yakunlangan yoki undagi hamma savolga javob berilgan.
+    Bilet bo'yicha boshlangan (kamida 1 javobli) ochiq mashq bo'lsa — `session` (davom ettirish uchun).
+    Hamma bilet yechilgan bo'lsa `next` = None.
+    """
+    topics = list(
+        Topic.objects.annotate(question_count=Count("questions", filter=Q(questions__is_active=True)))
+        .filter(question_count__gt=0)
+        .order_by("order", "name")
+    )
+    sessions = (
+        Exam.objects.filter(user=user, mode=Exam.MODE_PRACTICE, topic__isnull=False)
+        .annotate(answered=Count("items", filter=Q(items__selected_answer__isnull=False)))
+        .values("id", "topic_id", "status", "total_questions", "answered")
+        .order_by("-started_at")
+    )
+    solved, open_session = set(), {}
+    for e in sessions:
+        if e["status"] != Exam.STATUS_IN_PROGRESS or (e["total_questions"] and e["answered"] >= e["total_questions"]):
+            solved.add(e["topic_id"])
+        elif e["answered"] > 0:
+            open_session.setdefault(e["topic_id"], e)  # eng oxirgisi
+    solved_count = sum(1 for t in topics if t.pk in solved)
+    for topic in topics:
+        if topic.pk in solved:
+            continue
+        e = open_session.get(topic.pk)
+        return {"solved": solved_count, "total": len(topics), "next": {
+            "slug": topic.slug,
+            "name": topic.name,
+            "number": topic.order,
+            "question_count": topic.question_count,
+            "session": (
+                {"id": e["id"], "answered_count": e["answered"], "total_questions": e["total_questions"]} if e else None
+            ),
+        }}
+    return {"solved": solved_count, "total": len(topics), "next": None}
 
 
 def current_session(user):

@@ -117,13 +117,13 @@ class _PressableState extends State<Pressable> {
   );
 }
 
-/// Karta: oq sirt, 1px chegara, radius 12. `onTap` bo'lsa — bosiladigan.
+/// Karta: oq sirt, radius 20, chegarasiz (fon bilan ajraladi). `onTap` bo'lsa — bosiladigan.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
     required this.child,
     this.onTap,
-    this.padding = const EdgeInsets.all(AppSpace.lg),
+    this.padding = const EdgeInsets.all(AppSpace.cardPad),
     this.color,
     this.borderColor,
   });
@@ -131,13 +131,17 @@ class AppCard extends StatelessWidget {
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
   final Color? color;
+  /// Faqat holatni ta'kidlash uchun (masalan tanlangan karta); sukut bo'yicha chegara yo'q.
   final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
     final card = Material(
       color: color ?? AppColors.surface,
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.rMd, side: BorderSide(color: borderColor ?? AppColors.line)),
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.rCard,
+        side: borderColor == null ? BorderSide.none : BorderSide(color: borderColor!),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
     );
@@ -280,6 +284,7 @@ class AppChip extends StatelessWidget {
 }
 
 /// Yumaloq progress chizig'i, qiymat o'zgarganda silliq to'ladi.
+/// Qiymat 0 bo'lsa to'ldirilgan qism umuman chizilmaydi (faqat bo'sh yo'lak).
 class AppProgressBar extends StatelessWidget {
   const AppProgressBar({super.key, required this.value, this.color, this.track, this.height = 8});
   final double value;
@@ -288,39 +293,68 @@ class AppProgressBar extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: AppRadius.rFull,
-    child: TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: value.clamp(0, 1)),
-      duration: AppSettings.motionOn(context) ? const Duration(milliseconds: 700) : Duration.zero,
-      curve: AppMotion.curve,
-      builder: (context, v, _) => LinearProgressIndicator(
-        value: v,
-        minHeight: height,
-        backgroundColor: track ?? AppColors.line,
-        color: color ?? AppColors.primary,
+  Widget build(BuildContext context) {
+    final target = value.isNaN ? 0.0 : value.clamp(0.0, 1.0);
+    return Semantics(
+      value: '${(target * 100).round()}%',
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: target),
+        duration: AppSettings.motionOn(context) ? const Duration(milliseconds: 700) : Duration.zero,
+        curve: AppMotion.curve,
+        builder: (context, v, _) => SizedBox(
+          height: height,
+          width: double.infinity,
+          child: CustomPaint(painter: _BarPainter(v, color ?? AppColors.primary, track ?? AppColors.track)),
+        ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class _BarPainter extends CustomPainter {
+  _BarPainter(this.value, this.color, this.track);
+  final double value;
+  final Color color, track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = Radius.circular(size.height / 2);
+    canvas.drawRRect(RRect.fromRectAndRadius(Offset.zero & size, r), Paint()..color = track);
+    if (value <= 0) return;
+    final w = size.width * value;
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, w, size.height), r), Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_BarPainter old) => old.value != value || old.color != color || old.track != track;
 }
 
 /// Ism bosh harfi bilan avatar.
+/// `filled` — to'q ko'k fon, oq harf (sozlamalardagi profil kartasi).
+/// Harf o'lchami doira bilan birga o'sadi, lekin tizim shrift kattaligi uni doiradan chiqarib yubormaydi.
 class InitialAvatar extends StatelessWidget {
-  const InitialAvatar({super.key, required this.name, this.size = 56});
+  const InitialAvatar({super.key, required this.name, this.size = 56, this.filled = false});
   final String name;
   final double size;
+  final bool filled;
+
+  static String initialOf(String name) => name.trim().isEmpty ? '?' : name.trim().characters.first.toUpperCase();
 
   @override
-  Widget build(BuildContext context) {
-    final letter = name.trim().isEmpty ? '?' : name.trim().characters.first.toUpperCase();
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
-      child: Text(letter, style: AppText.numMd.copyWith(fontSize: size * .45, color: AppColors.primaryText)),
-    );
-  }
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: DecoratedBox(
+      decoration: BoxDecoration(color: filled ? AppColors.primary : AppColors.primarySoft, shape: BoxShape.circle),
+      child: Center(
+        child: MediaQuery.withNoTextScaling(
+          child: Text(
+            initialOf(name),
+            style: AppText.numMd.copyWith(fontSize: size * .5, height: 1, color: filled ? AppColors.onPrimary : AppColors.onPrimarySoft),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// Ekran pastidagi yopishqoq harakat paneli (thumb zone): chegara + yumshoq soya + safe area.

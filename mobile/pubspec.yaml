@@ -9,7 +9,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  google_fonts: ^8.1.0
   http: ^1.6.0
   shared_preferences: ^2.5.5
 
@@ -22,3 +21,13 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo.png
+  # Onest (SIL OFL 1.1, assets/fonts/OFL.txt) — Google Fonts'dagi o'zgaruvchan shriftdan 400/500/700 statik nusxalar
+  fonts:
+    - family: Onest
+      fonts:
+        - asset: assets/fonts/Onest-400.ttf
+          weight: 400
+        - asset: assets/fonts/Onest-500.ttf
+          weight: 500
+        - asset: assets/fonts/Onest-700.ttf
+          weight: 700

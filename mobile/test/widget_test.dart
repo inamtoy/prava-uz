@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:prava_uz/screens/auth.dart';
 import 'package:prava_uz/screens/home.dart';
 import 'package:prava_uz/screens/leaderboard.dart';
@@ -11,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:prava_uz/screens/quiz.dart';
 import 'package:prava_uz/screens/result.dart';
 import 'package:prava_uz/updater.dart';
+import 'package:prava_uz/widgets/road_art.dart';
 import 'package:prava_uz/widgets/update_dialog.dart';
 
 Map<String, dynamic> _item(int n, {bool answered = false, bool correct = false}) => {
@@ -34,7 +34,6 @@ Map<String, dynamic> _item(int n, {bool answered = false, bool correct = false})
 Widget _app(Widget home) => MaterialApp(home: home);
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   testWidgets('Login ekrani bo\'sh formada xato ko\'rsatadi', (tester) async {
     await tester.pumpWidget(_app(const LoginScreen()));
@@ -93,59 +92,111 @@ void main() {
     expect(find.textContaining('Javob berilmagan', findRichText: true), findsOneWidget);
   });
 
-  testWidgets('Bosh ekran: kunlik maqsad, seriya, xatolar va davom ettirish', (tester) async {
-    var mistakesTapped = 0;
-    var openedTab = -1;
-    Map? resumed;
-    final data = {
-      'daily': {
-        'goal': 20,
-        'today': 12,
-        'percent': 60,
-        'reached': false,
-        'left': 8,
-        'streak': 3,
-        'week': [
-          for (var i = 0; i < 7; i++)
-            {'date': '2026-11-${19 + i}', 'label': ['Ch', 'Pa', 'Ju', 'Sh', 'Ya', 'Du', 'Se'][i], 'count': i == 6 ? 12 : 20, 'reached': i != 6, 'is_today': i == 6},
-        ],
-      },
-      'goal_choices': [10, 20, 30, 50],
-      'mistakes_count': 5,
-      'current': {'id': 9, 'mode': 'practice', 'topic': '7-bilet', 'answered_count': 4, 'total_questions': 15, 'time_left': null},
-      'overall': {'percent': 40, 'solved': 540, 'total': 1350},
-    };
-    await tester.pumpWidget(_app(Scaffold(
-      body: HomeDashboard(
-        data: data,
-        userName: 'Ali',
-        onResume: (c) => resumed = c,
-        onMistakes: () => mistakesTapped++,
-        onGoal: () {},
-        onOpenTab: (i) => openedTab = i,
-      ),
-    )));
-    await tester.pump(const Duration(seconds: 1)); // olov animatsiyasi takrorlanadi — pumpAndSettle tugamaydi
-    expect(find.text('Salom, Ali!'), findsOneWidget);
-    expect(find.text('Yana 8 ta savol qoldi'), findsOneWidget);
-    expect(find.text('5 ta savol'), findsOneWidget);
-    expect(find.textContaining('7-bilet · 4 / 15 javob'), findsOneWidget);
-    // Seriya kartasi ekranning pastrog'ida — ListView uni ko'ringanda quradi
-    await tester.dragUntilVisible(find.text('3 kun ketma-ket', findRichText: true), find.byType(ListView), const Offset(0, -200));
-    expect(find.text('3 kun ketma-ket', findRichText: true), findsOneWidget); // seriya
-    await tester.drag(find.byType(ListView), const Offset(0, 2000)); // tepaga qaytish
-    await tester.pump(const Duration(seconds: 1));
+  Map<String, dynamic> homeData({Map? ticket, Map? current, int mistakes = 0, int solved = 0}) => {
+        'daily': {
+          'goal': 20,
+          'today': 12,
+          'percent': 60,
+          'reached': false,
+          'left': 8,
+          'streak': 1,
+          'week': const [],
+          'calendar_week': [
+            for (var i = 0; i < 7; i++)
+              {
+                'date': '2026-12-${14 + i}',
+                'label': ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'][i],
+                'count': i == 0 ? 20 : (i == 1 ? 12 : 0),
+                'reached': i == 0,
+                'is_today': i == 1,
+                'is_future': i > 1,
+              },
+          ],
+        },
+        'goal_choices': [10, 20, 30, 50],
+        'mistakes_count': mistakes,
+        'current': current,
+        'overall': {'percent': 2, 'solved': 27, 'total': 1350},
+        'next_ticket': ticket,
+        'tickets_solved': solved,
+        'tickets_total': 91,
+      };
 
+  Widget dash(Map<String, dynamic> data, {ValueChanged<Map>? onTicket, ValueChanged<Map>? onResume, VoidCallback? onMistakes, ValueChanged<int>? onTab}) =>
+      _app(Scaffold(
+        body: HomeDashboard(
+          data: data,
+          userName: 'Inomjon',
+          onTicket: onTicket ?? (_) {},
+          onResume: onResume ?? (_) {},
+          onMistakes: onMistakes ?? () {},
+          onOpenTab: onTab ?? (_) {},
+        ),
+      ));
+
+  testWidgets('Bosh ekran: hero keyingi biletni boshlaydi, maqsad va tayyorgarlik haqiqiy maʼlumotdan', (tester) async {
+    Map? started;
+    var tab = -1;
+    final ticket = {'slug': 'bilet-2', 'name': '2-bilet', 'number': 2, 'question_count': 13, 'session': null};
+    await tester.pumpWidget(dash(homeData(ticket: ticket, solved: 1), onTicket: (t) => started = t, onTab: (i) => tab = i));
+    await tester.pumpAndSettle();
+    expect(find.text('Salom, Inomjon'), findsOneWidget);
+    expect(find.text('1 ta bilet yechildi, davom etamiz'), findsOneWidget);
+    expect(find.text('I'), findsOneWidget); // ism bosh harfi
+    expect(find.text('Keyingi bilet'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
+    expect(find.text('13 ta savol'), findsOneWidget);
+    expect(find.text('Tayyorgarlikni boshlang'), findsNothing);
+    expect(find.text('27 / 1350'), findsOneWidget);
+    expect(find.text(' / 20 savol', findRichText: true), findsNothing); // matn TextSpan ichida
+    expect(find.textContaining('/ 20 savol', findRichText: true), findsOneWidget);
+    expect(find.text('Xatolarim'), findsNothing); // xato yo'q — qator ko'rinmaydi
+    await tester.tap(find.text('Biletni boshlash'));
+    expect(started?['slug'], 'bilet-2');
+    await tester.tap(find.text('I'));
+    expect(tab, 4);
+  });
+
+  testWidgets('Bosh ekran: yarim qolgan bilet — "Davom ettirish" va yechilganlar soni', (tester) async {
+    Map? started;
+    final ticket = {
+      'slug': 'bilet-7', 'name': '7-bilet', 'number': 7, 'question_count': 15,
+      'session': {'id': 9, 'answered_count': 4, 'total_questions': 15},
+    };
+    final current = {'id': 9, 'mode': 'practice', 'topic': '7-bilet', 'answered_count': 4, 'total_questions': 15, 'time_left': null};
+    await tester.pumpWidget(dash(homeData(ticket: ticket, current: current, mistakes: 5), onTicket: (t) => started = t));
+    await tester.pumpAndSettle();
+    expect(find.text('4 / 15 savol yechildi'), findsOneWidget);
+    expect(find.textContaining('Davom ettirish:'), findsNothing); // shu sessiya hero'da — takrorlanmaydi
+    expect(find.text('Xatolarim'), findsOneWidget);
     await tester.tap(find.text('Davom ettirish'));
-    expect(resumed?['id'], 9);
-    await tester.ensureVisible(find.text('Xatolar ustida ishlash'));
-    await tester.pump();
-    await tester.tap(find.text('Xatolar ustida ishlash'));
-    expect(mistakesTapped, 1);
-    await tester.ensureVisible(find.text('Imtihonni sinab koʻring'));
-    await tester.pump();
-    await tester.tap(find.text('Imtihonni sinab koʻring'));
-    expect(openedTab, 2);
+    expect((started?['session'] as Map)['id'], 9);
+  });
+
+  testWidgets('Bosh ekran: ochiq imtihon alohida qatorda, hamma bilet tugasa — imtihonga taklif', (tester) async {
+    Map? resumed;
+    var tab = -1;
+    final exam = {'id': 3, 'mode': 'exam', 'topic': null, 'answered_count': 14, 'total_questions': 20, 'time_left': 754};
+    await tester.pumpWidget(dash(homeData(current: exam, solved: 91), onResume: (c) => resumed = c, onTab: (i) => tab = i));
+    await tester.pumpAndSettle();
+    expect(find.text('Imtihonga tayyormisiz?'), findsOneWidget);
+    expect(find.text('Hamma biletlar yechildi'), findsOneWidget);
+    await tester.tap(find.text('Imtihonni boshlash'));
+    expect(tab, 2);
+    await tester.tap(find.text('Davom ettirish: Imtihon · 12 daqiqa qoldi'));
+    expect(resumed?['id'], 3);
+  });
+
+  testWidgets('Yol va belgilar chiziladi (namunadagi SVG koordinatalari)', (tester) async {
+    await tester.pumpWidget(_app(Scaffold(
+      body: Column(children: [
+        const HeroRoad(),
+        Row(children: [for (final k in SignKind.values) RoadSign(k)]),
+      ]),
+    )));
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(HeroRoad)), const Size(150, 210));
+    expect(tester.getSize(find.byType(RoadSign).first), const Size(46, 44));
   });
 
   testWidgets('Xatolar mashqi natijasi: hammasi togri — konfetti va tabrik', (tester) async {
@@ -228,6 +279,8 @@ void main() {
     await tester.tap(find.text('Qorongʻi'));
     await tester.pump();
     expect(AppSettings.instance.themeMode, ThemeMode.dark);
+    await tester.scrollUntilVisible(find.text('Hisobdan chiqish'), 300);
+    expect(find.text('Hisobdan chiqish'), findsOneWidget);
     expect(prefs.getString('set_theme'), 'dark');
   });
 

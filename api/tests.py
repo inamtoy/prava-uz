@@ -201,6 +201,7 @@ class HomeApiTests(ApiTestBase):
         self.assertIsNone(r.data["current"])
         self.assertEqual(r.data["daily"]["goal"], 20)
         self.assertEqual(len(r.data["daily"]["week"]), 7)
+        self.assertEqual(len(r.data["daily"]["calendar_week"]), 7)
         self.assertEqual(r.data["goal_choices"], [10, 20, 30, 50])
 
         self.assertEqual(self.client.post("/api/v1/mistakes/").status_code, 400)
@@ -223,12 +224,59 @@ class HomeApiTests(ApiTestBase):
         self.assertEqual([i["question_id"] for i in m.data["items"]], [item["question_id"]])
         self.assertNotIn("correct_answer_id", m.data["items"][0])
 
+    def _answer_all(self, session, count=None):
+        for item in session["items"][:count]:
+            self.client.post(f"/api/v1/sessions/{session['id']}/answer/",
+                             {"question_id": item["question_id"], "answer_id": item["answers"][0]["id"]}, format="json")
+
+    def test_next_ticket(self):
+        self.auth()
+        r = self.client.get("/api/v1/home/")
+        self.assertEqual((r.data["tickets_solved"], r.data["tickets_total"]), (0, 2))
+        self.assertEqual(r.data["next_ticket"], {
+            "slug": "bilet-1", "name": "1-bilet", "number": 1, "question_count": 15, "session": None,
+        })
+
+        # Yarim qolgan bilet: davom ettirish uchun sessiya va yechilganlar soni
+        practice = self.client.post(f"/api/v1/topics/{self.topic.slug}/practice/").data
+        self._answer_all(practice, 4)
+        nt = self.client.get("/api/v1/home/").data["next_ticket"]
+        self.assertEqual(nt["slug"], "bilet-1")
+        self.assertEqual(nt["session"], {"id": practice["id"], "answered_count": 4, "total_questions": 15})
+
+        # Hamma savolga javob berilgan (yakunlanmagan bo'lsa ham) — keyingi bilet
+        self._answer_all(practice)
+        nt = self.client.get("/api/v1/home/").data["next_ticket"]
+        self.assertEqual((nt["slug"], nt["session"]), ("bilet-2", None))
+        self.assertEqual(self.client.get("/api/v1/home/").data["tickets_solved"], 1)
+
+        # Yakunlangan mashq — bilet yechilgan; hammasi tugasa None
+        p2 = self.client.post(f"/api/v1/topics/{self.topic2.slug}/practice/").data
+        self.client.post(f"/api/v1/sessions/{p2['id']}/finish/")
+        r = self.client.get("/api/v1/home/")
+        self.assertIsNone(r.data["next_ticket"])
+        self.assertEqual(r.data["tickets_solved"], 2)
+
+        # Boshqa foydalanuvchining progressi aralashmaydi
+        self.auth(self.other)
+        self.assertEqual(self.client.get("/api/v1/home/").data["next_ticket"]["slug"], "bilet-1")
+
+    def test_calendar_week(self):
+        from datetime import date
+        from results import services
+        week = services.daily_progress(self.user, today=date(2026, 12, 15))["calendar_week"]  # seshanba
+        self.assertEqual([d["label"] for d in week], ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"])
+        self.assertEqual(week[0]["date"], date(2026, 12, 14))
+        self.assertEqual([d["is_today"] for d in week], [False, True] + [False] * 5)
+        self.assertEqual([d["is_future"] for d in week], [False, False] + [True] * 5)
+
     def test_daily_goal(self):
         self.auth()
         r = self.client.post("/api/v1/me/goal/", {"daily_goal": 50}, format="json")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.data["daily"]["goal"], 50)
         self.assertEqual(self.client.get("/api/v1/me/").data["daily_goal"], 50)
+        self.assertEqual(self.client.get("/api/v1/me/").data["daily_goal_choices"], [10, 20, 30, 50])
         self.assertEqual(self.client.post("/api/v1/me/goal/", {"daily_goal": 3}, format="json").status_code, 400)
 
     @staticmethod

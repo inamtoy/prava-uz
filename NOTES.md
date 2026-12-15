@@ -203,3 +203,23 @@ Foydalanuvchi so'rovi. Til qo'shilmadi (foydalanuvchi: "hozir shart emas").
 - **Ogohlantirish:** `#F2A900` faqat fon/ikon; matn uchun `warningText` (`#8A5A00`) — oq fonda ≥ 4.5:1. Qorong'i rejimda primary `#2F74B8` (oq matn bilan ≥ 4.5:1), havola/aktiv tab uchun `primaryText` `#8AB4E0`.
 - Tasdiqlash oynalari (`AlertDialog`) bottom sheet'ga o'tdi; yuklanishda skeleton; xato/bo'sh holatlar uchun `ErrorState`/`EmptyState`. Yangi paket qo'shilmagan.
 - `mobile/test/layout_360_test.dart` — asosiy ekranlar 360px'da yorug'/qorong'i rejimda overflow'siz chizilishini tekshiradi.
+
+## Mobil ilova: bosh sahifa va sozlamalar redizayni (2026-12-15)
+Manba: `design/prava-redesign.html` (faqat namuna, WebView emas).
+- **Tokenlar** `mobile/lib/theme.dart` da: namunadagi `:root` ranglari, radiuslar (hero 24, karta 20, tugma 14), oraliqlar (16/12). Qorong'i palitra o'zim tanladim, matn kontrasti hammasi ≥ 4.5:1 (skript bilan tekshirildi). Butun ilovaga ta'sir qiladi: kartalar chegarasiz va yumaloqroq.
+- **Shrift: Onest** 400/500/700, `mobile/assets/fonts/` (OFL). Google Fonts'dagi o'zgaruvchan shriftdan fontTools bilan statik nusxa olindi. `google_fonts` paketi olib tashlandi: shrift endi internetsiz ishlaydi. Bu faqat mobil ilovaga tegishli, saytda Barlow/Inter qoladi.
+- **Yo'l va belgilar** `widgets/road_art.dart` da: `CustomPainter`, SVG koordinatalari aynan ko'chirilgan, yangi paket yo'q.
+- **Hero** = keyingi yechilmagan bilet (`/home/` → `next_ticket`, `tickets_solved`, `tickets_total`).
+  - Bilet yechilgan hisoblanadi: mashq yakunlangan yoki biletdagi hamma savolga javob berilgan.
+  - Kamida bitta javobli ochiq mashq bo'lsa, hero "Davom ettirish" ko'rsatadi.
+  - Hamma bilet yechilgan bo'lsa, imtihonga taklif qiladi.
+- **Hafta qatori**: `daily.calendar_week`, ya'ni joriy hafta Du–Ya. Eski `week` (oxirgi 7 kun) eski ilova versiyalari uchun qoldirildi.
+- **Olib tashlandi**:
+  - "Tayyorgarlikni boshlang" bloki;
+  - seriya kartasi;
+  - imtihon kartasi;
+  - bosh sahifadagi maqsad tanlash (u endi Sozlamalar → "Kunlik maqsad" da). `/me/` javobiga `daily_goal_choices` qo'shildi.
+- **"Belgilarni mashq qiling" bloki yo'q**: savollarda belgi turkumi saqlanmaydi, soxta foiz qo'yilmadi. Ma'lumot paydo bo'lsa, `RoadSign` tayyor turibdi.
+- Sozlamalardagi profil kartasi → `screens/profile_edit.dart` (ism, email; login faqat o'qish uchun).
+- Progress 0 bo'lsa to'ldiruvchi chiziq chizilmaydi (`AppProgressBar` o'z painteri bilan).
+- Pastki menyu ikonkalari faqat outline.

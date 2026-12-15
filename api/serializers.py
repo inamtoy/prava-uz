@@ -16,12 +16,16 @@ def user_data(user):
         "first_name": user.first_name,
         "email": user.email,
         "daily_goal": user.daily_goal,
+        "daily_goal_choices": [v for v, _ in user.DAILY_GOAL_CHOICES],
         "show_in_leaderboard": user.show_in_leaderboard,
     }
 
 
 def daily_data(d):
-    return {**d, "week": [{**w, "date": w["date"].isoformat()} for w in d["week"]]}
+    def days(rows):
+        return [{**w, "date": w["date"].isoformat()} for w in rows]
+
+    return {**d, "week": days(d["week"]), "calendar_week": days(d["calendar_week"])}
 
 
 def current_data(exam):
