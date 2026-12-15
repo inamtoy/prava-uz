@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prava.uz redesign: bosh sahifa va sozlamalar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+/* DIZAYN TOKENLARI: ilova mavzusiga shu qiymatlar ko'chiriladi */
+:root{
+  --primary:#0054A6; --primary-dark:#00468C; --on-primary-muted:#D3E5F8;
+  --primary-soft:#D9E8F8; --on-primary-soft:#00396F;
+  --bg:#F4F6FA; --card:#FFFFFF; --text:#0E1B2C; --text-muted:#5A6778;
+  --divider:#EEF1F5; --track:#E6EAF0; --switch-off:#8793A3; --danger:#B81C24;
+  --sign-red:#D3222A; --sign-yellow:#F8B800;
+  --r-hero:24px; --r-card:20px; --r-button:14px;
+  --pad:16px; --gap:12px;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#DDE2EA;font-family:Onest,sans-serif;color:var(--text);font-size:14px;line-height:1.35;padding:32px 16px;display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start}
+button{font-family:inherit;border:0;cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.97)}
+.phone{width:360px;background:var(--bg);border-radius:32px;overflow:hidden}
+.screen{padding:24px var(--pad) var(--pad);display:flex;flex-direction:column;gap:var(--gap)}
+.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}
+.title{font-size:22px;font-weight:700;letter-spacing:-.3px}
+.section{font-size:16px;font-weight:700;padding:8px 4px 0}
+.muted{color:var(--text-muted);font-size:12px}
+.card{background:var(--card);border-radius:var(--r-card);padding:var(--pad)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--primary-soft);color:var(--on-primary-soft);font-weight:700;display:flex;align-items:center;justify-content:center}
+.bar{height:4px;border-radius:4px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary);transition:width .3s}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--primary);color:#fff;border-radius:var(--r-hero);padding:20px}
+.hero svg{position:absolute;right:0;top:0}
+.hero .in{position:relative}
+.hero .sub{font-size:13px;color:var(--on-primary-muted)}
+.hero .num{font-size:60px;font-weight:700;line-height:1.05;letter-spacing:-2px}
+.hero button{width:100%;height:50px;margin-top:18px;border-radius:var(--r-button);background:#fff;color:var(--primary-dark);font-size:16px;font-weight:700}
+
+/* Hafta */
+.week{display:flex;justify-content:space-between;margin-top:12px}
+.day{text-align:center;font-size:11px;color:var(--text-muted)}
+.day span{width:30px;height:30px;border-radius:50%;background:#EDF0F5;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.day.done span{background:var(--primary);color:#fff}
+.day.today{color:var(--primary);font-weight:700}.day.today span{background:none;border:2px solid var(--primary)}
+
+/* Belgilar */
+.signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sign{background:var(--card);border-radius:var(--r-card);padding:14px;display:flex;flex-direction:column;gap:10px;font-weight:500}
+
+/* Pastki menyu */
+.nav{display:flex;background:var(--card);border-top:1px solid #E9EDF2;padding:10px 6px 18px}
+.nav div{flex:1;text-align:center;font-size:11px;color:var(--text-muted)}
+.nav i{display:block;font-size:24px;margin-bottom:2px}
+.nav .on{color:var(--primary);font-weight:700}
+
+/* Sozlamalar */
+.list{padding:4px 16px}
+.item{display:flex;align-items:center;gap:12px;min-height:52px}
+.item+.item{border-top:1px solid var(--divider)}
+.item>i{font-size:20px;color:var(--text-muted)}
+.end{margin-left:auto}
+.switch{width:44px;height:26px;border-radius:26px;background:var(--switch-off);padding:3px;display:flex;margin-left:auto}
+.switch b{width:20px;height:20px;border-radius:50%;background:#fff}
+.switch[aria-checked=true]{background:var(--primary);justify-content:flex-end}
+.theme{flex:1;background:none;padding:0;color:var(--text-muted);font-size:12px}
+.theme span{display:block;height:64px;border-radius:14px;border:2px solid #DDE3EB;padding:10px;margin-bottom:6px}
+.theme em{display:block;height:8px;width:70%;border-radius:4px}
+.theme em+em{height:20px;width:100%;margin-top:6px;border-radius:5px}
+.theme[aria-pressed=true]{color:var(--primary);font-weight:700}
+.theme[aria-pressed=true] span{border-color:var(--primary)}
+.logout{height:50px;background:none;color:var(--danger);font-size:15px;font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- 1-EKRAN: BOSH SAHIFA -->
+<main class="phone">
+  <div class="screen">
+    <div class="row between">
+      <div><p class="title">Salom, Inomjon</p><p class="muted" style="font-size:13px">1-bilet yechildi, davom etamiz</p></div>
+      <div class="avatar">I</div>
+    </div>
+
+    <!-- Hero: har doim KEYINGI yechilmagan bilet. Ekrandagi yagona asosiy tugma -->
+    <section class="hero">
+      <svg width="150" height="210" viewBox="0 0 150 210" aria-hidden="true"><path d="M92 0H106L150 120V210H10Z" fill="#00468C"/><path d="M98 14L97 34M96 50L93 78M91 98L86 136M83 160L77 210" stroke="#fff" stroke-width="5" fill="none"/></svg>
+      <div class="in"><p class="sub">Keyingi bilet</p><p class="num">2</p><p class="sub">13 ta savol</p><button>Biletni boshlash</button></div>
+    </section>
+
+    <!-- Bugungi maqsad: hafta kunlari namuna ma'lumot -->
+    <section class="card">
+      <div class="row between"><p style="font-size:15px;font-weight:700">Bugungi maqsad</p><p><b style="font-size:20px">0</b><span class="muted"> / 20 savol</span></p></div>
+      <div class="week">
+        <div class="day done"><span><i class="ti ti-check"></i></span>Du</div><div class="day today"><span></span>Se</div><div class="day"><span></span>Ch</div><div class="day"><span></span>Pa</div><div class="day"><span></span>Ju</div><div class="day"><span></span>Sh</div><div class="day"><span></span>Ya</div>
+      </div>
+    </section>
+
+    <!-- Belgilar: foizlar namuna ma'lumot -->
+    <h2 class="section">Belgilarni mashq qiling</h2>
+    <section class="signs">
+      <div class="sign"><svg width="46" height="44" viewBox="0 0 46 44" aria-hidden="true"><path d="M23 4L42 39H4Z" fill="#fff" stroke="#D3222A" stroke-width="5" stroke-linejoin="round"/><path d="M23 16V27M23 31V34" stroke="#0E1B2C" stroke-width="4"/></svg>Ogohlantiruvchi<div class="bar"><i style="width:18%"></i></div></div>
+      <div class="sign"><svg width="46" height="44" viewBox="0 0 46 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#D3222A"/><rect x="9" y="18" width="26" height="8" fill="#fff"/></svg>Taqiqlovchi<div class="bar"><i style="width:10%"></i></div></div>
+      <div class="sign"><svg width="46" height="44" viewBox="0 0 46 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#0054A6"/><path d="M22 34V13M14 20L22 11L30 20" stroke="#fff" stroke-width="5" fill="none"/></svg>Buyuruvchi<div class="bar"><i style="width:6%"></i></div></div>
+      <div class="sign"><svg width="46" height="44" viewBox="0 0 46 44" aria-hidden="true"><rect x="8" y="8" width="28" height="28" rx="3" transform="rotate(45 22 22)" fill="#fff" stroke="#0E1B2C" stroke-width="1.5"/><rect x="13" y="13" width="18" height="18" transform="rotate(45 22 22)" fill="#F8B800"/></svg>Imtiyoz<div class="bar"><i style="width:0"></i></div></div>
+    </section>
+
+    <section class="card">
+      <div class="row between" style="margin-bottom:8px"><p style="font-weight:500">Imtihonga tayyorgarlik</p><p class="muted" style="font-size:13px">27 / 1350</p></div>
+      <div class="bar"><i style="width:2%"></i></div>
+    </section>
+  </div>
+  <nav class="nav"><div class="on"><i class="ti ti-home"></i>Bosh</div><div><i class="ti ti-cards"></i>Biletlar</div><div><i class="ti ti-stopwatch"></i>Imtihon</div><div><i class="ti ti-trophy"></i>Reyting</div><div><i class="ti ti-user"></i>Profil</div></nav>
+</main>
+
+<!-- 2-EKRAN: SOZLAMALAR -->
+<main class="phone">
+  <div class="screen">
+    <div class="row" style="min-height:44px"><i class="ti ti-arrow-left" style="font-size:22px"></i><p class="title">Sozlamalar</p></div>
+
+    <!-- Bosilganda ism, email va login turgan tahrirlash sahifasi ochiladi -->
+    <section class="card row"><div class="avatar" style="width:52px;height:52px;font-size:20px;background:var(--primary);color:#fff">I</div><div><p style="font-size:16px;font-weight:700">Inomjon</p><p class="muted">demo@prava.uz</p></div><i class="ti ti-pencil end" style="font-size:20px;color:var(--primary)"></i></section>
+
+    <h2 class="section">Koʻrinish</h2>
+    <section class="card row" style="gap:10px">
+      <button class="theme" aria-pressed="true"><span style="background:#F4F6FA"><em style="background:#0054A6"></em><em style="background:#fff"></em></span>Yorugʻ</button>
+      <button class="theme" aria-pressed="false"><span style="background:#0E1B2C"><em style="background:#6DB1F2"></em><em style="background:#22344B"></em></span>Qorongʻi</button>
+      <button class="theme" aria-pressed="false"><span style="background:linear-gradient(90deg,#F4F6FA 50%,#0E1B2C 50%)"><em style="background:#3E8AD6"></em><em style="background:#8C9AAC"></em></span>Tizim</button>
+    </section>
+
+    <h2 class="section">Javob berganda</h2>
+    <section class="card list">
+      <div class="item"><i class="ti ti-device-mobile-vibration"></i>Vibratsiya<button class="switch" role="switch" aria-checked="true" aria-label="Vibratsiya"><b></b></button></div>
+      <div class="item"><i class="ti ti-volume"></i>Ovoz<button class="switch" role="switch" aria-checked="false" aria-label="Ovoz"><b></b></button></div>
+      <div class="item"><i class="ti ti-sparkles"></i>Animatsiyalar<button class="switch" role="switch" aria-checked="true" aria-label="Animatsiyalar"><b></b></button></div>
+    </section>
+
+    <h2 class="section">Mashq va hisob</h2>
+    <section class="card list">
+      <div class="item"><i class="ti ti-target"></i>Kunlik maqsad<span class="muted end" style="font-size:13px">20 savol</span><i class="ti ti-chevron-right"></i></div>
+      <div class="item"><i class="ti ti-lock"></i>Parolni oʻzgartirish<i class="ti ti-chevron-right end"></i></div>
+    </section>
+    <button class="logout">Hisobdan chiqish</button>
+  </div>
+</main>
+
+<script>
+document.querySelectorAll('.switch').forEach(b=>b.onclick=()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'));
+const themes=document.querySelectorAll('.theme');
+themes.forEach(b=>b.onclick=()=>themes.forEach(x=>x.setAttribute('aria-pressed',x===b)));
+</script>
+</body>
+</html>
