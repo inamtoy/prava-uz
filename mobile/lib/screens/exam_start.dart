@@ -101,9 +101,9 @@ class _ExamStartScreenState extends State<ExamStartScreen> {
                   AppCard(
                     padding: const EdgeInsets.symmetric(vertical: AppSpace.xl, horizontal: AppSpace.lg),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-                      LimitSign(value: '$count', label: 'savol'),
-                      LimitSign(value: '$minutes', label: 'daqiqa'),
-                      LimitSign(value: '$mistakes', label: 'xato'),
+                      FigureTile(value: '$count', label: 'savol'),
+                      FigureTile(value: '$minutes', label: 'daqiqa'),
+                      FigureTile(value: '$mistakes', label: 'xato'),
                     ]),
                   ),
                   const SizedBox(height: AppSpace.xl),

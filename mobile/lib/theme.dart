@@ -183,6 +183,8 @@ class AppText {
   static TextStyle get button => _f(16, FontWeight.w700, 1.2);
   static TextStyle get label => _f(13, FontWeight.w500, 1.3, ls: .1);
   static TextStyle get caption => _f(12, FontWeight.w400, 1.35);
+  /// Ikkinchi darajali izoh (namunadagi `.muted` 13 px).
+  static TextStyle get sub => _f(13, FontWeight.w400, 1.4).copyWith(color: AppColors.ink3);
 }
 
 extension TextStyleX on TextStyle {

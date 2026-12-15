@@ -162,7 +162,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
           ),
-          const _Header('Koʻrinish'),
+          const SectionHeader('Koʻrinish', top: AppSpace.xl - 4),
           AppCard(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,27 +185,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
-          const _Header('Javob berganda'),
-          _Group(children: [
-            _SwitchRow(icon: Icons.vibration_outlined, label: 'Vibratsiya', value: _s.vibration, onChanged: _s.setVibration),
-            _SwitchRow(icon: Icons.volume_up_outlined, label: 'Ovoz', value: _s.sound, onChanged: _s.setSound),
-            _SwitchRow(icon: Icons.auto_awesome_outlined, label: 'Animatsiyalar', value: _s.animations, onChanged: _s.setAnimations),
+          const SectionHeader('Javob berganda', top: AppSpace.xl - 4),
+          ListGroup(children: [
+            SwitchRow(icon: Icons.vibration_outlined, label: 'Vibratsiya', value: _s.vibration, onChanged: _s.setVibration),
+            SwitchRow(icon: Icons.volume_up_outlined, label: 'Ovoz', value: _s.sound, onChanged: _s.setSound),
+            SwitchRow(icon: Icons.auto_awesome_outlined, label: 'Animatsiyalar', value: _s.animations, onChanged: _s.setAnimations),
           ]),
-          const _Header('Mashq va hisob'),
-          _Group(children: [
-            _Row(icon: Icons.track_changes_outlined, label: 'Kunlik maqsad', value: '$goal savol', onTap: _pickGoal),
-            _Row(icon: Icons.lock_outline, label: 'Parolni oʻzgartirish', onTap: _changePassword),
-            _SwitchRow(
+          const SectionHeader('Mashq va hisob', top: AppSpace.xl - 4),
+          ListGroup(children: [
+            ListRow(icon: Icons.track_changes_outlined, label: 'Kunlik maqsad', value: '$goal savol', onTap: _pickGoal),
+            ListRow(icon: Icons.lock_outline, label: 'Parolni oʻzgartirish', onTap: _changePassword),
+            SwitchRow(
               icon: Icons.emoji_events_outlined,
               label: 'Reytingda koʻrinish',
               value: user['show_in_leaderboard'] != false,
               onChanged: _setLeaderboard,
             ),
           ]),
-          const _Header('Ilova haqida'),
-          _Group(children: [
-            _Row(icon: Icons.info_outline, label: 'Versiya', value: _version ?? '—'),
-            _Row(
+          const SectionHeader('Ilova haqida', top: AppSpace.xl - 4),
+          ListGroup(children: [
+            ListRow(icon: Icons.info_outline, label: 'Versiya', value: _version ?? '—'),
+            ListRow(
               icon: Icons.system_update_outlined,
               label: 'Yangilanishni tekshirish',
               onTap: _checking ? null : _checkUpdate,
@@ -228,105 +228,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
-}
-
-/// Bo'lim sarlavhasi (namunadagi `.section`: 16px, qalin).
-class _Header extends StatelessWidget {
-  const _Header(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(AppSpace.xs, AppSpace.xl - 4, AppSpace.xs, AppSpace.md),
-    child: Semantics(header: true, child: Text(text, style: AppText.h3)),
-  );
-}
-
-/// Sozlamalar guruhi: bitta karta ichida, qatorlar orasida nozik chiziq.
-class _Group extends StatelessWidget {
-  const _Group({required this.children});
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) => AppCard(
-    padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
-    child: Column(children: [
-      for (var i = 0; i < children.length; i++) ...[
-        if (i > 0) const Divider(indent: AppSpace.cardPad, endIndent: AppSpace.cardPad),
-        children[i],
-      ],
-    ]),
-  );
-}
-
-/// Ro'yxat qatori: ikon, nom, o'ngda qiymat/strelka. Balandligi kamida 52, matn kerak bo'lsa o'raladi.
-class _Row extends StatelessWidget {
-  const _Row({required this.icon, required this.label, this.value, this.onTap, this.trailing});
-  final IconData icon;
-  final String label;
-  final String? value;
-  final VoidCallback? onTap;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 52),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpace.cardPad, vertical: AppSpace.sm),
-        child: Row(
-          children: [
-            Icon(icon, size: AppIcon.sm, color: AppColors.ink3),
-            const SizedBox(width: AppSpace.md),
-            Expanded(child: Text(label, style: AppText.bodyMd)),
-            if (value != null) ...[
-              const SizedBox(width: AppSpace.sm),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 140),
-                child: Text(value!, textAlign: TextAlign.end, style: AppText.bodySm.copyWith(fontSize: 13, color: AppColors.ink3)),
-              ),
-            ],
-            if (trailing != null) ...[const SizedBox(width: AppSpace.sm), trailing!]
-            else if (onTap != null) ...[
-              const SizedBox(width: AppSpace.xs),
-              Icon(Icons.chevron_right_outlined, size: AppIcon.sm, color: AppColors.ink3),
-            ],
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-/// Kalitli qator: butun qator bosiladi (48+ px), kalit holati ekran o'quvchiga aytiladi.
-class _SwitchRow extends StatelessWidget {
-  const _SwitchRow({required this.icon, required this.label, required this.value, required this.onChanged});
-  final IconData icon;
-  final String label;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: InkWell(
-      onTap: () => onChanged(!value),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 52),
-        child: Padding(
-          padding: const EdgeInsets.only(left: AppSpace.cardPad, right: AppSpace.sm),
-          child: Row(
-            children: [
-              Icon(icon, size: AppIcon.sm, color: AppColors.ink3),
-              const SizedBox(width: AppSpace.md),
-              Expanded(child: Text(label, style: AppText.bodyMd)),
-              Switch(value: value, onChanged: onChanged),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 /// Mavzu plitkasi: o'sha mavzuning kichik ko'rinishi (fon, urg'u chizig'i, karta) va nomi.

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../api.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import '../widgets/road_art.dart';
 import '../widgets/ui.dart';
 import 'quiz.dart';
 
@@ -188,7 +187,7 @@ class _Header extends StatelessWidget {
           children: [
             Text(name.isEmpty ? 'Salom!' : 'Salom, $name', style: AppText.h1),
             const SizedBox(height: 2),
-            Text(subtitle, style: AppText.bodySm.copyWith(fontSize: 13, color: AppColors.ink3)),
+            Text(subtitle, style: AppText.sub),
           ],
         ),
       ),
@@ -219,7 +218,7 @@ class _Hero extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = ticket;
     final session = t?['session'] as Map?;
-    final sub = AppText.bodySm.copyWith(fontSize: 13, color: AppColors.onPrimaryMuted);
+    final sub = HeroPanel.sub;
 
     final List<Widget> body;
     final String cta;
@@ -227,14 +226,14 @@ class _Hero extends StatelessWidget {
       body = [
         Text('Biletlar', style: sub),
         const SizedBox(height: AppSpace.xs),
-        Text('Mashqni davom ettiring', style: AppText.h1.copyWith(fontSize: 26, color: AppColors.onPrimary)),
+        Text('Mashqni davom ettiring', style: HeroPanel.title),
       ];
       cta = 'Biletni tanlash';
     } else if (t == null) {
       body = [
         Text('Hamma biletlar yechildi', style: sub),
         const SizedBox(height: AppSpace.xs),
-        Text('Imtihonga tayyormisiz?', style: AppText.h1.copyWith(fontSize: 26, color: AppColors.onPrimary)),
+        Text('Imtihonga tayyormisiz?', style: HeroPanel.title),
         const SizedBox(height: AppSpace.xs),
         Text('Haqiqiy imtihon sharoitida oʻzingizni sinang', style: sub),
       ];
@@ -244,7 +243,7 @@ class _Hero extends StatelessWidget {
       final total = session?['total_questions'] as int? ?? (t['question_count'] as int? ?? 0);
       body = [
         Text(session != null ? 'Yarim qolgan bilet' : 'Keyingi bilet', style: sub),
-        Text('${t['number']}', style: AppText.hero.c(AppColors.onPrimary), semanticsLabel: '${t['name']}'),
+        Text('${t['number']}', style: HeroPanel.number, semanticsLabel: '${t['name']}'),
         Text(session != null ? '$answered / $total savol yechildi' : '${t['question_count']} ta savol', style: sub),
         if (session != null) ...[
           const SizedBox(height: AppSpace.sm),
@@ -263,101 +262,21 @@ class _Hero extends StatelessWidget {
       cta = session != null ? 'Davom ettirish' : 'Biletni boshlash';
     }
 
-    return ClipRRect(
-      borderRadius: AppRadius.rHero,
-      child: ColoredBox(
-        color: AppColors.primary,
-        child: Stack(
-          children: [
-            // Yo'l hero balandligi bo'yicha cho'ziladi (katta shriftda ham pastgacha yetadi)
-            const Positioned(right: 0, top: 0, bottom: 0, child: HeroRoad()),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Matn yo'l chiziqlari ustiga tushmasin — o'ng tomonda yo'l uchun joy qoldiriladi
-                  Padding(
-                    padding: const EdgeInsets.only(right: 80),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: body),
-                  ),
-                  const SizedBox(height: 18),
-                  _HeroButton(label: cta, loading: busy, onPressed: onPressed),
-                ],
-              ),
-            ),
-          ],
-        ),
+    return HeroPanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Matn yo'l chiziqlari ustiga tushmasin — o'ng tomonda yo'l uchun joy qoldiriladi
+          Padding(
+            padding: const EdgeInsets.only(right: 80),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: body),
+          ),
+          const SizedBox(height: 18),
+          HeroButton(label: cta, loading: busy, onPressed: onPressed),
+        ],
       ),
     );
   }
-}
-
-/// Hero ichidagi oq tugma (ko'k fonda): balandligi kamida 50, matn kerak bo'lsa ikki qatorga o'tadi.
-class _HeroButton extends StatelessWidget {
-  const _HeroButton({required this.label, required this.loading, required this.onPressed});
-  final String label;
-  final bool loading;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => Pressable(
-    enabled: !loading,
-    child: SizedBox(
-      width: double.infinity,
-      child: FilledButton(
-        onPressed: loading ? () {} : onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: AppColors.signWhite,
-          foregroundColor: AppColors.onHeroButton,
-          minimumSize: const Size(48, 50),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.rButton),
-        ),
-        child: loading
-            ? const SizedBox(
-                width: AppIcon.sm,
-                height: AppIcon.sm,
-                child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.onHeroButton),
-              )
-            : Text(label, textAlign: TextAlign.center, style: AppText.button.c(AppColors.onHeroButton)),
-      ),
-    ),
-  );
-}
-
-/// Ixcham qator-karta: ikon, sarlavha, izoh, strelka. Balandligi kamida 56.
-class _QuickRow extends StatelessWidget {
-  const _QuickRow({required this.icon, required this.color, required this.background, required this.title, required this.subtitle, this.onTap});
-  final IconData icon;
-  final Color color, background;
-  final String title, subtitle;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => AppCard(
-    onTap: onTap,
-    padding: const EdgeInsets.symmetric(horizontal: AppSpace.cardPad, vertical: AppSpace.md),
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 40),
-      child: Row(
-        children: [
-          IconTile(icon: icon, color: color, background: background, size: 40),
-          const SizedBox(width: AppSpace.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: AppText.bodyMd.w(FontWeight.w500)),
-                Text(subtitle, style: AppText.caption.copyWith(fontSize: 13, color: AppColors.ink3)),
-              ],
-            ),
-          ),
-          Icon(Icons.chevron_right_outlined, color: AppColors.ink3),
-        ],
-      ),
-    ),
-  );
 }
 
 class _ResumeRow extends StatelessWidget {
@@ -373,7 +292,7 @@ class _ResumeRow extends StatelessWidget {
     final what = isExam
         ? 'Imtihon · ${((current['time_left'] as int? ?? 0) ~/ 60)} daqiqa qoldi'
         : (current['topic'] as String? ?? 'Xatolar ustida ishlash');
-    return _QuickRow(
+    return ActionCard(
       icon: isExam ? Icons.timer_outlined : Icons.play_circle_outline,
       color: AppColors.primaryText,
       background: AppColors.primarySoft,
@@ -390,7 +309,7 @@ class _MistakesRow extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => _QuickRow(
+  Widget build(BuildContext context) => ActionCard(
     icon: Icons.replay_outlined,
     color: AppColors.danger,
     background: AppColors.dangerSoft,
@@ -498,7 +417,7 @@ class _Overall extends StatelessWidget {
           spacing: AppSpace.sm,
           children: [
             Text('Imtihonga tayyorgarlik', style: AppText.bodyMd.w(FontWeight.w500)),
-            Text('$solved / $total', style: AppText.bodySm.copyWith(fontSize: 13, color: AppColors.ink3)),
+            Text('$solved / $total', style: AppText.sub),
           ],
         ),
         const SizedBox(height: AppSpace.sm),

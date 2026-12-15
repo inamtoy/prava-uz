@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api.dart';
+import 'road_art.dart';
 import '../settings.dart';
 import '../theme.dart';
 
@@ -149,19 +150,21 @@ class AppCard extends StatelessWidget {
   }
 }
 
-/// Bo'lim sarlavhasi + ixtiyoriy "Hammasi (60)" havolasi.
+/// Bo'lim sarlavhasi (namunadagi `.section`: 16 px, qalin, chetdan 4 px) + ixtiyoriy "Hammasi (60)" havolasi.
+/// `top` — oldingi blokdan ajratuvchi bo'shliq (ro'yxat ichida bo'lim boshlanganda).
 class SectionHeader extends StatelessWidget {
-  const SectionHeader(this.title, {super.key, this.action, this.onAction});
+  const SectionHeader(this.title, {super.key, this.action, this.onAction, this.top = 0});
   final String title;
   final String? action;
   final VoidCallback? onAction;
+  final double top;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpace.sm),
+    padding: EdgeInsets.fromLTRB(AppSpace.xs, top, AppSpace.xs, AppSpace.md),
     child: Row(
       children: [
-        Expanded(child: Text(title, style: AppText.h3)),
+        Expanded(child: Semantics(header: true, child: Text(title, style: AppText.h3))),
         if (action != null)
           TextButton(
             onPressed: onAction,
@@ -170,6 +173,52 @@ class SectionHeader extends StatelessWidget {
           ),
       ],
     ),
+  );
+}
+
+/// Sahifa sarlavhasi + izoh (namunadagi `.title` 22 px va `.muted` 13 px) — AppBar'siz tab ekranlari uchun.
+class PageHeader extends StatelessWidget {
+  const PageHeader(this.title, {super.key, this.subtitle, this.trailing});
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(header: true, child: Text(title, style: AppText.h1)),
+            if (subtitle != null) ...[
+              const SizedBox(height: 2),
+              Text(subtitle!, style: AppText.sub),
+            ],
+          ],
+        ),
+      ),
+      if (trailing != null) ...[const SizedBox(width: AppSpace.md), trailing!],
+    ],
+  );
+}
+
+/// Ekran ro'yxati: ekran chetlari, kartalar orasida `gap`, elementlar yumshoq paydo bo'ladi.
+class ScreenList extends StatelessWidget {
+  const ScreenList({super.key, required this.children, this.padding, this.animate = true});
+  final List<Widget> children;
+  final EdgeInsetsGeometry? padding;
+  final bool animate;
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: padding ?? const EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.sm, AppSpace.screen, AppSpace.xl),
+    children: [
+      for (var i = 0; i < children.length; i++) ...[
+        if (i > 0) const SizedBox(height: AppSpace.gap),
+        animate ? Appear(delay: Duration(milliseconds: 30 * i.clamp(0, 8)), child: children[i]) : children[i],
+      ],
+    ],
   );
 }
 
@@ -327,6 +376,279 @@ class _BarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BarPainter old) => old.value != value || old.color != color || old.track != track;
+}
+
+/// Hero panel (namunadagi `.hero`): ko'k fon, radius 24, o'ngda yo'l rasmi. Ekrandagi asosiy blok.
+/// `road: false` — yo'lsiz (matn butun kenglikda).
+class HeroPanel extends StatelessWidget {
+  const HeroPanel({super.key, required this.child, this.road = true, this.padding = const EdgeInsets.all(20)});
+  final Widget child;
+  final bool road;
+  final EdgeInsetsGeometry padding;
+
+  /// Hero ichidagi matn uslublari.
+  static TextStyle get sub => AppText.sub.c(AppColors.onPrimaryMuted);
+  static TextStyle get title => AppText.h1.copyWith(fontSize: 26, color: AppColors.onPrimary);
+  static TextStyle get number => AppText.hero.c(AppColors.onPrimary);
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: AppRadius.rHero,
+    child: ColoredBox(
+      color: AppColors.primary,
+      child: Stack(
+        children: [
+          // Yo'l hero balandligi bo'yicha cho'ziladi (katta shriftda ham pastgacha yetadi)
+          if (road) const Positioned(right: 0, top: 0, bottom: 0, child: HeroRoad()),
+          Padding(padding: padding, child: child),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Hero ichidagi oq tugma (ko'k fonda): balandligi kamida 50, matn kerak bo'lsa ikki qatorga o'tadi.
+class HeroButton extends StatelessWidget {
+  const HeroButton({super.key, required this.label, required this.onPressed, this.loading = false, this.icon});
+  final String label;
+  final bool loading;
+  final IconData? icon;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    enabled: !loading && onPressed != null,
+    child: SizedBox(
+      width: double.infinity,
+      child: FilledButton(
+        onPressed: loading ? () {} : onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.signWhite,
+          foregroundColor: AppColors.onHeroButton,
+          minimumSize: const Size(48, 50),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
+          shape: RoundedRectangleBorder(borderRadius: AppRadius.rButton),
+        ),
+        child: loading
+            ? const SizedBox(
+                width: AppIcon.sm,
+                height: AppIcon.sm,
+                child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.onHeroButton),
+              )
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[Icon(icon, size: AppIcon.sm, color: AppColors.onHeroButton), const SizedBox(width: AppSpace.sm)],
+                  Flexible(child: Text(label, textAlign: TextAlign.center, style: AppText.button.c(AppColors.onHeroButton))),
+                ],
+              ),
+      ),
+    ),
+  );
+}
+
+/// Katta raqam + izoh (hero ichida yoki kartada): "20 / savol", "25 / daqiqa".
+class FigureTile extends StatelessWidget {
+  const FigureTile({super.key, required this.value, required this.label, this.onHero = false, this.color});
+  final String value;
+  final String label;
+  final bool onHero;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: AppSpace.md),
+    decoration: BoxDecoration(
+      color: onHero ? AppColors.primaryPressed : AppColors.surface2,
+      borderRadius: AppRadius.rButton,
+    ),
+    child: Column(
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(value, style: AppText.numLg.c(color ?? (onHero ? AppColors.onPrimary : AppColors.ink))),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          style: AppText.caption.c(onHero ? AppColors.onPrimaryMuted : AppColors.ink3),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Ixcham harakat kartasi: ikon, sarlavha, izoh, strelka. Balandligi kamida 56.
+class ActionCard extends StatelessWidget {
+  const ActionCard({
+    super.key,
+    required this.icon,
+    required this.color,
+    required this.background,
+    required this.title,
+    this.subtitle,
+    this.onTap,
+    this.trailing,
+  });
+  final IconData icon;
+  final Color color, background;
+  final String title;
+  final String? subtitle;
+  final VoidCallback? onTap;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    onTap: onTap,
+    padding: const EdgeInsets.symmetric(horizontal: AppSpace.cardPad, vertical: AppSpace.md),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 40),
+      child: Row(
+        children: [
+          IconTile(icon: icon, color: color, background: background, size: 40),
+          const SizedBox(width: AppSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AppText.bodyMd.w(FontWeight.w500)),
+                if (subtitle != null) Text(subtitle!, style: AppText.sub),
+              ],
+            ),
+          ),
+          if (trailing != null) ...[const SizedBox(width: AppSpace.sm), trailing!]
+          else if (onTap != null) Icon(Icons.chevron_right_outlined, color: AppColors.ink3),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Ro'yxat guruhi (namunadagi `.card.list`): bitta karta ichida qatorlar, orasida nozik chiziq.
+class ListGroup extends StatelessWidget {
+  const ListGroup({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+    child: Column(children: [
+      for (var i = 0; i < children.length; i++) ...[
+        if (i > 0) const Divider(indent: AppSpace.cardPad, endIndent: AppSpace.cardPad),
+        children[i],
+      ],
+    ]),
+  );
+}
+
+/// Ro'yxat qatori (`.item`): ikon, nom, o'ngda qiymat/strelka. Balandligi kamida 52, matn kerak bo'lsa o'raladi.
+class ListRow extends StatelessWidget {
+  const ListRow({
+    super.key,
+    required this.label,
+    this.icon,
+    this.leading,
+    this.subtitle,
+    this.value,
+    this.onTap,
+    this.trailing,
+    this.labelStyle,
+  });
+  final IconData? icon;
+  /// Ikon o'rniga ixtiyoriy widget (avatar, raqam).
+  final Widget? leading;
+  final String label;
+  final String? subtitle;
+  final String? value;
+  final VoidCallback? onTap;
+  final Widget? trailing;
+  final TextStyle? labelStyle;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 52),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpace.cardPad, vertical: AppSpace.sm),
+        child: Row(
+          children: [
+            if (leading != null) ...[leading!, const SizedBox(width: AppSpace.md)]
+            else if (icon != null) ...[Icon(icon, size: AppIcon.sm, color: AppColors.ink3), const SizedBox(width: AppSpace.md)],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: labelStyle ?? AppText.bodyMd),
+                  if (subtitle != null) Text(subtitle!, style: AppText.caption.c(AppColors.ink3)),
+                ],
+              ),
+            ),
+            if (value != null) ...[
+              const SizedBox(width: AppSpace.sm),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 140),
+                child: Text(value!, textAlign: TextAlign.end, style: AppText.sub),
+              ),
+            ],
+            if (trailing != null) ...[const SizedBox(width: AppSpace.sm), trailing!]
+            else if (onTap != null) ...[
+              const SizedBox(width: AppSpace.xs),
+              Icon(Icons.chevron_right_outlined, size: AppIcon.sm, color: AppColors.ink3),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// Kalitli qator: butun qator bosiladi (48+ px), kalit holati ekran o'quvchiga aytiladi.
+class SwitchRow extends StatelessWidget {
+  const SwitchRow({super.key, required this.icon, required this.label, required this.value, required this.onChanged});
+  final IconData icon;
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: InkWell(
+      onTap: () => onChanged(!value),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
+        child: Padding(
+          padding: const EdgeInsets.only(left: AppSpace.cardPad, right: AppSpace.sm),
+          child: Row(
+            children: [
+              Icon(icon, size: AppIcon.sm, color: AppColors.ink3),
+              const SizedBox(width: AppSpace.md),
+              Expanded(child: Text(label, style: AppText.bodyMd)),
+              Switch(value: value, onChanged: onChanged),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Holat belgisi: rang + ikon (faqat rangga tayanmaydi). To'g'ri / xato / kutilmoqda.
+enum Verdict { ok, bad, neutral }
+
+class VerdictIcon extends StatelessWidget {
+  const VerdictIcon(this.verdict, {super.key, this.size = AppIcon.sm});
+  final Verdict verdict;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => switch (verdict) {
+    Verdict.ok => Icon(Icons.check_circle_rounded, size: size, color: AppColors.success, semanticLabel: 'toʻgʻri'),
+    Verdict.bad => Icon(Icons.cancel_rounded, size: size, color: AppColors.danger, semanticLabel: 'xato'),
+    Verdict.neutral => Icon(Icons.radio_button_unchecked_rounded, size: size, color: AppColors.ink4),
+  };
 }
 
 /// Ism bosh harfi bilan avatar.
