@@ -213,6 +213,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ? const SizedBox(width: AppIcon.sm, height: AppIcon.sm, child: CircularProgressIndicator(strokeWidth: 2))
                   : null,
             ),
+            ListRow(
+              icon: Icons.description_outlined,
+              label: 'Litsenziyalar',
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: 'Prava Quiz',
+                applicationVersion: _version,
+                applicationLegalese: 'Ilovadagi shrift va kutubxonalar litsenziyalari',
+              ),
+            ),
           ]),
           const SizedBox(height: AppSpace.md),
           TextButton(

@@ -21,6 +21,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo.png
+    - assets/fonts/OFL.txt
   # Onest (SIL OFL 1.1, assets/fonts/OFL.txt) — Google Fonts'dagi o'zgaruvchan shriftdan 400/500/700 statik nusxalar
   fonts:
     - family: Onest

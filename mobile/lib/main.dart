@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -12,11 +13,20 @@ import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicenses();
   // Sozlama runApp'dan OLDIN o'qiladi: birinchi kadrdayoq to'g'ri mavzu (default → saqlangan sakrash yo'q)
   await AppSettings.instance.load();
   SystemChrome.setSystemUIOverlayStyle(statusBarStyle(dark: AppSettings.instance.resolveDark()));
   await Api.instance.load();
   runApp(const PravaApp());
+}
+
+/// Ilova ichidagi Onest shriftining litsenziyasi (SIL OFL 1.1) — Sozlamalar → "Litsenziyalar" sahifasida chiqadi.
+void registerFontLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(const ['Onest (shrift)'], text);
+  });
 }
 
 class PravaApp extends StatefulWidget {
