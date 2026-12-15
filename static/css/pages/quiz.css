@@ -46,14 +46,13 @@
 
 .overall-banner__rule {
   display: flex; align-items: center; gap: .875rem;
-  padding: .875rem 1rem; border-radius: 4px;
-  background: rgba(255, 255, 255, .1); border: 1.5px solid rgba(255, 255, 255, .5);
+  padding: .875rem 1rem; border-radius: 14px;
+  background: rgba(255, 255, 255, .14); border: 0;
 }
 .overall-banner__rule-icon { color: var(--primary); background: #fff; }
 .overall-banner__rule strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; color: #fff; }
 .overall-banner__rule-label {
-  display: block; font-family: var(--font-display); font-size: .75rem; font-weight: 600;
-  letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .8);
+  display: block; font-family: var(--font-display); font-size: .75rem; font-weight: 600;  color: rgba(255, 255, 255, .8);
 }
 .overall-banner__rule-hint { display: block; font-size: .8125rem; color: var(--ink-300); }
 @media (min-width: 992px) {
@@ -70,7 +69,7 @@
 .ticket {
   display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; width: 100%; min-height: 72px;
   padding: .75rem .875rem .625rem; text-align: left; font: inherit; color: var(--ink-900); cursor: pointer;
-  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 6px;
+  background: var(--surface); border: 0; border-radius: 14px;
   transition: border-color .15s, background .15s;
 }
 .ticket:hover, .ticket:focus-visible { border-color: var(--primary); outline: none; }
@@ -96,7 +95,7 @@
 
 .weak-card {
   display: flex; flex-direction: column; gap: .875rem; height: 100%;
-  padding: 1.25rem; background: var(--surface); border: 1px solid var(--line);
+  padding: 1.25rem; background: var(--surface); border: 0;
   border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
 .weak-card__level::before { display: inline-block !important; content: ""; width: 8px; height: 8px; border-radius: 50%; }
@@ -107,7 +106,7 @@
 .weak-card__title { margin: 0; font-size: 1.125rem; }
 .weak-card__stat {
   display: flex; flex-direction: column; gap: .375rem;
-  padding: .875rem 1rem; background: var(--surface-2); border-radius: 8px;
+  padding: .875rem 1rem; background: var(--surface-2); border-radius: 14px;
 }
 .weak-card__percent {
   font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.1;
@@ -123,10 +122,10 @@
 .practice-bar {
   display: flex; align-items: center; gap: .75rem;
   padding: .75rem 1rem; margin-bottom: .875rem;
-  background: var(--surface); border: 1px solid var(--line);
+  background: var(--surface); border: 0;
   border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
-.practice-bar__back { flex: 0 0 auto; width: 48px; min-height: 48px; border-radius: 8px; }
+.practice-bar__back { flex: 0 0 auto; width: 48px; min-height: 48px; border-radius: 14px; }
 .practice-bar__info { flex: 1 1 auto; min-width: 0; }
 .practice-bar__row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .practice-bar__pos { font-size: .875rem; font-weight: 700; color: var(--ink-900); white-space: nowrap; }
@@ -148,7 +147,7 @@
 .practice .explain {
   margin-top: 1.25rem; padding: 1.125rem 1.25rem;
   color: var(--ink-700); background: var(--surface-2);
-  border: 0; border-left: 4px solid var(--primary); border-radius: 4px;
+  border: 0; border-left: 4px solid var(--primary); border-radius: 14px;
   font-size: 1rem; line-height: 1.6;
   animation: explain-in var(--t) var(--ease);
 }

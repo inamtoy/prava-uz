@@ -41,6 +41,18 @@
     </form>
   </section>
 
+  <section class="card-x settings__card" id="s-goal" aria-labelledby="s-goal-h">
+    <h2 id="s-goal-h" class="settings__h">Kunlik maqsad</h2>
+    <p class="field__hint">Bir kunda nechta savol yechmoqchisiz? Bosh sahifadagi hafta kalendari shunga qarab belgilanadi.</p>
+    <form method="post" action="{% url 'set_daily_goal' %}" class="goal-choices">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="settings">
+      {% for value, label in user.DAILY_GOAL_CHOICES %}
+        <button type="submit" name="daily_goal" value="{{ value }}" class="goal-choice{% if value == user.daily_goal %} is-on{% endif %}"{% if value == user.daily_goal %} aria-pressed="true"{% endif %}>{{ value }}</button>
+      {% endfor %}
+    </form>
+  </section>
+
   <section class="card-x settings__card" aria-labelledby="s-password">
     <h2 id="s-password" class="settings__h">Parolni oʻzgartirish</h2>
     <form method="post" novalidate>

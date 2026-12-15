@@ -32,6 +32,7 @@ class RegisterForm(BootstrapMixin, UserCreationForm):
         self.fields["password1"].label = "Parol"
         self.fields["password2"].label = "Parolni takrorlang"
         self.fields["password2"].help_text = "Tekshirish uchun parolni yana bir bor kiriting."
+        self.fields["password1"].help_text = "Kamida 8 ta belgi, faqat raqamlardan iborat boʻlmasin."
         self._style_fields()
 
     def clean_email(self):

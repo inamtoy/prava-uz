@@ -354,8 +354,8 @@ class QueryCountTests(TestCase):
         open_exam = services.start_exam(self.user)
         large = self._counts(exam, practice, open_exam)
         self.assertEqual(small, large)
-        # Umumiy chegara (home: dashboard + so'nggi APK = 11)
-        self.assertTrue(all(n <= 12 for n in large.values()), large)
+        # Umumiy chegara (home: dashboard + keyingi bilet + so'nggi APK = 13)
+        self.assertTrue(all(n <= 13 for n in large.values()), large)
 
 
 class QuestionAdminNavigationTests(TestCase):

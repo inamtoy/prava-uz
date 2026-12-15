@@ -223,3 +223,13 @@ Manba: `design/prava-redesign.html` (faqat namuna, WebView emas).
 - Sozlamalardagi profil kartasi → `screens/profile_edit.dart` (ism, email; login faqat o'qish uchun).
 - Progress 0 bo'lsa to'ldiruvchi chiziq chizilmaydi (`AppProgressBar` o'z painteri bilan).
 - Pastki menyu ikonkalari faqat outline.
+
+## Sayt: mobil ilova dizayniga o'tish (2026-12-15)
+Foydalanuvchi qarori: "webni ham mobile kabi chiroyli qil". Manba — `mobile/lib/theme.dart` va `design/prava-redesign.html`.
+- **Tokenlar** (`static/css/main.css` `:root`): ilova palitrasi (primary `#0054A6`, fon `#F4F6FA`, matn `#0E1B2C`, xato `#B81C24`), radiuslar 14/20/24, kartalar chegarasiz. Sinf nomlari o'zgarmadi — JS va testlar tegilmadi.
+- **Shrift:** Onest (Google Fonts) — Barlow/Inter olib tashlandi. Admin hali eski "Yo'l belgisi" uslubida (alohida ish).
+- **Bosh sahifa (kirgan foydalanuvchi)** ilovaning bosh ekrani kabi: salom + "Keyingi bilet" hero (`services.ticket_progress`), boshqa ochiq sessiya va Xatolarim qatorlari, Bugungi maqsad + joriy hafta (Du–Ya), Imtihonga tayyorgarlik, keyin biletlar to'ri. Seriya kartasi va mehmon uchun kirish bloki kirgan foydalanuvchiga ko'rsatilmaydi.
+- **Kunlik maqsad** tanlash bosh sahifadan Sozlamalar → "Kunlik maqsad" ga ko'chdi (`set_daily_goal` `next=settings` bilan qaytadi).
+- Pastki menyu ikonkalari faqat outline; yuqori menyu — "pill" ko'rinishida.
+- Ro'yxatdan o'tishda "Parolingiz shifrlangan (xeshlangan) holda saqlanadi" yozuvi olib tashlandi (foydalanuvchi: keraksiz); parol maydoni ostidagi Django validator ro'yxati (bir qatori inglizcha edi) bitta qisqa izohga almashtirildi.
+- Bosh sahifa so'rovlari 11 → 13 (keyingi bilet), test chegarasi 13.

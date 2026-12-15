@@ -8,91 +8,106 @@
   {% include "partials/messages.html" %}
 
   {% if dashboard %}
-    {% with d=dashboard.daily cur=dashboard.current %}
-    {# 0. Bugungi holat: kunlik maqsad, seriya, xatolar, davom ettirish #}
-    <section class="today" aria-labelledby="today-title">
-      <h2 id="today-title" class="visually-hidden">Bugun</h2>
-
-      {% if cur %}
-        <a class="today-resume" href="{% if cur.is_exam %}{% url 'exam' cur.pk %}{% else %}{% url 'practice' cur.pk %}{% endif %}">
-          <span class="today-resume__icon"><i class="bi bi-play-fill" aria-hidden="true"></i></span>
-          <span class="today-resume__text">
-            <span class="today-resume__title">Davom ettirish</span>
-            <span class="today-resume__meta">{% if cur.is_exam %}Imtihon · {{ cur.minutes_left }} daqiqa qoldi{% else %}{% if cur.topic %}{{ cur.topic.name }}{% else %}{{ cur.get_mode_display }}{% endif %}{% endif %} · {{ cur.answered_count }} / {{ cur.total_questions }} javob</span>
-          </span>
-          <i class="bi bi-arrow-right" aria-hidden="true"></i>
-        </a>
-      {% endif %}
-
-      <div class="today-grid">
-        <div class="card-x today-card today-goal{% if d.reached %} is-done{% endif %}">
-          <div class="progress-ring progress-ring--lg{% if d.reached %} progress-ring--success{% endif %}" style="--p:{{ d.percent }}">
-            <svg viewBox="0 0 36 36" aria-hidden="true">
-              <circle class="progress-ring__track" cx="18" cy="18" r="15.9155"/>
-              <circle class="progress-ring__fill" cx="18" cy="18" r="15.9155" pathLength="100"/>
-            </svg>
-            <span class="progress-ring__value today-goal__value"><strong>{{ d.today }}</strong><small>/ {{ d.goal }}</small></span>
-          </div>
-          <div class="today-goal__body">
-            <span class="stat-card__label">Kunlik maqsad</span>
-            <p class="today-goal__text">{% if d.reached %}<i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i> Bugungi maqsad bajarildi!{% elif d.today %}Yana <strong>{{ d.left }}</strong> ta savol qoldi{% else %}Bugun hali savol yechilmadi{% endif %}</p>
-            <details class="today-goal__edit">
-              <summary>Maqsadni oʻzgartirish</summary>
-              <form method="post" action="{% url 'set_daily_goal' %}" class="today-goal__choices">
-                {% csrf_token %}
-                {% for value, label in dashboard.goal_choices %}
-                  <button type="submit" name="daily_goal" value="{{ value }}" class="chip{% if value == d.goal %} chip--accent{% endif %}"{% if value == d.goal %} aria-pressed="true"{% endif %}>{{ value }}</button>
-                {% endfor %}
-              </form>
-            </details>
-          </div>
+    {% with d=dashboard.daily nt=dashboard.tickets.next oc=dashboard.other_current %}
+    {# Bosh ekran — mobil ilova bilan bir xil: salom, keyingi bilet (hero), davom ettirish/xatolar, maqsad, tayyorgarlik #}
+    <section class="dash" aria-labelledby="dash-title">
+      <header class="dash-head">
+        <div>
+          <h1 id="dash-title" class="dash-head__title">Salom, {{ user.first_name|default:user.username }}</h1>
+          <p class="dash-head__sub">{% if not nt %}Endi imtihon sharoitida sinab koʻramiz{% elif nt.session %}{{ nt.name }} yarim qoldi, davom etamiz{% elif dashboard.tickets.solved %}{{ dashboard.tickets.solved }} ta bilet yechildi, davom etamiz{% else %}Birinchi biletdan boshlaymiz{% endif %}</p>
         </div>
+        <a class="avatar dash-head__avatar" href="{% url 'profile' %}" aria-label="Profil">{{ user.first_name|default:user.username|slice:":1" }}</a>
+      </header>
 
-        <div class="card-x today-card today-streak">
-          <div class="today-streak__head">
-            <span class="today-streak__flame{% if d.streak %} is-on{% endif %}" aria-hidden="true"><i class="bi bi-fire"></i></span>
-            <div>
-              <span class="stat-card__label">Seriya</span>
-              <p class="today-streak__value"><strong>{{ d.streak }}</strong> kun ketma-ket</p>
+      <div class="dash-grid">
+        <div class="dash-main">
+          {# Hero: har doim keyingi yechilmagan bilet — sahifadagi yagona asosiy tugma #}
+          <section class="hero" aria-label="Keyingi bilet">
+            <svg class="hero__road" width="150" height="210" viewBox="0 0 150 210" aria-hidden="true"><path d="M92 0H106L150 120V210H10Z" fill="#00468C"/><path d="M98 14L97 34M96 50L93 78M91 98L86 136M83 160L77 210" stroke="#fff" stroke-width="5" fill="none"/></svg>
+            <div class="hero__in">
+              {% if not nt %}
+                <p class="hero__sub">Hamma biletlar yechildi</p>
+                <p class="hero__title">Imtihonga tayyormisiz?</p>
+                <p class="hero__sub">Haqiqiy imtihon sharoitida oʻzingizni sinang</p>
+                <a class="hero__btn" href="{% url 'exam_start' %}">Imtihonni boshlash</a>
+              {% elif nt.session %}
+                <p class="hero__sub">Yarim qolgan bilet</p>
+                <p class="hero__num" aria-label="{{ nt.name }}">{{ nt.number }}</p>
+                <p class="hero__sub">{{ nt.session.answered_count }} / {{ nt.session.total_questions }} savol yechildi</p>
+                <div class="hero__bar" aria-hidden="true"><i style="width: {% widthratio nt.session.answered_count nt.session.total_questions 100 %}%"></i></div>
+                <a class="hero__btn" href="{% url 'practice' nt.session.id %}">Davom ettirish</a>
+              {% else %}
+                <p class="hero__sub">Keyingi bilet</p>
+                <p class="hero__num" aria-label="{{ nt.name }}">{{ nt.number }}</p>
+                <p class="hero__sub">{{ nt.question_count }} ta savol</p>
+                <form method="post" action="{% url 'practice_start' nt.slug %}">
+                  {% csrf_token %}
+                  <button type="submit" class="hero__btn">Biletni boshlash</button>
+                </form>
+              {% endif %}
             </div>
-          </div>
-          <ol class="week" aria-label="Oxirgi 7 kun">
-            {% for w in d.week %}
-              <li class="week__day{% if w.reached %} is-done{% elif w.count %} is-part{% endif %}{% if w.is_today %} is-today{% endif %}" title="{{ w.date|date:'d.m' }}: {{ w.count }} ta savol">
-                <span class="week__dot">{% if w.reached %}<i class="bi bi-check-lg" aria-hidden="true"></i>{% endif %}</span>
-                <span class="week__label">{{ w.label }}</span>
-              </li>
-            {% endfor %}
-          </ol>
+          </section>
+
+          {% if oc %}
+            <a class="action-row" href="{% if oc.is_exam %}{% url 'exam' oc.pk %}{% else %}{% url 'practice' oc.pk %}{% endif %}">
+              <span class="action-row__icon"><i class="bi bi-{% if oc.is_exam %}stopwatch{% else %}play-circle{% endif %}" aria-hidden="true"></i></span>
+              <span class="action-row__text">
+                <span class="action-row__title">Davom ettirish: {% if oc.is_exam %}Imtihon · {{ oc.minutes_left }} daqiqa qoldi{% elif oc.topic %}{{ oc.topic.name }}{% else %}Xatolar ustida ishlash{% endif %}</span>
+                <span class="action-row__meta">{{ oc.answered_count }} / {{ oc.total_questions }} savol yechildi</span>
+              </span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+
+          {% if dashboard.mistakes_count %}
+            <form method="post" action="{% url 'mistakes_start' %}">
+              {% csrf_token %}
+              <button type="submit" class="action-row action-row--danger" aria-label="Xatolar ustida ishlash">
+                <span class="action-row__icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                <span class="action-row__text">
+                  <span class="action-row__title">Xatolarim</span>
+                  <span class="action-row__meta"><strong>{{ dashboard.mistakes_count }}</strong> ta savolni qayta yeching</span>
+                </span>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </form>
+          {% endif %}
         </div>
 
-        <div class="card-x today-card today-mistakes">
-          <span class="icon-tile{% if dashboard.mistakes_count %} today-mistakes__icon{% else %} icon-tile--t4{% endif %}"><i class="bi bi-{% if dashboard.mistakes_count %}bullseye{% else %}check2-all{% endif %}" aria-hidden="true"></i></span>
-          <div class="today-mistakes__body">
-            <span class="stat-card__label">Xatolarim</span>
-            {% if dashboard.mistakes_count %}
-              <p class="today-mistakes__text"><strong>{{ dashboard.mistakes_count }}</strong> ta savol. Har birini 2 marta ketma-ket toʻgʻri yeching — roʻyxatdan chiqadi.</p>
-              <form method="post" action="{% url 'mistakes_start' %}">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-accent btn-block">Xatolar ustida ishlash <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-              </form>
-            {% else %}
-              <p class="today-mistakes__text">Hozircha xato yoʻq. Biletlarni yechganingizda xato qilingan savollar shu yerga yigʻiladi.</p>
-            {% endif %}
-          </div>
-        </div>
-      </div>
+        <div class="dash-side">
+          {# Bugungi maqsad + joriy hafta (Du–Ya): maqsad bajarilgan kun — ko'k doira, bugun — ko'k halqa #}
+          <section class="card-x goal" aria-labelledby="goal-title">
+            <div class="goal__head">
+              <h2 id="goal-title" class="goal__title">Bugungi maqsad</h2>
+              <p class="goal__count"><strong>{{ d.today }}</strong> / {{ d.goal }} savol</p>
+            </div>
+            <ol class="week" aria-label="Joriy hafta">
+              {% for w in d.calendar_week %}
+                <li class="week__day{% if w.reached %} is-done{% endif %}{% if w.is_today %} is-today{% endif %}" title="{{ w.date|date:'d.m' }}: {{ w.count }} ta savol">
+                  <span class="week__dot">{% if w.reached %}<i class="bi bi-check-lg" aria-hidden="true"></i>{% endif %}</span>
+                  <span class="week__label">{{ w.label }}</span>
+                </li>
+              {% endfor %}
+            </ol>
+            <a class="goal__edit" href="{% url 'account_settings' %}#s-goal">Maqsadni oʻzgartirish</a>
+          </section>
 
-      <div class="today-overall">
-        <span>Umumiy tayyorgarlik: <strong>{{ dashboard.overall.percent }}%</strong></span>
-        <div class="bar bar--thin" aria-hidden="true"><div class="bar__fill" style="width: {{ dashboard.overall.percent }}%"></div></div>
-        <span class="today-overall__meta">{{ dashboard.overall.solved }} / {{ dashboard.overall.total }} savol mashqda toʻgʻri yechilgan</span>
+          {# Imtihonga tayyorgarlik: mashqda to'g'ri yechilgan savollar / jami #}
+          <section class="card-x overall" aria-label="Imtihonga tayyorgarlik">
+            <div class="overall__head">
+              <span class="overall__title">Imtihonga tayyorgarlik</span>
+              <span class="overall__meta">{{ dashboard.overall.solved }} / {{ dashboard.overall.total }}</span>
+            </div>
+            <div class="bar bar--thin" aria-hidden="true">{% if dashboard.overall.solved %}<div class="bar__fill" style="width: {{ dashboard.overall.percent }}%"></div>{% endif %}</div>
+          </section>
+        </div>
       </div>
     </section>
     {% endwith %}
   {% endif %}
 
-  {# 1. Kirish: sarlavha + yo'nalish ko'rsatkichi #}
+  {% if not dashboard %}
+  {# 1. Kirish (mehmon uchun): sarlavha + yo'nalishlar #}
   <section class="home-top" aria-labelledby="home-title">
     <div class="home-top__text">
       <p class="home-top__eyebrow">Haydovchilik guvohnomasi · nazariy imtihon</p>
@@ -164,6 +179,19 @@
       <span><strong>{{ exam_max_mistakes }} tagacha xato</strong>Undan koʻp boʻlsa — oʻtmadingiz</span>
     </div>
   </section>
+
+  {% endif %}
+
+  {% if dashboard and app_release %}
+    <a class="action-row home-app" href="{% url 'app_download' %}" download>
+      <span class="action-row__icon"><i class="bi bi-android2" aria-hidden="true"></i></span>
+      <span class="action-row__text">
+        <span class="action-row__title">Android ilovani yuklab olish</span>
+        <span class="action-row__meta">v{{ app_release.version_name }} · {{ app_release.size|filesizeformat }} · APK</span>
+      </span>
+      <i class="bi bi-download" aria-hidden="true"></i>
+    </a>
+  {% endif %}
 
   {# 3. Biletlar #}
   <section id="biletlar" class="tickets" aria-labelledby="tickets-title">

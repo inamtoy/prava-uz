@@ -35,7 +35,9 @@ def home(request):
             "current": services.current_session(request.user),
             "overall": services.overall_progress(request.user, total=question_count),
             "goal_choices": request.user.DAILY_GOAL_CHOICES,
+            "tickets": services.ticket_progress(request.user),
         }
+        dashboard["other_current"] = _other_current(dashboard["current"], dashboard["tickets"]["next"])
     return render(request, "quiz/home.html", {
         "dashboard": dashboard,
         "topics": topics,
@@ -46,6 +48,16 @@ def home(request):
         "exam_max_mistakes": settings.EXAM_MAX_MISTAKES,
         "app_release": _latest_app_release(),
     })
+
+
+def _other_current(current, next_ticket):
+    """Hero'dagi bilet sessiyasidan boshqa ochiq sessiya (imtihon, xatolar yoki boshqa bilet) — alohida qator uchun."""
+    if current is None:
+        return None
+    session = (next_ticket or {}).get("session")
+    if session and session["id"] == current.pk:
+        return None
+    return current
 
 
 def _latest_app_release():
@@ -124,6 +136,8 @@ def set_daily_goal(request):
         request.user.daily_goal = goal
         request.user.save(update_fields=["daily_goal"])
         messages.success(request, f"Kunlik maqsad: {goal} ta savol.")
+    if request.POST.get("next") == "settings":
+        return redirect("account_settings")
     return redirect("home")
 
 

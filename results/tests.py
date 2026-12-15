@@ -440,9 +440,10 @@ class HomeDashboardViewTests(ServiceTestBase):
         services.save_answer(exam, q.pk, q.answers.filter(is_correct=False).first().pk)
         services.finish_exam(exam)
         resp = self.client.get(reverse("home"))
-        self.assertContains(resp, "Kunlik maqsad")
+        self.assertContains(resp, "Bugungi maqsad")
+        self.assertContains(resp, "Keyingi bilet")
         self.assertContains(resp, "Xatolar ustida ishlash")
-        self.assertContains(resp, "<strong>1</strong> ta savol", html=False)
+        self.assertContains(resp, "<strong>1</strong> ta savolni qayta yeching", html=False)
 
     def test_mistakes_start_flow(self):
         resp = self.client.post(reverse("mistakes_start"))
@@ -458,6 +459,14 @@ class HomeDashboardViewTests(ServiceTestBase):
         services.save_answer(session, q.pk, q.answers.get(is_correct=True).pk)
         self.client.post(reverse("exam_finish", args=[session.pk]))
         self.assertEqual(self.client.get(reverse("result", args=[session.pk])).status_code, 200)
+
+    def test_settings_page_sets_daily_goal(self):
+        page = self.client.get(reverse("account_settings"))
+        self.assertContains(page, 'id="s-goal"')
+        resp = self.client.post(reverse("set_daily_goal"), {"daily_goal": "30", "next": "settings"})
+        self.assertRedirects(resp, reverse("account_settings"))
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.daily_goal, 30)
 
     def test_set_daily_goal(self):
         self.client.post(reverse("set_daily_goal"), {"daily_goal": "30"})

@@ -224,7 +224,12 @@ Mashq ekrani (`practice.html` + `practice.js`) — xuddi shu karta, lekin taymer
 ## 8. Dizayn (UI/UX)
 
 ### Dizayn tizimi — "Yo'l belgisi"
-Yagona manba: `static/css/main.css` `:root` tokenlari (sayt) va `static/css/admin.css` + `config/settings.py` `UNFOLD["COLORS"]` (admin). Ikkalasi bir xil palitrada.
+> **2026-12-15 dan sayt mobil ilova dizayniga (v2) o'tdi** — `static/css/main.css` `:root` = `mobile/lib/theme.dart`:
+> primary `#0054A6` (hover `#00468C`, och `#D9E8F8`), fon `#F4F6FA`, matn `#0E1B2C`/`#5A6778`, xato `#B81C24`;
+> shrift **Onest** (hamma joyda); radius tugma/maydon 14, karta 20 (chegarasiz), hero 24; oq ichki hoshiya va qizil
+> halqali cheklov belgisi endi ishlatilmaydi. Quyidagi jadval **admin** uchun amal qiladi (admin hali eski palitrada). Batafsil — `NOTES.md`.
+
+Yagona manba: `static/css/main.css` `:root` tokenlari (sayt) va `static/css/admin.css` + `config/settings.py` `UNFOLD["COLORS"]` (admin).
 
 | Rol | Rang | Izoh |
 |---|---|---|
