@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:prava_uz/screens/topics.dart';
 import 'package:prava_uz/screens/exam_start.dart';
+import 'package:prava_uz/screens/profile.dart';
 
 import '../test_screens/fixtures.dart';
 import '../test_screens/shots.dart' show fakeServer;
@@ -108,6 +109,7 @@ Widget _dash(Map<String, dynamic> data, String name) => Scaffold(
 /// Ma'lumotni serverdan oladigan ekranlar uchun soxta server javoblari (ekran nomi → yo'l → JSON).
 final _routes = <String, Map<String, Object?>>{
   'topics': {'/topics/': topicsList()},
+  'profile': {'/stats/': profileStats()},
   'exam-start': {'/config/': examConfig, '/exams/': {'current': {'id': 5, 'started_at': '2026-12-15T09:40:00Z'}}},
 };
 
@@ -163,6 +165,7 @@ void main() {
     'settings': () => const SettingsScreen(),
     'topics': () => const TopicsScreen(),
     'exam-start': () => const ExamStartScreen(),
+    'profile': () => const ProfileScreen(),
   };
 
   for (final dark in [false, true]) {
@@ -175,7 +178,7 @@ void main() {
   }
 
   // Katta shrift sozlamasi: yangi dizayndagi ekranlar 360px'da 1.3× va 2× shriftda ham overflow'siz
-  const bigText = ['home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice', 'result', 'topics', 'exam-start', 'leaderboard'];
+  const bigText = ['home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice', 'result', 'topics', 'exam-start', 'leaderboard', 'profile'];
   for (final scale in [1.3, 2.0]) {
     for (final key in bigText) {
       testWidgets('360px shrift ${scale}x: $key', (tester) async {

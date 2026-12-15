@@ -48,3 +48,26 @@ List<Map<String, dynamic>> topicsList() => [
     ];
 
 const examConfig = {'exam_question_count': 20, 'exam_duration_seconds': 1500, 'exam_max_mistakes': 2};
+
+Map<String, dynamic> profileStats({bool empty = false}) => {
+      'total_exams': empty ? 0 : 14,
+      'passed_exams': empty ? 0 : 9,
+      'average_percent': empty ? 0 : 84,
+      'best_percent': empty ? 0 : 100,
+      'recent_exams': empty
+          ? []
+          : [
+              {'id': 1, 'mode': 'exam', 'is_passed': true, 'score': 19, 'total_questions': 20, 'started_at': '2026-12-14T10:12:00Z', 'topic': null},
+              {'id': 2, 'mode': 'exam', 'is_passed': false, 'score': 16, 'total_questions': 20, 'started_at': '2026-12-13T18:40:00Z', 'topic': null},
+              {'id': 3, 'mode': 'practice', 'is_passed': null, 'score': 12, 'total_questions': 15, 'started_at': '2026-12-12T08:05:00Z', 'topic': '12-bilet'},
+            ],
+      'practiced_topics': empty
+          ? []
+          : [for (var i = 1; i <= 7; i++) {'slug': 'bilet-$i', 'name': '$i-bilet', 'percent': [100, 95, 80, 60, 45, 30, 20][i - 1]}],
+      'weakest_topics': empty
+          ? []
+          : [
+              {'slug': 'bilet-7', 'name': '7-bilet', 'percent': 20},
+              {'slug': 'bilet-6', 'name': '6-bilet', 'percent': 30},
+            ],
+    };

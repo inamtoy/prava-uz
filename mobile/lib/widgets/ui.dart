@@ -239,37 +239,6 @@ class IconTile extends StatelessWidget {
   );
 }
 
-/// Ko'rsatkich kartasi: qiymat katta va qora, label kichik va kulrang.
-class StatTile extends StatelessWidget {
-  const StatTile({super.key, required this.value, required this.label, required this.icon, required this.color, required this.background});
-  final String value;
-  final String label;
-  final IconData icon;
-  final Color color;
-  final Color background;
-
-  @override
-  Widget build(BuildContext context) => AppCard(
-    padding: const EdgeInsets.all(AppSpace.md),
-    child: Row(
-      children: [
-        IconTile(icon: icon, color: color, background: background),
-        const SizedBox(width: AppSpace.md),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(value, style: AppText.numMd)),
-              Text(label, style: AppText.caption.c(AppColors.ink3), maxLines: 2, overflow: TextOverflow.ellipsis),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
 /// Kichik belgi (pill): "Siz", "18/20", "Yangi".
 class AppBadge extends StatelessWidget {
   const AppBadge(this.text, {super.key, required this.color, this.background, this.icon, this.solid = false});

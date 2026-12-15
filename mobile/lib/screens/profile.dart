@@ -50,13 +50,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final first = user['first_name'] as String?;
     final name = (first != null && first.isNotEmpty) ? first : (user['username'] as String? ?? '');
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profil'),
-        actions: [
-          IconButton(onPressed: _openSettings, tooltip: 'Sozlamalar', icon: const Icon(Icons.settings_outlined)),
-          const SizedBox(width: AppSpace.xs),
-        ],
-      ),
+      appBar: AppBar(title: const Text('Profil')),
       body: FutureBuilder<dynamic>(
         future: _future,
         builder: (context, snap) {
@@ -70,73 +64,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
           final shownPracticed = _showAllTopics ? practiced : practiced.take(5).toList();
           return RefreshIndicator(
             onRefresh: () async => _reload(),
-            child: ListView(
-              padding: AppSpace.screenPadding,
-              children: [
-                Row(children: [
-                  InitialAvatar(name: name),
-                  const SizedBox(width: AppSpace.lg),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(name, style: AppText.h1, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      if (user['username'] != null)
-                        Text('@${user['username']}', style: AppText.bodySm.c(AppColors.ink3)),
-                    ]),
-                  ),
-                ]),
-                const SizedBox(height: AppSpace.xl),
-                if (totalExams == 0)
-                  EmptyState(
-                    compact: true,
-                    icon: Icons.flag_outlined,
-                    title: 'Hali imtihon topshirmagansiz',
-                    message: 'Birinchi urinishdan keyin bu yerda natijalaringiz va oʻsishingiz koʻrinadi.',
-                    actionLabel: 'Imtihonni boshlash',
-                    onAction: _openExam,
-                  )
-                else
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: AppSpace.sm,
-                    crossAxisSpacing: AppSpace.sm,
-                    childAspectRatio: 2.1,
-                    children: [
-                      StatTile(
-                        value: '$totalExams',
-                        label: 'Jami imtihonlar',
-                        icon: Icons.assignment_outlined,
-                        color: AppColors.teal,
-                        background: AppColors.tealSoft,
-                      ),
-                      StatTile(
-                        value: '${st['passed_exams']}',
-                        label: 'Oʻtganlar',
-                        icon: Icons.verified_outlined,
-                        color: AppColors.success,
-                        background: AppColors.successSoft,
-                      ),
-                      StatTile(
-                        value: '${st['average_percent']}%',
-                        label: 'Oʻrtacha ball',
-                        icon: Icons.insights_rounded,
-                        color: AppColors.violet,
-                        background: AppColors.violetSoft,
-                      ),
-                      StatTile(
-                        value: '${st['best_percent']}%',
-                        label: 'Eng yaxshi natija',
-                        icon: Icons.emoji_events_outlined,
-                        color: AppColors.primaryText,
-                        background: AppColors.primarySoft,
-                      ),
-                    ],
-                  ),
-                if (weakest.isNotEmpty) ...[
-                  const SizedBox(height: AppSpace.xl),
-                  const SectionHeader('Eʼtibor bering'),
-                  for (final t in weakest) ...[
+            child: ScreenList(children: [
+              // 1. Natijalar — tepada
+              if (totalExams == 0)
+                EmptyState(
+                  compact: true,
+                  icon: Icons.flag_outlined,
+                  title: 'Hali imtihon topshirmagansiz',
+                  message: 'Birinchi urinishdan keyin bu yerda natijalaringiz va oʻsishingiz koʻrinadi.',
+                  actionLabel: 'Imtihonni boshlash',
+                  onAction: _openExam,
+                )
+              else
+                _StatsHero(st: st),
+              if (weakest.isNotEmpty) ...[
+                const SectionHeader('Eʼtibor bering', top: AppSpace.sm),
+                ListGroup(children: [
+                  for (final t in weakest)
                     _WeakTopic(
                       t: t,
                       onPractice: () async {
@@ -144,46 +88,72 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         _reload();
                       },
                     ),
-                    const SizedBox(height: AppSpace.sm),
-                  ],
-                ],
-                if (practiced.isNotEmpty) ...[
-                  const SizedBox(height: AppSpace.xl),
-                  SectionHeader(
-                    'Biletlar boʻyicha',
-                    action: practiced.length > 5 ? (_showAllTopics ? 'Yigʻish' : 'Hammasi (${practiced.length})') : null,
-                    onAction: () => setState(() => _showAllTopics = !_showAllTopics),
-                  ),
-                  AppCard(
-                    child: Column(children: [
-                      for (var i = 0; i < shownPracticed.length; i++) ...[
-                        if (i > 0) const SizedBox(height: AppSpace.md),
-                        _TopicProgress(t: shownPracticed[i]),
-                      ],
-                    ]),
-                  ),
-                ],
-                const SizedBox(height: AppSpace.xl),
-                const SectionHeader('Oxirgi urinishlar'),
-                if (recent.isEmpty)
-                  Text('Mashq yoki imtihon yakunlagach, natijalar shu yerda chiqadi.', style: AppText.bodySm.c(AppColors.ink3))
-                else
-                  AppCard(
-                    padding: EdgeInsets.zero,
-                    child: Column(children: [
-                      for (var i = 0; i < recent.length; i++) ...[
-                        if (i > 0) const Divider(indent: 68),
-                        _RecentRow(e: recent[i], onTap: () => _openResult(recent[i])),
-                      ],
-                    ]),
-                  ),
+                ]),
               ],
-            ),
+              if (practiced.isNotEmpty) ...[
+                SectionHeader(
+                  'Biletlar boʻyicha',
+                  top: AppSpace.sm,
+                  action: practiced.length > 5 ? (_showAllTopics ? 'Yigʻish' : 'Hammasi (${practiced.length})') : null,
+                  onAction: () => setState(() => _showAllTopics = !_showAllTopics),
+                ),
+                AppCard(
+                  child: Column(children: [
+                    for (var i = 0; i < shownPracticed.length; i++) ...[
+                      if (i > 0) const SizedBox(height: AppSpace.md),
+                      _TopicProgress(t: shownPracticed[i]),
+                    ],
+                  ]),
+                ),
+              ],
+              const SectionHeader('Oxirgi urinishlar', top: AppSpace.sm),
+              if (recent.isEmpty)
+                AppCard(child: Text('Mashq yoki imtihon yakunlagach, natijalar shu yerda chiqadi.', style: AppText.bodySm.c(AppColors.ink3)))
+              else
+                ListGroup(children: [for (final e in recent) _RecentRow(e: e, onTap: () => _openResult(e))]),
+              // 2. Hisob va Sozlamalar — pastda
+              const SectionHeader('Hisob', top: AppSpace.sm),
+              ListGroup(children: [
+                ListRow(
+                  leading: InitialAvatar(name: name, size: 40),
+                  label: name,
+                  labelStyle: AppText.bodyMd.w(FontWeight.w700),
+                  subtitle: user['username'] != null ? '@${user['username']}' : null,
+                ),
+                ListRow(icon: Icons.settings_outlined, label: 'Sozlamalar', onTap: _openSettings),
+              ]),
+            ]),
           );
         },
       ),
     );
   }
+}
+
+/// Natijalar: o'rtacha ball katta raqamda, ostida jami / o'tganlar / eng yaxshi.
+class _StatsHero extends StatelessWidget {
+  const _StatsHero({required this.st});
+  final Map st;
+
+  @override
+  Widget build(BuildContext context) => HeroPanel(
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.only(right: 80),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Oʻrtacha ball', style: HeroPanel.sub),
+          Text('${st['average_percent']}%', style: HeroPanel.number),
+          Text('imtihonlardagi toʻgʻri javoblar', style: HeroPanel.sub),
+        ]),
+      ),
+      const SizedBox(height: AppSpace.lg),
+      FigureRow(children: [
+        FigureTile(value: '${st['total_exams']}', label: 'imtihon', onHero: true),
+        FigureTile(value: '${st['passed_exams']}', label: 'oʻtgan', onHero: true),
+        FigureTile(value: '${st['best_percent']}%', label: 'eng yaxshi', onHero: true),
+      ]),
+    ]),
+  );
 }
 
 class _WeakTopic extends StatelessWidget {
@@ -194,15 +164,15 @@ class _WeakTopic extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = t['percent'] as int;
-    return AppCard(
-      padding: const EdgeInsets.fromLTRB(AppSpace.lg, AppSpace.md, AppSpace.sm, AppSpace.md),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppSpace.cardPad, AppSpace.sm, AppSpace.xs, AppSpace.sm),
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${t['name']}', style: AppText.bodyMd.w(FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text('${t['name']}', style: AppText.bodyMd.w(FontWeight.w500), maxLines: 1, overflow: TextOverflow.ellipsis),
             const SizedBox(height: AppSpace.sm),
             Row(children: [
-              Expanded(child: AppProgressBar(value: p / 100, height: 6, color: AppColors.danger)),
+              Expanded(child: AppProgressBar(value: p / 100, height: 4, color: AppColors.danger)),
               const SizedBox(width: AppSpace.sm),
               Text('$p%', style: AppText.label.c(AppColors.danger)),
             ]),
@@ -222,18 +192,21 @@ class _TopicProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = t['percent'] as int;
+    final done = p >= 90;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         Expanded(child: Text('${t['name']}', style: AppText.bodySm, maxLines: 1, overflow: TextOverflow.ellipsis)),
         const SizedBox(width: AppSpace.sm),
-        Text('$p%', style: AppText.label.c(p >= 90 ? AppColors.success : AppColors.ink2)),
+        if (done) ...[const VerdictIcon(Verdict.ok, size: AppIcon.xs), const SizedBox(width: AppSpace.xs)],
+        Text('$p%', style: AppText.label.c(done ? AppColors.success : AppColors.ink2)),
       ]),
       const SizedBox(height: AppSpace.xs),
-      AppProgressBar(value: p / 100, height: 6, color: p >= 90 ? AppColors.success : AppColors.primary),
+      AppProgressBar(value: p / 100, height: 4, color: done ? AppColors.success : AppColors.primary),
     ]);
   }
 }
 
+/// Oxirgi urinish: imtihonda o'tdi/o'tmadi — ikon + rang; mashqda — kitob ikoni.
 class _RecentRow extends StatelessWidget {
   const _RecentRow({required this.e, required this.onTap});
   final Map e;
@@ -250,36 +223,21 @@ class _RecentRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final isExam = e['mode'] == 'exam';
     final passed = e['is_passed'] == true;
-    final color = !isExam ? AppColors.ink2 : (passed ? AppColors.success : AppColors.danger);
-    final title = isExam ? 'Imtihon' : (e['mode'] == 'mistakes' ? 'Xatolar ustida ishlash' : 'Mashq · ${e['topic'] ?? ''}');
-    return InkWell(
+    final title = isExam
+        ? (passed ? 'Imtihon · oʻtdi' : 'Imtihon · oʻtmadi')
+        : (e['mode'] == 'mistakes' ? 'Xatolar ustida ishlash' : 'Mashq · ${e['topic'] ?? ''}');
+    final (icon, fg, bg) = !isExam
+        ? (Icons.menu_book_outlined, AppColors.primaryText, AppColors.primarySoft)
+        : passed
+            ? (Icons.check_rounded, AppColors.success, AppColors.successSoft)
+            : (Icons.close_rounded, AppColors.danger, AppColors.dangerSoft);
+    return ListRow(
+      leading: IconTile(icon: icon, color: fg, background: bg),
+      label: title,
+      labelStyle: AppText.bodyMd.w(FontWeight.w500),
+      subtitle: _date(e['started_at'] as String),
+      value: '${e['score']}/${e['total_questions']}',
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
-        child: Row(children: [
-          IconTile(
-            icon: isExam ? Icons.timer_outlined : Icons.menu_book_outlined,
-            color: isExam ? AppColors.violet : AppColors.teal,
-            background: isExam ? AppColors.violetSoft : AppColors.tealSoft,
-          ),
-          const SizedBox(width: AppSpace.md),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, style: AppText.bodyMd.w(FontWeight.w500), maxLines: 1, overflow: TextOverflow.ellipsis),
-              Text(_date(e['started_at'] as String), style: AppText.caption.c(AppColors.ink3)),
-            ]),
-          ),
-          const SizedBox(width: AppSpace.sm),
-          AppBadge(
-            '${e['score']}/${e['total_questions']}',
-            color: color,
-            background: isExam ? null : AppColors.surface2,
-            icon: isExam ? (passed ? Icons.check_rounded : Icons.close_rounded) : null,
-          ),
-          const SizedBox(width: AppSpace.xs),
-          Icon(Icons.chevron_right_rounded, color: AppColors.ink4),
-        ]),
-      ),
     );
   }
 }
