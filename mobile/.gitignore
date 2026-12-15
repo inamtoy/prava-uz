@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Ekran suratlari (test_screens/shots.dart)
+test_screens/out/

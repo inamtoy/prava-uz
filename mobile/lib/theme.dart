@@ -176,6 +176,8 @@ class AppText {
 
   // Matn
   static TextStyle get bodyLg => _f(18, FontWeight.w500, 1.45);
+  /// Savol matni (savol yechish, xatolar tahlili): 18 px.
+  static TextStyle get question => _f(18, FontWeight.w500, 1.45);
   static TextStyle get bodyMd => _f(16, FontWeight.w400, 1.5);
   static TextStyle get bodySm => _f(14, FontWeight.w400, 1.4);
 

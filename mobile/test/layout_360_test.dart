@@ -157,7 +157,7 @@ void main() {
   }
 
   // Katta shrift sozlamasi: yangi dizayndagi ekranlar 360px'da 1.3× va 2× shriftda ham overflow'siz
-  const bigText = ['home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit'];
+  const bigText = ['home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice'];
   for (final scale in [1.3, 2.0]) {
     for (final key in bigText) {
       testWidgets('360px shrift ${scale}x: $key', (tester) async {
