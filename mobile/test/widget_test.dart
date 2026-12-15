@@ -187,6 +187,16 @@ void main() {
     expect(resumed?['id'], 3);
   });
 
+  testWidgets('Bosh ekran: eski server (next_ticket yoʻq) — biletlar roʻyxatiga yoʻnaltiradi', (tester) async {
+    var tab = -1;
+    final data = homeData()..remove('next_ticket');
+    await tester.pumpWidget(dash(data, onTab: (i) => tab = i));
+    await tester.pumpAndSettle();
+    expect(find.text('Hamma biletlar yechildi'), findsNothing);
+    await tester.tap(find.text('Biletni tanlash'));
+    expect(tab, 1);
+  });
+
   testWidgets('Yol va belgilar chiziladi (namunadagi SVG koordinatalari)', (tester) async {
     await tester.pumpWidget(_app(Scaffold(
       body: Column(children: [

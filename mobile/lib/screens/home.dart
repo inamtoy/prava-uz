@@ -127,12 +127,17 @@ class HomeDashboard extends StatelessWidget {
     final daily = Map<String, dynamic>.from(data['daily'] as Map);
     final current = data['current'] as Map?;
     final ticket = data['next_ticket'] as Map?;
+    // Server hali eski versiyada bo'lsa maydon yo'q — "hammasi yechildi" deb adashtirmaslik uchun
+    // hero biletlar ro'yxatiga yo'naltiradi
+    final known = data.containsKey('next_ticket');
     final ticketSession = ticket?['session'] as Map?;
     final solvedTickets = data['tickets_solved'] as int? ?? 0;
     final mistakes = data['mistakes_count'] as int? ?? 0;
     final overall = Map<String, dynamic>.from(data['overall'] as Map);
 
-    final subtitle = ticket == null
+    final subtitle = !known
+        ? 'Bugungi mashqqa tayyormisiz?'
+        : ticket == null
         ? 'Endi imtihon sharoitida sinab koʻramiz'
         : ticketSession != null
             ? '${ticket['name']} yarim qoldi, davom etamiz'
@@ -147,8 +152,9 @@ class HomeDashboard extends StatelessWidget {
       _Header(name: userName, subtitle: subtitle, onAvatar: () => onOpenTab(4)),
       _Hero(
         ticket: ticket,
+        known: known,
         busy: busy,
-        onPressed: ticket != null ? () => onTicket(ticket) : () => onOpenTab(2),
+        onPressed: !known ? () => onOpenTab(1) : (ticket != null ? () => onTicket(ticket) : () => onOpenTab(2)),
       ),
       if (otherCurrent != null) _ResumeRow(current: otherCurrent, onTap: busy ? null : () => onResume(otherCurrent)),
       if (mistakes > 0) _MistakesRow(count: mistakes, onTap: busy ? null : onMistakes),
@@ -203,8 +209,9 @@ class _Header extends StatelessWidget {
 /// Hero: har doim keyingi yechilmagan bilet — ekrandagi yagona asosiy tugma.
 /// Yarim qolgan bilet — "Davom ettirish" va yechilganlar soni; hammasi yechilgan — imtihonga taklif.
 class _Hero extends StatelessWidget {
-  const _Hero({required this.ticket, required this.busy, required this.onPressed});
+  const _Hero({required this.ticket, required this.busy, required this.onPressed, this.known = true});
   final Map? ticket;
+  final bool known;
   final bool busy;
   final VoidCallback onPressed;
 
@@ -216,7 +223,14 @@ class _Hero extends StatelessWidget {
 
     final List<Widget> body;
     final String cta;
-    if (t == null) {
+    if (!known) {
+      body = [
+        Text('Biletlar', style: sub),
+        const SizedBox(height: AppSpace.xs),
+        Text('Mashqni davom ettiring', style: AppText.h1.copyWith(fontSize: 26, color: AppColors.onPrimary)),
+      ];
+      cta = 'Biletni tanlash';
+    } else if (t == null) {
       body = [
         Text('Hamma biletlar yechildi', style: sub),
         const SizedBox(height: AppSpace.xs),
