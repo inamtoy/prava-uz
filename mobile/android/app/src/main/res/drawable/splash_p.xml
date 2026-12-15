@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ochilish ekranidagi P (belgisiz). Geometriya Flutter'dagi bilan bir xil (lib/widgets/launch_intro.dart):
+     512x512 maydon 288dp kvadratga, markazdan 0.75 masshtab — Android 12 splash'ning 192dp doira niqobiga sig'adi. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.75"
+        android:scaleY="0.75">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M124 118Q124 102 140 102H312C372 102 413 160 413 225C413 290 372 347 312 347H200Q184 347 184 362V380L138 426Q124 434 124 418V318Q124 310 130 304L170 267Q184 258 185 272Q185 295 203 295H302C338 295 361 262 361 225C361 186 335 155 300 155H200Q184 155 184 172V200Q184 206 178 212L133 254Q124 260 124 248Z" />
+    </group>
+</vector>

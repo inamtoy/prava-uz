@@ -5,4 +5,6 @@
     <color name="app_bg_light">#F4F6FA</color>
     <color name="app_bg_dark">#0E1B2C</color>
     <color name="app_bg">@color/app_bg_light</color>
+    <!-- Ochilish ekrani foni (lib/theme.dart AppColors.splash) — ikkala mavzuda bir xil -->
+    <color name="splash_blue">#0054A6</color>
 </resources>

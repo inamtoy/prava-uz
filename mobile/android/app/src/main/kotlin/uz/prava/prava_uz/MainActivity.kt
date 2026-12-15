@@ -13,6 +13,7 @@ import android.provider.Settings
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.renderer.FlutterUiDisplayListener
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 
@@ -23,10 +24,20 @@ import java.io.File
 class MainActivity : FlutterActivity() {
     private var tones: ToneGenerator? = null
 
+    /** Flutter birinchi kadrni chizgach: oyna foni ko'k+P dan ilovada tanlangan mavzu rangiga o'tadi. */
+    private val firstFrame = object : FlutterUiDisplayListener {
+        override fun onFlutterUiDisplayed() {
+            window.setBackgroundDrawable(ColorDrawable(getColor(if (isDarkChoice()) R.color.app_bg_dark else R.color.app_bg_light)))
+        }
+
+        override fun onFlutterUiNoLongerDisplayed() {}
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Flutter UI orqasidagi oyna ilovada tanlangan mavzu rangida (birinchi kadrgacha boshqa rang ko'rinmasin)
-        window.setBackgroundDrawable(ColorDrawable(getColor(if (isDarkChoice()) R.color.app_bg_dark else R.color.app_bg_light)))
+        // Flutter'ning birinchi kadrigacha oyna foni ochilish ekrani bilan bir xil (ko'k + P, o'sha joyda) —
+        // splash → Flutter o'tishida sakrash/miltillash bo'lmaydi. Birinchi kadrdan keyin — [firstFrame].
+        window.setBackgroundDrawable(getDrawable(R.drawable.launch_background))
         rememberSplashTheme()
     }
 
@@ -45,7 +56,7 @@ class MainActivity : FlutterActivity() {
         else -> (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     }
 
-    /** Android 13+: keyingi ochilishdagi splash oynasi ilovada tanlangan mavzu rangida bo'ladi ("Tizim" — telefon bo'yicha). */
+    /** Android 13+: keyingi ochilish uchun LaunchTheme.Light / LaunchTheme.Dark (ilovadagi tanlov; "Tizim" — telefon bo'yicha). Ikkalasi ham ko'k fon + P. */
     private fun rememberSplashTheme() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val theme = when (storedTheme()) {
@@ -66,8 +77,14 @@ class MainActivity : FlutterActivity() {
         super.onDestroy()
     }
 
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        flutterEngine.renderer.removeIsDisplayingFlutterUiListener(firstFrame)
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        flutterEngine.renderer.addIsDisplayingFlutterUiListener(firstFrame)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "uz.prava/updater").setMethodCallHandler { call, result ->
             when (call.method) {
                 "versionCode" -> result.success(currentVersionCode())

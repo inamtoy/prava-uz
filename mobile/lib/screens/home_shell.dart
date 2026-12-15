@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../settings.dart';
 import '../theme.dart';
 import '../updater.dart';
+import '../widgets/launch_intro.dart';
 import '../widgets/update_dialog.dart';
 
 import 'exam_start.dart';
@@ -36,6 +37,8 @@ class _HomeShellState extends State<HomeShell> with SingleTickerProviderStateMix
     final update = await Updater.check();
     if (update == null || !mounted) return;
     setState(() => _update = update);
+    await LaunchIntro.done; // oyna ochilish animatsiyasi ustiga chiqmasin
+    if (!mounted) return;
     await showUpdateDialog(context, update);
   }
 

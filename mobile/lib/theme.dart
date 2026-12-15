@@ -78,6 +78,9 @@ class AppColors {
   static const signInk = Color(0xFF0E1B2C);
   static const signRed = Color(0xFFD3222A);
   static const signBlue = Color(0xFF0054A6);
+
+  /// Ochilish ekrani foni — ikkala mavzuda bir xil (Android `splash_blue`, iOS LaunchScreen bilan bir xil).
+  static const splash = Color(0xFF0054A6);
   static const signYellow = Color(0xFFF8B800);
   /// Oq yorliq ustidagi holat ranglari (hero ichida) — mavzudan qat'i nazar oq fonda ≥ 4.5:1.
   static const signSuccess = Color(0xFF00843D);

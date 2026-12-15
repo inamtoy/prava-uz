@@ -1,18 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Ishga tushish oynasi. Fon — ilovaning o'z foni (telefon rejimiga qarab; values-night).
-         Ilovada Yorug'/Qorong'i qo'lda tanlangan bo'lsa, MainActivity Android 13+ da
-         LaunchTheme.Light / LaunchTheme.Dark ni keyingi ochilish uchun o'rnatadi. -->
+    <!-- Ishga tushish oynasi: ko'k fon + P (launch_background), ikkala mavzuda bir xil. MainActivity Android 13+ da LaunchTheme.Light / LaunchTheme.Dark ni tanlangan mavzuga qarab o'rnatadi. -->
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
-        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/splash_blue</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
     <style name="LaunchTheme.Light" parent="@android:style/Theme.Light.NoTitleBar">
-        <item name="android:windowBackground">@color/app_bg_light</item>
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/splash_blue</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
     <style name="LaunchTheme.Dark" parent="@android:style/Theme.Black.NoTitleBar">
-        <item name="android:windowBackground">@color/app_bg_dark</item>
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/splash_blue</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
-    <!-- Flutter UI orqasidagi oyna (MainActivity tanlangan mavzuga qarab rangini almashtiradi). -->
+    <!-- Flutter UI orqasidagi oyna (MainActivity birinchi kadrdan keyin tanlangan mavzu rangiga o'tkazadi). -->
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@color/app_bg</item>
     </style>

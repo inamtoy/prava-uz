@@ -10,13 +10,17 @@ import 'screens/auth.dart';
 import 'screens/home_shell.dart';
 import 'settings.dart';
 import 'theme.dart';
+import 'widgets/launch_intro.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerFontLicenses();
   // Sozlama runApp'dan OLDIN o'qiladi: birinchi kadrdayoq to'g'ri mavzu (default → saqlangan sakrash yo'q)
   await AppSettings.instance.load();
-  SystemChrome.setSystemUIOverlayStyle(statusBarStyle(dark: AppSettings.instance.resolveDark()));
+  // Ochilish animatsiyasi bo'lsa — ko'k fonda oq ikonkalar (native splash bilan bir xil), keyin mavzuga mos
+  SystemChrome.setSystemUIOverlayStyle(
+    LaunchIntro.willPlay ? launchOverlayStyle : statusBarStyle(dark: AppSettings.instance.resolveDark()),
+  );
   await Api.instance.load();
   runApp(const PravaApp());
 }
@@ -80,7 +84,8 @@ class _PravaAppState extends State<PravaApp> with WidgetsBindingObserver, Single
     // "Tizim" telefon mavzusi bilan bir xil bo'lsa — ranglar o'zgarmaydi, faqat tanlov ramkasi (sozlamalar ekranida)
     if (dark == _dark) return;
 
-    final motion = _settings.animations &&
+    final motion =
+        _settings.animations &&
         !WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations &&
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
     final snap = motion ? _takeSnapshot() : null; // surat — ranglar almashishidan OLDIN
@@ -135,22 +140,25 @@ class _PravaAppState extends State<PravaApp> with WidgetsBindingObserver, Single
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         // AppBar'siz ekranlarda ham status bar ikonkalari mavzu bilan bir kadrda almashadi
         value: statusBarStyle(dark: _dark),
-        child: RepaintBoundary(
-          key: _boundary,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              child!,
-              // Slot doim bor — Navigator daraxtdagi joyini o'zgartirmaydi (qayta yaratilmaydi)
-              IgnorePointer(
-                child: _snapshot == null
-                    ? const SizedBox.shrink()
-                    : FadeTransition(
-                        opacity: ReverseAnimation(CurvedAnimation(parent: _fade, curve: Curves.easeOut)),
-                        child: RawImage(image: _snapshot, scale: View.of(context).devicePixelRatio, fit: BoxFit.fill),
-                      ),
-              ),
-            ],
+        // Ochilish animatsiyasi butun ilova ustida; ichidagi daraxt (Navigator, snapshot) o'zgarmaydi
+        child: LaunchIntro(
+          child: RepaintBoundary(
+            key: _boundary,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                child!,
+                // Slot doim bor — Navigator daraxtdagi joyini o'zgartirmaydi (qayta yaratilmaydi)
+                IgnorePointer(
+                  child: _snapshot == null
+                      ? const SizedBox.shrink()
+                      : FadeTransition(
+                          opacity: ReverseAnimation(CurvedAnimation(parent: _fade, curve: Curves.easeOut)),
+                          child: RawImage(image: _snapshot, scale: View.of(context).devicePixelRatio, fit: BoxFit.fill),
+                        ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

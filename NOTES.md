@@ -233,3 +233,10 @@ Foydalanuvchi qarori: "webni ham mobile kabi chiroyli qil". Manba — `mobile/li
 - Pastki menyu ikonkalari faqat outline; yuqori menyu — "pill" ko'rinishida.
 - Ro'yxatdan o'tishda "Parolingiz shifrlangan (xeshlangan) holda saqlanadi" yozuvi olib tashlandi (foydalanuvchi: keraksiz); parol maydoni ostidagi Django validator ro'yxati (bir qatori inglizcha edi) bitta qisqa izohga almashtirildi.
 - Bosh sahifa so'rovlari 11 → 13 (keyingi bilet), test chegarasi 13.
+
+## Mobil ilova: ochilish animatsiyasi (2026-12-15)
+- `lib/widgets/launch_intro.dart`: `LogoPainter` (P + belgi, `PathMetric.extractPath`) va `LaunchIntro` — bitta `AnimationController`, 1100 ms: 0–180 P, 180–460 belgi chiziladi, 440–660 scale 1→1.07→1, 720–1100 ilova markazdan kengayuvchi aylana (`ClipPath`) ichida ochiladi. Yangi paket yo'q.
+- `MaterialApp.builder` ichida butun ilova ustida turadi; daraxt tuzilishi o'zgarmaydi (Navigator, mavzu almashtirish snapshot'i saqlanadi). Birinchi ekran animatsiya ostida darhol quriladi.
+- Faqat noldan ochilganda (statik bayroq). Ekranga bosilsa darhol tugaydi; "Animatsiyalar" o'chiq yoki telefonda `disableAnimations` — animatsiyasiz. Yangilanish oynasi `LaunchIntro.done` dan keyin chiqadi.
+- Status bar: ko'k qatlamning o'z `AnnotatedRegion`i (oq ikonkalar); aylana yuqoriga yetgach ekran uslubi qaytadi (ClipPath qatlami annotatsiyani kesadi).
+- **Geometriya bir xil:** 512 maydon → 288 dp kvadrat, markazdan 0.75 masshtab (P Android 12'ning 192 dp doira niqobiga sig'adi, test bor). Android: `drawable/splash_p.xml`, `launch_background.xml` (ko'k + P), `values(-night)(-v31)/styles.xml` — barcha LaunchTheme'lar ko'k; v31 da `windowSplashScreenBackground` + `windowSplashScreenAnimatedIcon`. `MainActivity` oyna fonini Flutter'ning birinchi kadrigacha ko'k+P qoldiradi, keyin mavzu rangiga o'tkazadi. iOS: LaunchScreen ko'k fon + 288 pt LaunchImage (PNG'lar `flutter test tool/launch_images_test.dart` bilan LogoPainter'dan chiziladi), `UIStatusBarStyleLightContent`.
