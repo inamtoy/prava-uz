@@ -350,7 +350,11 @@ ThemeData buildTheme({bool dark = false}) {
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.dark ? AppColors.surface2 : AppColors.ink,
       contentTextStyle: AppText.bodySm.c(AppColors.dark ? AppColors.ink : AppColors.onPrimary),
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.rMd),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.rButton,
+        side: AppColors.dark ? BorderSide(color: AppColors.line) : BorderSide.none,
+      ),
     ),
     listTileTheme: ListTileThemeData(
       iconColor: AppColors.ink2,

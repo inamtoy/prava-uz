@@ -46,3 +46,4 @@ app.*.map.json
 
 # Ekran suratlari (test_screens/shots.dart)
 test_screens/out/
+test_screens/failures/
