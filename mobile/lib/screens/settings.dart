@@ -354,8 +354,8 @@ class _ThemeOption extends StatelessWidget {
         borderRadius: AppRadius.rMd,
         child: Column(
           children: [
-            AnimatedContainer(
-              duration: AppMotion.fast,
+            // Ichki ranglar o'zgarmas (preview*), faqat ramka tanlovga qarab — o'z animatsiyasi yo'q
+            Container(
               height: 64,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(

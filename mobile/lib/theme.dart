@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// "Yo'l belgisi" dizayn tizimi — yagona manba (saytdagi static/css/main.css bilan bir palitrada).
 ///
@@ -193,6 +194,14 @@ extension TextStyleX on TextStyle {
 TextStyle barlow({double size = 16, FontWeight weight = FontWeight.w700, Color? color}) =>
     TextStyle(fontFamily: AppText.family, fontSize: size, fontWeight: weight, color: color ?? AppColors.ink);
 
+/// Status bar: shaffof fon, ikonkalar mavzuga qarab (navigatsiya paneliga tegilmaydi).
+SystemUiOverlayStyle statusBarStyle({required bool dark}) => SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: dark ? Brightness.light : Brightness.dark, // Android
+      statusBarBrightness: dark ? Brightness.dark : Brightness.light, // iOS
+    );
+
+/// `AppColors.dark` faqat shu yerda o'rnatiladi (main.dart mavzu almashganda bir marta chaqiradi).
 ThemeData buildTheme({bool dark = false}) {
   AppColors.dark = dark;
   final base = ThemeData(
@@ -239,6 +248,8 @@ ThemeData buildTheme({bool dark = false}) {
       titleSpacing: AppSpace.screen,
       titleTextStyle: AppText.h2,
       iconTheme: IconThemeData(color: AppColors.ink, size: AppIcon.md),
+      // AppBar fon rangidan taxmin qilmasin — mavzu bilan bir kadrda almashsin
+      systemOverlayStyle: statusBarStyle(dark: dark),
     ),
     cardTheme: CardThemeData(
       color: AppColors.surface,

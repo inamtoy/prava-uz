@@ -46,11 +46,20 @@ class AppSettings extends ChangeNotifier {
     await _prefs?.setBool(_kAnimations, v);
   }
 
-  Future<void> setThemeMode(ThemeMode m) async {
+  /// Tanlov darhol qo'llanadi (tinglovchilar shu kadrda), xotiraga yozish — orqa fonda.
+  void setThemeMode(ThemeMode m) {
+    if (themeMode == m) return;
     themeMode = m;
     notifyListeners();
-    await _prefs?.setString(_kTheme, m.name);
+    _prefs?.setString(_kTheme, m.name);
   }
+
+  /// Hozir qaysi mavzu qo'llanishi kerak: tanlov + ("Tizim" bo'lsa) telefonning joriy rejimi.
+  bool resolveDark() => switch (themeMode) {
+        ThemeMode.dark => true,
+        ThemeMode.light => false,
+        ThemeMode.system => WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark,
+      };
 
   /// Animatsiya ko'rsatilsinmi: ilova sozlamasi va telefonning "animatsiyalarni kamaytirish" holati.
   static bool motionOn(BuildContext context) => instance.animations && !MediaQuery.of(context).disableAnimations;
