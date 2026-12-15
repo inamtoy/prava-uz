@@ -35,3 +35,14 @@ Map<String, dynamic> practiceSession({bool answered = false, bool correct = fals
           ? [quizItem(1), quizItem(2, answered: true, correct: correct, image: 'https://x/rasm.png')]
           : [quizItem(1, image: 'https://x/rasm.png'), quizItem(2), quizItem(3)],
     };
+
+List<Map<String, dynamic>> topicsList() => [
+      for (var i = 1; i <= 24; i++)
+        {
+          'slug': 'bilet-$i',
+          'name': '$i-bilet',
+          'order': i,
+          'question_count': 20,
+          'progress': i <= 5 ? 100 : (i == 6 ? 45 : (i == 7 ? 10 : 0)),
+        },
+    ];

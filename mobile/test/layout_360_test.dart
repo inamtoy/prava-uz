@@ -11,6 +11,11 @@ import 'package:prava_uz/screens/settings.dart';
 import 'package:prava_uz/settings.dart';
 import 'package:prava_uz/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
+import 'package:prava_uz/screens/topics.dart';
+
+import '../test_screens/fixtures.dart';
+import '../test_screens/shots.dart' show fakeServer;
 
 Map<String, dynamic> _item(int n, {bool answered = false, bool correct = false}) => {
       'question_id': n,
@@ -99,20 +104,29 @@ Widget _dash(Map<String, dynamic> data, String name) => Scaffold(
       body: HomeDashboard(data: data, userName: name, onTicket: (_) {}, onResume: (_) {}, onMistakes: () {}, onOpenTab: (_) {}),
     );
 
-Future<void> _pump(WidgetTester tester, Widget home, {required bool dark, double textScale = 1}) async {
+/// Ma'lumotni serverdan oladigan ekranlar uchun soxta server javoblari (ekran nomi → yo'l → JSON).
+final _routes = <String, Map<String, Object?>>{
+  'topics': {'/topics/': topicsList()},
+};
+
+Future<void> _pump(WidgetTester tester, Widget home, {required bool dark, double textScale = 1, Map<String, Object?> routes = const {}}) async {
   tester.view.physicalSize = const Size(360, 760);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final theme = buildTheme(dark: dark);
-  await tester.pumpWidget(MaterialApp(
-    theme: theme,
-    debugShowCheckedModeBanner: false,
-    builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
-      child: child!,
-    ),
-    home: home,
-  ));
+  await http.runWithClient(
+    () => tester.pumpWidget(MaterialApp(
+      theme: theme,
+      debugShowCheckedModeBanner: false,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
+      home: home,
+    )),
+    () => fakeServer(routes),
+  );
+  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
   await tester.pump(const Duration(seconds: 2));
 }
 
@@ -145,23 +159,24 @@ void main() {
     'result': () => const ResultScreen(result: _result),
     'leaderboard': () => Scaffold(body: LeaderboardView(data: _leaders, onSettings: () {})),
     'settings': () => const SettingsScreen(),
+    'topics': () => const TopicsScreen(),
   };
 
   for (final dark in [false, true]) {
     for (final e in screens.entries) {
       testWidgets('360px ${dark ? 'dark' : 'light'}: ${e.key}', (tester) async {
-        await _pump(tester, e.value(), dark: dark);
+        await _pump(tester, e.value(), dark: dark, routes: _routes[e.key] ?? const {});
         expect(tester.takeException(), isNull);
       });
     }
   }
 
   // Katta shrift sozlamasi: yangi dizayndagi ekranlar 360px'da 1.3× va 2× shriftda ham overflow'siz
-  const bigText = ['home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice', 'result'];
+  const bigText = ['home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice', 'result', 'topics'];
   for (final scale in [1.3, 2.0]) {
     for (final key in bigText) {
       testWidgets('360px shrift ${scale}x: $key', (tester) async {
-        await _pump(tester, screens[key]!(), dark: false, textScale: scale);
+        await _pump(tester, screens[key]!(), dark: false, textScale: scale, routes: _routes[key] ?? const {});
         expect(tester.takeException(), isNull);
       });
     }

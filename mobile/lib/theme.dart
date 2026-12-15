@@ -255,7 +255,7 @@ ThemeData buildTheme({bool dark = false}) {
       scrolledUnderElevation: 0,
       centerTitle: false,
       titleSpacing: AppSpace.screen,
-      titleTextStyle: AppText.h2,
+      titleTextStyle: AppText.h1, // namunadagi `.title` 22 px
       iconTheme: IconThemeData(color: AppColors.ink, size: AppIcon.md),
       // AppBar fon rangidan taxmin qilmasin — mavzu bilan bir kadrda almashsin
       systemOverlayStyle: statusBarStyle(dark: dark),

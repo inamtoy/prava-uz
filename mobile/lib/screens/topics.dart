@@ -97,11 +97,11 @@ class _TopicsScreenState extends State<TopicsScreen> {
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.sm, AppSpace.screen, 0),
                   sliver: SliverList.list(children: [
-                    _Overview(percent: overall, total: total, solved: solved.round()),
                     if (next != null) ...[
-                      const SizedBox(height: AppSpace.md),
-                      _NextCard(topic: next, loading: _opening == next['slug'], onTap: () => _open(next)),
+                      Appear(child: _NextHero(topic: next, loading: _opening == next['slug'], onTap: () => _open(next))),
+                      const SizedBox(height: AppSpace.gap),
                     ],
+                    Appear(child: _Overview(percent: overall, total: total, solved: solved.round())),
                     const SizedBox(height: AppSpace.lg),
                   ]),
                 ),
@@ -123,10 +123,10 @@ class _TopicsScreenState extends State<TopicsScreen> {
                   ),
                 ),
                 if (shown.isEmpty)
-                  SliverPadding(
-                    padding: const EdgeInsets.all(AppSpace.xl),
+                  const SliverPadding(
+                    padding: EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.md, AppSpace.screen, AppSpace.xl),
                     sliver: SliverToBoxAdapter(
-                      child: Text('Bu boʻlimda hozircha bilet yoʻq.', textAlign: TextAlign.center, style: AppText.bodySm.c(AppColors.ink3)),
+                      child: EmptyState(compact: true, icon: Icons.filter_list_rounded, title: 'Bu boʻlimda hozircha bilet yoʻq'),
                     ),
                   )
                 else
@@ -134,10 +134,10 @@ class _TopicsScreenState extends State<TopicsScreen> {
                     padding: const EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.md, AppSpace.screen, AppSpace.xl),
                     sliver: SliverGrid(
                       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                        maxCrossAxisExtent: 96,
-                        mainAxisSpacing: AppSpace.sm,
-                        crossAxisSpacing: AppSpace.sm,
-                        childAspectRatio: .86,
+                        maxCrossAxisExtent: 104,
+                        mainAxisSpacing: AppSpace.sm + 2,
+                        crossAxisSpacing: AppSpace.sm + 2,
+                        childAspectRatio: .82,
                       ),
                       delegate: SliverChildBuilderDelegate(
                         (context, i) => _TicketTile(
@@ -158,6 +158,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
   }
 }
 
+/// Umumiy tayyorgarlik (bosh sahifadagi "Imtihonga tayyorgarlik" kartasi bilan bir xil).
 class _Overview extends StatelessWidget {
   const _Overview({required this.percent, required this.total, required this.solved});
   final int percent;
@@ -166,22 +167,25 @@ class _Overview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppCard(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Expanded(child: Text('Umumiy tayyorgarlik', style: AppText.label.c(AppColors.ink3))),
-            Text('$percent%', style: AppText.numMd),
-          ]),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpace.sm,
+            children: [
+              Text('Umumiy tayyorgarlik', style: AppText.bodyMd.w(FontWeight.w500)),
+              Text('$solved / $total · $percent%', style: AppText.sub),
+            ],
+          ),
           const SizedBox(height: AppSpace.sm),
-          AppProgressBar(value: percent / 100, color: percent >= 90 ? AppColors.success : AppColors.primary),
-          const SizedBox(height: AppSpace.sm),
-          Text('$solved / $total savol mashqda toʻgʻri yechilgan', style: AppText.caption.c(AppColors.ink3)),
+          AppProgressBar(value: percent / 100, height: 4),
         ]),
       );
 }
 
-/// "Keyingi tavsiya" — yo'l belgisi uslubidagi yagona ko'k panel.
-class _NextCard extends StatelessWidget {
-  const _NextCard({required this.topic, required this.loading, required this.onTap});
+/// Keyingi bilet — hero (namunadagi bosh sahifa bilan bir xil): katta raqam va yagona asosiy tugma.
+class _NextHero extends StatelessWidget {
+  const _NextHero({required this.topic, required this.loading, required this.onTap});
   final Map topic;
   final bool loading;
   final VoidCallback onTap;
@@ -190,54 +194,33 @@ class _NextCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = topic['progress'] as int;
     final q = topic['question_count'] as int?;
-    return Pressable(
-      enabled: !loading,
-      scale: .985,
-      child: Material(
-        color: AppColors.primary,
-        borderRadius: AppRadius.rMd,
-        child: InkWell(
-          onTap: loading ? null : onTap,
-          borderRadius: AppRadius.rMd,
-          child: Container(
-            margin: const EdgeInsets.all(AppSpace.xs + 2),
-            padding: const EdgeInsets.all(AppSpace.md),
-            decoration: BoxDecoration(border: Border.all(color: AppColors.signWhite, width: 2), borderRadius: AppRadius.rSm),
-            child: Row(children: [
-              Container(
-                width: 48,
-                height: 48,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: AppColors.signWhite, borderRadius: AppRadius.rSm),
-                child: Text('${topic['order']}', style: AppText.numMd.c(AppColors.primary)),
+    return HeroPanel(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.only(right: 80),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(p > 0 ? 'Davom etayotgan bilet' : 'Keyingi bilet', style: HeroPanel.sub),
+            Text('${topic['order']}', style: HeroPanel.number, semanticsLabel: '${topic['name']}'),
+            Text([if (q != null) '$q ta savol', if (p > 0) '$p% bajarildi'].join(' · '), style: HeroPanel.sub),
+            if (p > 0) ...[
+              const SizedBox(height: AppSpace.sm),
+              FractionallySizedBox(
+                widthFactor: .6,
+                alignment: Alignment.centerLeft,
+                child: AppProgressBar(value: p / 100, height: 4, color: AppColors.onPrimary, track: AppColors.primaryPressed),
               ),
-              const SizedBox(width: AppSpace.md),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(p > 0 ? 'Davom eting' : 'Keyingi bilet', style: AppText.caption.c(AppColors.onPrimary.withValues(alpha: .85))),
-                  Text(
-                    '${topic['name']}',
-                    style: AppText.h3.c(AppColors.onPrimary),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    [if (q != null) '$q savol', if (p > 0) '$p% bajarildi'].join(' · '),
-                    style: AppText.caption.c(AppColors.onPrimary.withValues(alpha: .85)),
-                  ),
-                ]),
-              ),
-              loading
-                  ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.onPrimary))
-                  : const Icon(Icons.play_arrow_rounded, color: AppColors.onPrimary, size: 28),
-            ]),
-          ),
+            ],
+          ]),
         ),
-      ),
+        const SizedBox(height: 18),
+        HeroButton(label: p > 0 ? 'Davom ettirish' : 'Biletni boshlash', loading: loading, onPressed: onTap),
+      ]),
     );
   }
 }
 
+/// Bilet plitkasi: raqam katta; holat bir qarashda — fon, ikon va so'z:
+/// yangi (oq, bo'sh doira) · jarayonda (ko'k foiz + chiziq) · tugagan (yashil fon, galochka).
 class _TicketTile extends StatelessWidget {
   const _TicketTile({required this.topic, required this.loading, required this.onTap});
   final Map topic;
@@ -248,49 +231,48 @@ class _TicketTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = topic['progress'] as int;
     final done = p >= _TopicsScreenState._doneAt;
-    final started = p > 0;
+    final started = p > 0 && !done;
+    final (bg, fg, status, icon) = done
+        ? (AppColors.successSoft, AppColors.success, 'tugagan', Icons.check_circle_rounded)
+        : started
+            ? (AppColors.surface, AppColors.primaryText, '$p%', Icons.timelapse_rounded)
+            : (AppColors.surface, AppColors.ink3, 'yangi', Icons.radio_button_unchecked_rounded);
     return Semantics(
       button: true,
-      label: '${topic['order']}-bilet, $p% bajarilgan',
+      label: '${topic['order']}-bilet, ${done ? 'tugagan' : started ? '$p% bajarilgan' : 'boshlanmagan'}',
+      excludeSemantics: true,
       child: Pressable(
         scale: .96,
         child: Material(
-          color: done ? AppColors.successSoft : AppColors.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: AppRadius.rMd,
-            side: BorderSide(color: done ? AppColors.success : AppColors.line, width: done ? 1.5 : 1),
-          ),
+          color: bg,
+          borderRadius: AppRadius.rButton,
           child: InkWell(
-            borderRadius: AppRadius.rMd,
+            borderRadius: AppRadius.rButton,
             onTap: loading ? null : onTap,
-            child: Stack(children: [
-              if (done)
-                Positioned(
-                  top: AppSpace.xs + 2,
-                  right: AppSpace.xs + 2,
-                  child: Icon(Icons.check_circle_rounded, size: AppIcon.xs, color: AppColors.success),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.sm, AppSpace.sm, AppSpace.sm + 2),
+              child: Column(children: [
+                Align(alignment: Alignment.topRight, child: Icon(icon, size: AppIcon.xs, color: fg)),
+                Expanded(
+                  child: Center(
+                    child: loading
+                        ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5))
+                        : FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('${topic['order']}', style: AppText.numLg.c(done ? AppColors.success : AppColors.ink)),
+                          ),
+                  ),
                 ),
-              Padding(
-                padding: const EdgeInsets.all(AppSpace.sm),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  loading
-                      ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5))
-                      : Text('${topic['order']}', style: AppText.numMd.c(done ? AppColors.success : AppColors.ink)),
-                  const SizedBox(height: 2),
-                  Text(
-                    started ? '$p%' : 'yangi',
-                    style: AppText.caption.c(done ? AppColors.success : (started ? AppColors.ink2 : AppColors.ink3)),
-                  ),
-                  const SizedBox(height: AppSpace.sm),
-                  AppProgressBar(
-                    value: p / 100,
-                    height: 4,
-                    color: done ? AppColors.success : AppColors.primary,
-                    track: done ? AppColors.success.withValues(alpha: .2) : AppColors.line,
-                  ),
-                ]),
-              ),
-            ]),
+                Text(status, style: AppText.caption.copyWith(fontWeight: FontWeight.w700, color: fg)),
+                const SizedBox(height: AppSpace.xs),
+                AppProgressBar(
+                  value: p / 100,
+                  height: 4,
+                  color: done ? AppColors.success : AppColors.primary,
+                  track: done ? AppColors.successSoft : AppColors.track,
+                ),
+              ]),
+            ),
           ),
         ),
       ),
