@@ -342,7 +342,7 @@ ThemeData buildTheme({bool dark = false}) {
     dialogTheme: DialogThemeData(
       backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.rLg),
+      shape: RoundedRectangleBorder(borderRadius: AppRadius.rCard), // kartalar bilan bir xil (20)
       titleTextStyle: AppText.h2,
       contentTextStyle: AppText.bodyMd.c(AppColors.ink2),
     ),

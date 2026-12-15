@@ -86,12 +86,7 @@ class _UpdateDialogState extends State<UpdateDialog> with WidgetsBindingObserver
   Widget build(BuildContext context) {
     final u = widget.update;
     return AlertDialog(
-      icon: Container(
-        width: 56,
-        height: 56,
-        decoration: BoxDecoration(color: AppColors.primarySoft, borderRadius: AppRadius.rLg),
-        child: Icon(Icons.system_update_outlined, color: AppColors.primaryText, size: 30),
-      ),
+      icon: Center(child: IconTile(icon: Icons.system_update_outlined, color: AppColors.primaryText, background: AppColors.primarySoft, size: 56)),
       title: Text('Yangi versiya: ${u.versionName}', textAlign: TextAlign.center, style: AppText.h2),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -107,10 +102,7 @@ class _UpdateDialogState extends State<UpdateDialog> with WidgetsBindingObserver
               style: AppText.bodySm.c(AppColors.danger),
             ),
           if (_stage == _Stage.downloading) ...[
-            ClipRRect(
-              borderRadius: AppRadius.rFull,
-              child: LinearProgressIndicator(value: _progress, minHeight: 8),
-            ),
+            AppProgressBar(value: _progress ?? 0, height: 8),
             const SizedBox(height: AppSpace.sm),
             Text(
               _progress == null
@@ -140,19 +132,22 @@ class _UpdateDialogState extends State<UpdateDialog> with WidgetsBindingObserver
           ],
         ],
       ),
+      // Tugmalar ustma-ust (tasdiqlash sheet'idagidek): yagona asosiy + "Keyinroq"
+      actionsPadding: const EdgeInsets.fromLTRB(AppSpace.xl, 0, AppSpace.xl, AppSpace.lg),
       actions: [
-        if (!u.required && _stage != _Stage.downloading)
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Keyinroq')),
-        switch (_stage) {
-          _Stage.idle => FilledButton(onPressed: _start, child: const Text('Yangilash')),
-          _Stage.downloading => const FilledButton(onPressed: null, child: Text('Yuklanmoqda...')),
-          _Stage.needPermission => FilledButton(
-            onPressed: Updater.openInstallSettings,
-            child: const Text('Sozlamalar'),
-          ),
-          _Stage.installing => FilledButton(onPressed: _install, child: const Text('Qayta ochish')),
-          _Stage.error => FilledButton(onPressed: _start, child: const Text('Qayta urinish')),
-        },
+        Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          switch (_stage) {
+            _Stage.idle => AppButton(label: 'Yangilash', onPressed: _start),
+            _Stage.downloading => const AppButton(label: 'Yuklanmoqda...', loading: true, onPressed: null),
+            _Stage.needPermission => const AppButton(label: 'Sozlamalar', onPressed: Updater.openInstallSettings),
+            _Stage.installing => AppButton(label: 'Qayta ochish', onPressed: _install),
+            _Stage.error => AppButton(label: 'Qayta urinish', onPressed: _start),
+          },
+          if (!u.required && _stage != _Stage.downloading) ...[
+            const SizedBox(height: AppSpace.xs),
+            AppButton(label: 'Keyinroq', kind: ButtonKind.text, onPressed: () => Navigator.pop(context)),
+          ],
+        ]),
       ],
     );
   }
