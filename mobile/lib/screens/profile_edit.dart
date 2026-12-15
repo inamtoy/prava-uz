@@ -86,6 +86,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         padding: const EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.sm, AppSpace.screen, AppSpace.xl),
         children: [
           Center(child: InitialAvatar(name: shown, size: 88, filled: true)),
+          const SizedBox(height: AppSpace.sm),
+          Text('@$username', textAlign: TextAlign.center, style: AppText.sub),
           const SizedBox(height: AppSpace.xl),
           AppCard(
             child: Column(
@@ -132,15 +134,15 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                     suffixIcon: const Icon(Icons.lock_outline),
                   ),
                 ),
+                if (_error != null) ...[
+                  const SizedBox(height: AppSpace.md),
+                  FormErrorBanner(_error!),
+                ],
+                const SizedBox(height: AppSpace.lg),
+                AppButton(label: 'Saqlash', loading: _busy, onPressed: _save),
               ],
             ),
           ),
-          if (_error != null) ...[
-            const SizedBox(height: AppSpace.md),
-            FormErrorBanner(_error!),
-          ],
-          const SizedBox(height: AppSpace.xl),
-          AppButton(label: 'Saqlash', loading: _busy, onPressed: _save),
         ],
       ),
     );
