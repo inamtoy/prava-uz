@@ -47,41 +47,37 @@ class _ResultScreenState extends State<ResultScreen> {
     // Konfetti: imtihondan o'tganda yoki mashqda hammasi to'g'ri bo'lganda
     final celebrate = isExam ? passed : (total > 0 && score == total);
 
+    final expired = result['status'] == 'expired';
     return Scaffold(
       appBar: AppBar(title: Text(isExam ? 'Imtihon natijasi' : (isMistakes ? 'Xatolar ustida ishlash' : 'Mashq natijasi'))),
       body: Stack(children: [
-        ListView(
-          padding: AppSpace.screenPadding,
-          children: [
-            Appear(child: _Hero(result: result, celebrate: celebrate)),
-            const SizedBox(height: AppSpace.xl),
-            if (mistakes.isEmpty)
-              Appear(
-                delay: const Duration(milliseconds: 60),
-                child: AppCard(
-                  child: Row(children: [
-                    IconTile(icon: Icons.verified_outlined, color: AppColors.success, background: AppColors.successSoft),
-                    const SizedBox(width: AppSpace.md),
-                    Expanded(child: Text('Xatolar yoʻq — barakalla!', style: AppText.h3)),
-                  ]),
-                ),
-              )
-            else ...[
-              SectionHeader('Xatolar tahlili (${mistakes.length})'),
-              Text(
-                'Har bir xatoni koʻrib chiqing — keyingi safar shu savollar sizga oson tuyuladi.',
-                style: AppText.bodySm.c(AppColors.ink3),
-              ),
-              const SizedBox(height: AppSpace.md),
-              for (var i = 0; i < mistakes.length; i++) ...[
-                Appear(delay: Duration(milliseconds: 40 * i.clamp(0, 6)), child: _MistakeCard(m: mistakes[i])),
-                const SizedBox(height: AppSpace.md),
-              ],
-            ],
+        ScreenList(children: [
+          _Hero(result: result),
+          if (expired)
+            AppCard(
+              color: AppColors.warningSoft,
+              child: Row(children: [
+                Icon(Icons.timer_off_outlined, color: AppColors.warningText),
+                const SizedBox(width: AppSpace.md),
+                Expanded(child: Text('Vaqt tugagani uchun avtomatik yakunlandi', style: AppText.bodySm.c(AppColors.ink))),
+              ]),
+            ),
+          if (mistakes.isEmpty)
+            AppCard(
+              child: Row(children: [
+                IconTile(icon: Icons.verified_outlined, color: AppColors.success, background: AppColors.successSoft),
+                const SizedBox(width: AppSpace.md),
+                Expanded(child: Text('Xatolar yoʻq — barakalla!', style: AppText.h3)),
+              ]),
+            )
+          else ...[
+            SectionHeader('Xatolar tahlili (${mistakes.length})', top: AppSpace.sm),
+            for (final m in mistakes) _MistakeCard(m: m),
           ],
-        ),
-        if (celebrate) const Positioned.fill(child: Confetti()),
+        ]),
+        if (celebrate) const Positioned.fill(child: IgnorePointer(child: Confetti())),
       ]),
+      // Yagona asosiy tugma: xato bo'lsa — xatolarni mashq qilish, bo'lmasa — bosh sahifa
       bottomNavigationBar: StickyActionBar(
         child: mistakes.isEmpty
             ? AppButton(label: 'Bosh sahifaga', icon: Icons.home_outlined, onPressed: _home)
@@ -91,7 +87,7 @@ class _ResultScreenState extends State<ResultScreen> {
                   height: 52,
                   child: OutlinedButton(
                     onPressed: _home,
-                    style: OutlinedButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(52, 52)),
+                    style: OutlinedButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(52, 52), side: BorderSide(color: AppColors.line)),
                     child: const Tooltip(message: 'Bosh sahifaga', child: Icon(Icons.home_outlined)),
                   ),
                 ),
@@ -99,7 +95,7 @@ class _ResultScreenState extends State<ResultScreen> {
                 Expanded(
                   child: AppButton(
                     label: 'Xatolarni mashq qilish',
-                    icon: Icons.bolt_rounded,
+                    icon: Icons.replay_outlined,
                     loading: _busy,
                     onPressed: _practiceMistakes,
                   ),
@@ -110,10 +106,10 @@ class _ResultScreenState extends State<ResultScreen> {
   }
 }
 
+/// Hero: ball katta raqamda, holat (o'tdi/o'tmadi) — ikon + so'z bilan, ostida to'g'ri / xato / vaqt.
 class _Hero extends StatelessWidget {
-  const _Hero({required this.result, required this.celebrate});
+  const _Hero({required this.result});
   final Map result;
-  final bool celebrate;
 
   @override
   Widget build(BuildContext context) {
@@ -123,153 +119,127 @@ class _Hero extends StatelessWidget {
     final total = result['total_questions'] as int;
     final score = result['score'] as int;
     final wrong = (result['mistakes_count'] as int?) ?? (total - score);
-    final (fg, bg, icon) = !isExam
-        ? (AppColors.primaryText, AppColors.primarySoft, celebrate ? Icons.emoji_events_outlined : Icons.insights_rounded)
-        : passed
-            ? (AppColors.success, AppColors.successSoft, Icons.verified_rounded)
-            : (AppColors.danger, AppColors.dangerSoft, Icons.refresh_rounded);
-
-    final String title = isExam
-        ? (passed ? 'Imtihondan oʻtdingiz!' : 'Imtihondan oʻtmadingiz')
+    final label = isExam
+        ? 'Imtihon'
         : (result['topic'] != null ? '${result['topic']}' : (isMistakes ? 'Xatolar ustida ishlash' : 'Mashq'));
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpace.xl),
-      decoration: BoxDecoration(color: bg, borderRadius: AppRadius.rLg),
-      child: Column(children: [
-        Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(color: AppColors.surface, shape: BoxShape.circle),
-          child: Icon(icon, color: fg, size: 30),
-        ),
-        const SizedBox(height: AppSpace.md),
-        Text(title, style: AppText.h2.c(isExam ? fg : AppColors.ink), textAlign: TextAlign.center),
-        if (celebrate && !isExam) ...[
-          const SizedBox(height: AppSpace.xs),
-          Text('Hammasi toʻgʻri — barakalla!', style: AppText.bodyMd.c(AppColors.ink2)),
-        ],
-        if (isExam && !passed) ...[
-          const SizedBox(height: AppSpace.xs),
-          Text(
-            'Xatolarni tahlil qiling va yana urinib koʻring.',
-            style: AppText.bodySm.c(AppColors.ink2),
-            textAlign: TextAlign.center,
-          ),
-        ],
-        const SizedBox(height: AppSpace.lg),
-        Text('$score / $total', style: AppText.display),
-        const SizedBox(height: AppSpace.xs),
-        AppBadge('${result['percent']}%', color: fg, background: AppColors.surface),
-        const SizedBox(height: AppSpace.lg),
-        Row(children: [
-          Expanded(child: _Metric(icon: Icons.check_rounded, value: '$score', label: 'toʻgʻri', color: AppColors.success)),
-          const SizedBox(width: AppSpace.sm),
-          Expanded(child: _Metric(icon: Icons.close_rounded, value: '$wrong', label: 'xato', color: AppColors.danger)),
-          const SizedBox(width: AppSpace.sm),
-          Expanded(
-            child: _Metric(
-              icon: Icons.schedule_rounded,
-              value: formatSeconds(result['elapsed_seconds'] as int),
-              label: 'vaqt',
-              color: AppColors.ink2,
+    return HeroPanel(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.only(right: 80),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: HeroPanel.sub),
+            Semantics(
+              label: '$total tadan $score ta toʻgʻri, ${result['percent']} foiz',
+              excludeSemantics: true,
+              child: Text.rich(TextSpan(children: [
+                TextSpan(text: '$score', style: HeroPanel.number),
+                TextSpan(text: ' / $total', style: AppText.numMd.c(AppColors.onPrimaryMuted)),
+              ])),
             ),
-          ),
-        ]),
-        if (result['status'] == 'expired') ...[
-          const SizedBox(height: AppSpace.md),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(Icons.timer_off_outlined, size: AppIcon.xs, color: AppColors.warningText),
-            const SizedBox(width: AppSpace.xs),
-            Flexible(
-              child: Text('Vaqt tugagani uchun avtomatik yakunlandi', style: AppText.caption.c(AppColors.warningText)),
-            ),
+            Text('${result['percent']}% toʻgʻri', style: HeroPanel.sub),
           ]),
-        ],
+        ),
+        if (isExam) ...[const SizedBox(height: AppSpace.md), _VerdictPill(passed: passed)],
+        const SizedBox(height: 18),
+        Row(children: [
+          Expanded(child: FigureTile(value: '$score', label: 'toʻgʻri', onHero: true)),
+          const SizedBox(width: AppSpace.sm),
+          Expanded(child: FigureTile(value: '$wrong', label: 'xato', onHero: true)),
+          const SizedBox(width: AppSpace.sm),
+          Expanded(child: FigureTile(value: formatSeconds(result['elapsed_seconds'] as int), label: 'vaqt', onHero: true)),
+        ]),
       ]),
     );
   }
 }
 
-class _Metric extends StatelessWidget {
-  const _Metric({required this.icon, required this.value, required this.label, required this.color});
-  final IconData icon;
-  final String value;
-  final String label;
-  final Color color;
+/// O'tdi / o'tmadi: oq yorliq, rangli ikon va so'z (faqat rangga tayanmaydi).
+class _VerdictPill extends StatelessWidget {
+  const _VerdictPill({required this.passed});
+  final bool passed;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(vertical: AppSpace.md, horizontal: AppSpace.sm),
-        decoration: BoxDecoration(color: AppColors.surface, borderRadius: AppRadius.rMd),
-        child: Column(children: [
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(icon, size: AppIcon.xs, color: color),
-            const SizedBox(width: AppSpace.xs),
-            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(value, style: AppText.numSm))),
-          ]),
-          Text(label, style: AppText.caption.c(AppColors.ink3)),
-        ]),
-      );
+  Widget build(BuildContext context) {
+    // Oq yorliq ikkala mavzuda bir xil — ranglar ham yorug' mavzudagi (oq fonda kontrast ≥ 4.5)
+    final color = passed ? AppColors.signSuccess : AppColors.signDanger;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.sm),
+      decoration: BoxDecoration(color: AppColors.signWhite, borderRadius: AppRadius.rFull),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(passed ? Icons.check_circle_rounded : Icons.cancel_rounded, color: color, size: AppIcon.sm),
+        const SizedBox(width: AppSpace.sm),
+        Flexible(child: Text(passed ? 'Imtihondan oʻtdingiz' : 'Imtihondan oʻtmadingiz', style: AppText.button.copyWith(fontSize: 14, color: color))),
+      ]),
+    );
+  }
 }
 
 class _MistakeCard extends StatelessWidget {
   const _MistakeCard({required this.m});
   final Map m;
 
-  Widget _answer({required IconData icon, required String label, required String text, required Color color, required Color bg}) =>
-      Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(top: AppSpace.sm),
-        padding: const EdgeInsets.all(AppSpace.md),
-        decoration: BoxDecoration(color: bg, borderRadius: AppRadius.rSm),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(icon, size: AppIcon.sm, color: color),
-          const SizedBox(width: AppSpace.sm),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(label, style: AppText.caption.copyWith(color: color, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 2),
-              Text(text, style: AppText.bodyMd),
-            ]),
-          ),
-        ]),
-      );
+  Widget _answer({required Verdict verdict, required String label, required String text}) {
+    final ok = verdict == Verdict.ok;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: AppSpace.sm),
+      padding: const EdgeInsets.all(AppSpace.md),
+      decoration: BoxDecoration(color: ok ? AppColors.successSoft : AppColors.dangerSoft, borderRadius: AppRadius.rButton),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        VerdictIcon(verdict),
+        const SizedBox(width: AppSpace.sm),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: AppText.caption.copyWith(color: ok ? AppColors.success : AppColors.danger, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 2),
+            Text(text, style: AppText.bodyMd),
+          ]),
+        ),
+      ]),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final explanation = (m['explanation'] as String?) ?? '';
+    final image = m['image'] as String?;
     return AppCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        AppBadge('${m['order']}-savol', color: AppColors.ink2, background: AppColors.surface2),
-        const SizedBox(height: AppSpace.md),
-        if (m['image'] != null) ...[
-          ClipRRect(borderRadius: AppRadius.rSm, child: Image.network(m['image'] as String)),
-          const SizedBox(height: AppSpace.md),
-        ],
-        Text(m['text'] as String, style: AppText.h3),
-        _answer(
-          icon: Icons.cancel_rounded,
-          label: 'Siz tanlagan',
-          text: (m['selected_answer'] as String?) ?? 'Javob berilmagan',
-          color: AppColors.danger,
-          bg: AppColors.dangerSoft,
-        ),
-        _answer(
-          icon: Icons.check_circle_rounded,
-          label: 'Toʻgʻri javob',
-          text: (m['correct_answer'] as String?) ?? '—',
-          color: AppColors.success,
-          bg: AppColors.successSoft,
-        ),
-        if (explanation.isNotEmpty) ...[
-          const SizedBox(height: AppSpace.md),
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(Icons.lightbulb_outline_rounded, size: AppIcon.sm, color: AppColors.ink3),
-            const SizedBox(width: AppSpace.sm),
-            Expanded(child: Text(explanation, style: AppText.bodySm.c(AppColors.ink2))),
+      padding: EdgeInsets.zero,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (image != null)
+          ColoredBox(
+            color: AppColors.surface2,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .4),
+              child: Image.network(
+                image,
+                fit: BoxFit.contain,
+                width: double.infinity,
+                frameBuilder: (c, child, frame, sync) =>
+                    frame == null && !sync ? const AspectRatio(aspectRatio: 4 / 3, child: Skeleton(radius: 0)) : child,
+                errorBuilder: (c, e, s) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        Padding(
+          padding: const EdgeInsets.all(AppSpace.cardPad),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            AppBadge('${m['order']}-savol', color: AppColors.ink2, background: AppColors.surface2),
+            const SizedBox(height: AppSpace.sm),
+            Text(m['text'] as String, style: AppText.question),
+            _answer(verdict: Verdict.bad, label: 'Siz tanlagan', text: (m['selected_answer'] as String?) ?? 'Javob berilmagan'),
+            _answer(verdict: Verdict.ok, label: 'Toʻgʻri javob', text: (m['correct_answer'] as String?) ?? '—'),
+            if (explanation.isNotEmpty) ...[
+              const SizedBox(height: AppSpace.md),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.lightbulb_outline_rounded, size: AppIcon.sm, color: AppColors.ink3),
+                const SizedBox(width: AppSpace.sm),
+                Expanded(child: Text(explanation, style: AppText.bodySm.c(AppColors.ink2))),
+              ]),
+            ],
           ]),
-        ],
+        ),
       ]),
     );
   }

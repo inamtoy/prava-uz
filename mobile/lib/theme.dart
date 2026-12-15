@@ -27,6 +27,8 @@ class AppColors {
   static const onPrimary = Color(0xFFFFFFFF);
   /// Primary fon ustidagi ikkinchi darajali matn (hero izohlari) — ≥ 4.5:1.
   static const onPrimaryMuted = Color(0xFFD3E5F8);
+  /// Hero (ko'k fon) ichidagi plitka: primary + 16% oq (shaffof emas — yo'l rasmi ustida ham raqam toza o'qiladi).
+  static Color get onPrimaryTile => dark ? const Color(0xFF437DB9) : const Color(0xFF296FB4);
   /// Hero ichidagi oq tugma matni (`--primary-dark`, oq fonda 9.3:1) — ikkala mavzuda bir xil.
   static const onHeroButton = Color(0xFF00468C);
 
@@ -77,6 +79,9 @@ class AppColors {
   static const signRed = Color(0xFFD3222A);
   static const signBlue = Color(0xFF0054A6);
   static const signYellow = Color(0xFFF8B800);
+  /// Oq yorliq ustidagi holat ranglari (hero ichida) — mavzudan qat'i nazar oq fonda ≥ 4.5:1.
+  static const signSuccess = Color(0xFF00843D);
+  static const signDanger = Color(0xFFB81C24);
 
   /// Rasm ustidagi qorong'i parda (ikonni istalgan rasmda o'qiladigan qiladi).
   static const scrim = Color(0x73000000);

@@ -87,7 +87,7 @@ void main() {
         {'order': 3, 'text': 'Savol 3', 'image': null, 'selected_answer': null, 'correct_answer': 'A', 'explanation': ''},
       ],
     })));
-    expect(find.text('Imtihondan oʻtdingiz!'), findsOneWidget);
+    expect(find.text('Imtihondan oʻtdingiz'), findsOneWidget);
     expect(find.text('18 / 20'), findsOneWidget);
     expect(find.textContaining('Javob berilmagan', findRichText: true), findsOneWidget);
   });
@@ -222,7 +222,7 @@ void main() {
       'mistakes': [],
     })));
     expect(find.text('Xatolar ustida ishlash'), findsNWidgets(2)); // AppBar + sarlavha
-    expect(find.text('Hammasi toʻgʻri — barakalla!'), findsOneWidget);
+    expect(find.text('Xatolar yoʻq — barakalla!'), findsOneWidget);
     await tester.pumpAndSettle();
   });
 

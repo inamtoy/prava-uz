@@ -459,7 +459,7 @@ class FigureTile extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: AppSpace.md),
     decoration: BoxDecoration(
-      color: onHero ? AppColors.primaryPressed : AppColors.surface2,
+      color: onHero ? AppColors.onPrimaryTile : AppColors.surface2,
       borderRadius: AppRadius.rButton,
     ),
     child: Column(
