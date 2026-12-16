@@ -103,7 +103,7 @@ final _leaders = {
 };
 
 Widget _dash(Map<String, dynamic> data, String name) => Scaffold(
-      body: HomeDashboard(data: data, userName: name, onTicket: (_) {}, onResume: (_) {}, onMistakes: () {}, onOpenTab: (_) {}),
+      body: HomeDashboard(data: data, userName: name, onTicket: (_) {}, onResume: (_) {}, onMistakes: () {}, onOpenTab: (_) {}, onDrive: () {}),
     );
 
 /// Ma'lumotni serverdan oladigan ekranlar uchun soxta server javoblari (ekran nomi → yo'l → JSON).

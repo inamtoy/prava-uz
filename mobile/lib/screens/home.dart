@@ -4,6 +4,7 @@ import '../api.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/ui.dart';
+import 'game.dart';
 import 'quiz.dart';
 
 /// Bosh ekran: keyingi bilet (hero), davom ettirish/xatolar, bugungi maqsad va hafta, umumiy tayyorgarlik.
@@ -46,9 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _ticket(Map ticket) {
     final session = ticket['session'] as Map?;
     return _openSession(
-      () => session != null
-          ? Api.instance.get('/sessions/${session['id']}/')
-          : Api.instance.post('/topics/${ticket['slug']}/practice/'),
+      () => session != null ? Api.instance.get('/sessions/${session['id']}/') : Api.instance.post('/topics/${ticket['slug']}/practice/'),
     );
   }
 
@@ -57,6 +56,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ? Api.instance.post('/exams/') // ochiq imtihonni davom ettiradi
         : Api.instance.get('/sessions/${current['id']}/'),
   );
+
+  void _drive() => GameScreen.open(context);
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +73,18 @@ class _HomeScreenState extends State<HomeScreen> {
               if (e is ApiException && e.unauthorized) {
                 WidgetsBinding.instance.addPostFrameCallback((_) => showError(context, e));
               }
-              return ErrorState(error: e, onRetry: _reload);
+              // O'yin internetsiz ishlaydi — server javob bermasa ham ochsa bo'ladi
+              return Column(
+                children: [
+                  Expanded(
+                    child: ErrorState(error: e, onRetry: _reload),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpace.screen),
+                    child: DriveCard(onTap: _drive),
+                  ),
+                ],
+              );
             }
             final data = Map<String, dynamic>.from(snap.data as Map);
             return RefreshIndicator(
@@ -85,6 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onResume: _resume,
                 onMistakes: () => _openSession(() => Api.instance.post('/mistakes/')),
                 onOpenTab: widget.onOpenTab,
+                onDrive: _drive,
               ),
             );
           },
@@ -110,8 +123,12 @@ class HomeDashboard extends StatelessWidget {
     required this.onResume,
     required this.onMistakes,
     required this.onOpenTab,
+    this.onDrive,
     this.busy = false,
   });
+
+  /// 3D avtodrom (to'liq ekranli o'yin). null bo'lsa karta ko'rsatilmaydi.
+  final VoidCallback? onDrive;
 
   final Map<String, dynamic> data;
   final String userName;
@@ -139,10 +156,10 @@ class HomeDashboard extends StatelessWidget {
         : ticket == null
         ? 'Endi imtihon sharoitida sinab koʻramiz'
         : ticketSession != null
-            ? '${ticket['name']} yarim qoldi, davom etamiz'
-            : solvedTickets > 0
-                ? '$solvedTickets ta bilet yechildi, davom etamiz'
-                : 'Birinchi biletdan boshlaymiz';
+        ? '${ticket['name']} yarim qoldi, davom etamiz'
+        : solvedTickets > 0
+        ? '$solvedTickets ta bilet yechildi, davom etamiz'
+        : 'Birinchi biletdan boshlaymiz';
 
     // Hero'dagi bilet sessiyasidan boshqa ochiq sessiya (imtihon, xatolar yoki boshqa bilet)
     final otherCurrent = current != null && current['id'] != ticketSession?['id'] ? current : null;
@@ -157,6 +174,7 @@ class HomeDashboard extends StatelessWidget {
       ),
       if (otherCurrent != null) _ResumeRow(current: otherCurrent, onTap: busy ? null : () => onResume(otherCurrent)),
       if (mistakes > 0) _MistakesRow(count: mistakes, onTap: busy ? null : onMistakes),
+      if (onDrive != null) DriveCard(onTap: busy ? null : onDrive),
       _GoalCard(daily: daily),
       _Overall(solved: overall['solved'] as int, total: overall['total'] as int),
     ];
@@ -166,7 +184,10 @@ class HomeDashboard extends StatelessWidget {
       children: [
         for (var i = 0; i < children.length; i++) ...[
           if (i > 0) const SizedBox(height: AppSpace.gap),
-          Appear(delay: Duration(milliseconds: 30 * i.clamp(0, 8)), child: children[i]),
+          Appear(
+            delay: Duration(milliseconds: 30 * i.clamp(0, 8)),
+            child: children[i],
+          ),
         ],
       ],
     );
@@ -223,11 +244,7 @@ class _Hero extends StatelessWidget {
     final List<Widget> body;
     final String cta;
     if (!known) {
-      body = [
-        Text('Biletlar', style: sub),
-        const SizedBox(height: AppSpace.xs),
-        Text('Mashqni davom ettiring', style: HeroPanel.title),
-      ];
+      body = [Text('Biletlar', style: sub), const SizedBox(height: AppSpace.xs), Text('Mashqni davom ettiring', style: HeroPanel.title)];
       cta = 'Biletni tanlash';
     } else if (t == null) {
       body = [
@@ -319,6 +336,22 @@ class _MistakesRow extends StatelessWidget {
   );
 }
 
+/// 3D avtodrom: maydonda haydash mashqi (ilova ichida, internetsiz).
+class DriveCard extends StatelessWidget {
+  const DriveCard({super.key, required this.onTap});
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => ActionCard(
+    icon: Icons.directions_car_outlined,
+    color: AppColors.teal,
+    background: AppColors.tealSoft,
+    title: 'Haydash',
+    subtitle: 'Avtodrom maydonida 3D mashq',
+    onTap: onTap,
+  );
+}
+
 /// Bugungi maqsad + joriy hafta (Du–Ya): maqsad bajarilgan kun — ko'k doira, bugun — ko'k halqa.
 class _GoalCard extends StatelessWidget {
   const _GoalCard({required this.daily});
@@ -343,10 +376,12 @@ class _GoalCard extends StatelessWidget {
             children: [
               Text('Bugungi maqsad', style: AppText.h3.copyWith(fontSize: 15)),
               Text.rich(
-                TextSpan(children: [
-                  TextSpan(text: '$today', style: AppText.numMd.copyWith(fontSize: 20)),
-                  TextSpan(text: ' / $goal savol', style: AppText.caption.c(AppColors.ink3)),
-                ]),
+                TextSpan(
+                  children: [
+                    TextSpan(text: '$today', style: AppText.numMd.copyWith(fontSize: 20)),
+                    TextSpan(text: ' / $goal savol', style: AppText.caption.c(AppColors.ink3)),
+                  ],
+                ),
               ),
             ],
           ),

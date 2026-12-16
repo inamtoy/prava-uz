@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.WindowManager
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -19,7 +20,8 @@ import java.io.File
 
 /**
  * "uz.prava/updater" kanali: ilova ichidan yangilanish (Dart APK'ni cacheDir/updates/ ga yuklab oladi,
- * bu yerdan Android o'rnatish oynasi ochiladi — FileProvider orqali) va javob ovozi ("tone").
+ * bu yerdan Android o'rnatish oynasi ochiladi — FileProvider orqali), javob ovozi ("tone")
+ * va 3D avtodrom paytida ekranni yoniq tutish ("keepScreenOn").
  */
 class MainActivity : FlutterActivity() {
     private var tones: ToneGenerator? = null
@@ -98,6 +100,12 @@ class MainActivity : FlutterActivity() {
                     } catch (_: RuntimeException) {
                         // ba'zi qurilmalarda ToneGenerator yaratilmaydi — ovozsiz davom etamiz
                     }
+                    result.success(null)
+                }
+                // 3D avtodrom (GameScreen) ochiq paytda ekran o'chib qolmasin
+                "keepScreenOn" -> {
+                    if (call.argument<Boolean>("on") == true) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     result.success(null)
                 }
                 "updatesDir" -> {
