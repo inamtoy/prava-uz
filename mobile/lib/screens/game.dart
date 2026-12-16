@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import '../settings.dart';
 import '../theme.dart';
@@ -55,6 +58,8 @@ class WebGameHost implements GameHost {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..enableZoom(false)
       ..setBackgroundColor(AppColors.splash)
+      // O'yindagi console.log/xatolar — logcat'da "flutter" tegi bilan ([game] ...)
+      ..setOnConsoleMessage((m) => debugPrint('[game] ${m.level.name}: ${m.message}'))
       ..addJavaScriptChannel('AvtodromApp', onMessageReceived: (m) => onMessage(m.message))
       ..setNavigationDelegate(
         NavigationDelegate(
@@ -70,7 +75,18 @@ class WebGameHost implements GameHost {
   late final WebViewController _controller;
 
   @override
-  Widget view() => WebViewWidget(controller: _controller);
+  Widget view() {
+    // Hamma barmoqlar darhol o'yinga (gesture arena'da kutmasdan) — gaz va rulni bir vaqtda bosish uchun
+    final gestures = {Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new)};
+    final platform = _controller.platform;
+    if (platform is AndroidWebViewController) {
+      // Hybrid composition: WebView Android'ning asl MotionEvent'ini oladi (TLHC'da telefonda ikkinchi barmoq yo'qolardi)
+      return WebViewWidget.fromPlatformCreationParams(
+        params: AndroidWebViewWidgetCreationParams(controller: platform, displayWithHybridComposition: true, gestureRecognizers: gestures),
+      );
+    }
+    return WebViewWidget(controller: _controller, gestureRecognizers: gestures);
+  }
 
   @override
   Future<void> load() => _controller.loadFlutterAsset(GameScreen.asset);
