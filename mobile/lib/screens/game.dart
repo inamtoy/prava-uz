@@ -70,6 +70,9 @@ class WebGameHost implements GameHost {
           },
         ),
       );
+    // Instruktor ovozi va motor tovushi: WebView ovozni qo'shimcha bosishsiz ham chiqara olsin
+    final platform = _controller.platform;
+    if (platform is AndroidWebViewController) platform.setMediaPlaybackRequiresUserGesture(false);
   }
 
   late final WebViewController _controller;
