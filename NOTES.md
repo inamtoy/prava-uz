@@ -252,3 +252,9 @@ Foydalanuvchi qarori: "webni ham mobile kabi chiroyli qil". Manba — `mobile/li
 - O'yin HUD'i qayta chizildi (to'q "shisha" uslub, chap qo'lda rul, o'rta bo'sh) — batafsil `3dgame/docs/02_qarorlar.md`.
 - Release APK: 51 027 841 → 52 009 413 bayt (+0.94 MB).
 - Telefonda sinalmagan (faqat Chrome'da soxta kanal bilan va widget testlarda tekshirildi): WebView'da WebGL/unumdorlik, multitouch (Chrome'da sintetik pointer hodisalari bilan ishladi), orqaga tugmasi, qo'ng'iroq/Home'da pauza va ovoz to'xtashi, immersive va notch, ekran o'chmasligi, chiqishdan keyin tik holatga qaytish, WebGL konteksti yo'qolishi.
+
+## Kirish himoyasi (2026-12-20)
+- **Urinishlar cheklovi** (`accounts/lockout.py`): bitta login + IP uchun 5 ta xato → 15 daqiqa blok; bitta IP'dan jami 50 ta xato → 15 daqiqa blok (mobil operatorlarda ko'p odam bitta IP ortida, shuning uchun chegara baland). Sayt va API hisoblagichi umumiy. Qo'shimcha jadval `kirish_urinishlari` — kesh emas, chunki gunicorn workerlari keshni bo'lishmaydi; kalitlar xesh. Blok IP'ga bog'langan, ya'ni begona odam adminni butunlay bloklab qo'ya olmaydi.
+- Blokni qo'lda ochish: `python manage.py shell -c "from accounts.models import LoginThrottle as T; T.objects.all().delete()"`.
+- DRF `NUM_PROXIES = 1` — ilgari 30/daqiqa cheklovini soxta `X-Forwarded-For` bilan aylanib o'tsa bo'lardi.
+- **Admin manzili** `.env` dagi `ADMIN_URL` dan (sukut: `admin`). Serverda tasodifiy, `/admin/` → 404; repoga yozilmaydi. Admin uni eslab qolishi shart emas: login'dan keyin panelga o'zi o'tadi.

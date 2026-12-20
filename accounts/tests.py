@@ -1,8 +1,11 @@
+from datetime import timedelta
+
 from django.contrib.auth import get_user
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
-from .models import User
+from .models import LoginThrottle, User
 
 
 class AccountTests(TestCase):
@@ -155,3 +158,83 @@ class RoleBasedLoginTests(TestCase):
         self.student.save()
         self.student.refresh_from_db()
         self.assertFalse(self.student.is_staff or self.student.is_superuser)
+
+
+class LoginLockoutTests(TestCase):
+    """5 ta xato parol -> shu login + IP uchun 15 daqiqa blok; sayt va API bitta hisoblagichda."""
+
+    PASSWORD = "Kuchli-parol-2026"
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = User.objects.create_user("bek", "bek@example.com", cls.PASSWORD)
+
+    def login(self, password, username="bek", **headers):
+        return self.client.post(reverse("login"), {"username": username, "password": password}, **headers)
+
+    def api_login(self, password, **headers):
+        return self.client.post("/api/v1/auth/login/", {"login": "bek", "password": password}, **headers)
+
+    def fail(self, times, **kwargs):
+        for _ in range(times):
+            self.login("xato", **kwargs)
+
+    def logged_in(self):
+        return get_user(self.client).is_authenticated
+
+    def test_locked_after_five_failures_even_with_right_password(self):
+        self.fail(5)
+        self.assertContains(self.login(self.PASSWORD), "Juda koʻp xato urinish. 15 daqiqadan")
+        self.assertFalse(self.logged_in())
+
+    def test_four_failures_do_not_lock_and_success_resets(self):
+        self.fail(4)
+        self.assertEqual(self.login(self.PASSWORD).status_code, 302)
+        self.client.logout()
+        self.fail(4)
+        self.assertEqual(self.login(self.PASSWORD).status_code, 302)
+
+    def test_lock_expires(self):
+        self.fail(5)
+        past = timezone.now() - timedelta(minutes=16)
+        LoginThrottle.objects.update(started_at=past, locked_until=past + timedelta(minutes=15))
+        self.assertEqual(self.login(self.PASSWORD).status_code, 302)
+
+    def test_old_failures_are_forgotten(self):
+        self.fail(4)
+        LoginThrottle.objects.update(started_at=timezone.now() - timedelta(minutes=16))
+        self.fail(1)
+        self.assertEqual(self.login(self.PASSWORD).status_code, 302)
+
+    def test_username_case_does_not_bypass(self):
+        for name in ("bek", "BEK", "Bek", " bek", "bEk"):
+            self.login("xato", username=name)
+        self.login(self.PASSWORD)
+        self.assertFalse(self.logged_in())
+
+    def test_other_ip_is_not_locked(self):
+        self.fail(5, HTTP_X_REAL_IP="10.0.0.1")
+        self.assertEqual(self.login(self.PASSWORD, HTTP_X_REAL_IP="10.0.0.2").status_code, 302)
+
+    def test_forged_forwarded_for_does_not_bypass(self):
+        for i in range(5):
+            self.login("xato", HTTP_X_REAL_IP="10.0.0.1", HTTP_X_FORWARDED_FOR=f"1.1.1.{i}, 10.0.0.1")
+        self.login(self.PASSWORD, HTTP_X_REAL_IP="10.0.0.1", HTTP_X_FORWARDED_FOR="9.9.9.9, 10.0.0.1")
+        self.assertFalse(self.logged_in())
+
+    def test_many_usernames_from_one_ip_are_locked(self):
+        with self.settings(LOGIN_MAX_FAILURES_PER_IP=6):
+            for i in range(6):
+                self.login("xato", username=f"user{i}")
+            self.login(self.PASSWORD)
+        self.assertFalse(self.logged_in())
+
+    def test_api_shares_counter_with_site(self):
+        self.fail(3)
+        for _ in range(2):
+            self.assertEqual(self.api_login("xato").status_code, 401)
+        resp = self.api_login(self.PASSWORD)
+        self.assertEqual(resp.status_code, 429)
+        self.assertIn("Juda koʻp xato urinish", resp.json()["error"])
+        self.login(self.PASSWORD)
+        self.assertFalse(self.logged_in())

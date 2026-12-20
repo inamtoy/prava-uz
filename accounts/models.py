@@ -42,3 +42,15 @@ class User(AbstractUser):
     @property
     def is_admin_role(self):
         return self.role == self.ROLE_ADMIN or self.is_superuser
+
+
+class LoginThrottle(models.Model):
+    """Xato kirish urinishlari hisoblagichi (accounts/lockout.py). Kalit — xesh: login va IP ochiq saqlanmaydi."""
+
+    key = models.CharField(max_length=64, unique=True)
+    failures = models.PositiveIntegerField(default=0)
+    started_at = models.DateTimeField(db_index=True)
+    locked_until = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "kirish_urinishlari"

@@ -118,6 +118,14 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "profile"  # amalda rolga qarab: accounts.views.redirect_url_for
 LOGOUT_REDIRECT_URL = "home"
 
+# Admin panel manzili. Serverda .env da taxmin qilib bo'lmaydigan qiymat (masalan boshqaruv-x7k2...); testlar doim "admin/".
+ADMIN_URL = ("admin" if RUNNING_TESTS else config("ADMIN_URL", default="admin").strip("/") or "admin") + "/"
+
+# Kirishga urinishlarni cheklash (accounts/lockout.py)
+LOGIN_MAX_FAILURES = 5  # bitta login + bitta IP
+LOGIN_MAX_FAILURES_PER_IP = 50  # bitta IP, barcha loginlar (mobil operatorlarda ko'p odam bitta IP ortida)
+LOGIN_LOCK_SECONDS = 15 * 60
+
 # Imtihon qoidalari
 EXAM_QUESTION_COUNT = 20
 EXAM_DURATION_SECONDS = 25 * 60
@@ -229,4 +237,6 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_THROTTLE_RATES": {"anon": "30/min"},
+    # Bitta proksi (nginx): X-Forwarded-For ning faqat oxirgi, nginx yozgan qiymatiga ishoniladi
+    "NUM_PROXIES": 1,
 }

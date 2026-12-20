@@ -7,8 +7,8 @@ from accounts.views import admin_login_redirect
 
 urlpatterns = [
     # Admin'ning o'z login sahifasi o'chirilgan — yagona login: /accounts/login/
-    path("admin/login/", admin_login_redirect, name="admin_login_redirect"),
-    path("admin/", admin.site.urls),
+    path(f"{settings.ADMIN_URL}login/", admin_login_redirect, name="admin_login_redirect"),
+    path(settings.ADMIN_URL, admin.site.urls),
     path("accounts/", include("accounts.urls")),
     path("api/v1/", include("api.urls")),
     path("", include("results.urls")),

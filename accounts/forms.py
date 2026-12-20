@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, UserCreationForm
 
+from . import lockout
 from .models import User
 
 
@@ -53,6 +54,21 @@ class LoginForm(BootstrapMixin, AuthenticationForm):
         self.fields["username"].label = "Login yoki email"
         self.fields["password"].label = "Parol"
         self._style_fields()
+
+    def clean(self):
+        username, password = self.cleaned_data.get("username"), self.cleaned_data.get("password")
+        if not username or not password:
+            return super().clean()
+        message = lockout.locked_message(self.request, username)
+        if message:  # parol tekshirilmaydi — to'g'ri parol ham blokni ochmaydi
+            raise forms.ValidationError(message, code="locked")
+        try:
+            data = super().clean()
+        except forms.ValidationError:
+            lockout.record_failure(self.request, username)
+            raise
+        lockout.reset(self.request, username)
+        return data
 
 
 class ProfileForm(BootstrapMixin, forms.ModelForm):

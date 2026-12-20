@@ -235,6 +235,8 @@ Kirish sahifasi bitta — `/accounts/login/` (username yoki email + parol). Kirg
 | Mehmon `/admin/` ni ochadi | `/accounts/login/?next=/admin/` |
 | Oʻquvchi `/admin/` ni ochadi | Profilga qaytariladi: «Bu boʻlimga faqat administratorlar kira oladi» |
 | Kirgan foydalanuvchi `/accounts/login/` yoki `/register/` ni ochadi | Rolga qarab yoʻnaltiriladi |
+| Parol 5 marta xato (bitta login + IP) | 15 daqiqa blok, sayt va API uchun umumiy (`accounts/lockout.py`) |
+| Serverda `ADMIN_URL` berilgan | Panel `/admin/` emas, shu manzilda; `/admin/` → 404 |
 | `/admin/login/` | Yagona login'ga yoʻnaltiriladi (`next` saqlanadi); admin'dan chiqish → bosh sahifa |
 
 - **Rol — yagona manba.** `role="admin"` → `is_staff` va `is_superuser` avtomatik (`User.save()`), `user.is_admin_role` = `role == "admin" or is_superuser`. `createsuperuser` → `role="admin"`.

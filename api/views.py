@@ -15,6 +15,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
+from accounts import lockout
 from accounts.forms import PasswordForm, ProfileForm, RegisterForm
 from quiz.models import Question, Topic
 from results import services
@@ -67,9 +68,15 @@ def register(request):
 @permission_classes([AllowAny])
 @throttle_classes([AnonRateThrottle])
 def login(request):
-    user = authenticate(request, username=request.data.get("login", ""), password=request.data.get("password", ""))
+    username = str(request.data.get("login", ""))
+    message = lockout.locked_message(request, username)
+    if message:
+        return _error(message, status.HTTP_429_TOO_MANY_REQUESTS)
+    user = authenticate(request, username=username, password=str(request.data.get("password", "")))
     if user is None or not user.is_active:
+        lockout.record_failure(request, username)
         return _error("Login (yoki email) yoki parol notoʻgʻri.", status.HTTP_401_UNAUTHORIZED)
+    lockout.reset(request, username)
     return _token_response(user)
 
 
