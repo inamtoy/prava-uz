@@ -265,3 +265,7 @@ Foydalanuvchi qarori: "webni ham mobile kabi chiroyli qil". Manba — `mobile/li
 - Asl fayllar o'chirilmagan. Qaytarish: `use_upscaled_images --revert --apply`. Lokal zaxira: `backups/prava_20261221_0155.dump`.
 - #6977 (71-bilet) #6750 (57-bilet) bilan aynan bir xil (matn, javoblar, rasm), lekin rasmi boshqa nomli faylda edi → `question_key` takrorni sezmay, ikkalasi bitta imtihonga tushishi mumkin edi. #6977 rasmi `questions/b086_s02_0_2x.jpg` ga ulandi (faqat bazada, lokal + server; server zaxirasi `/root/db-before-6977.dump`). Takroriy guruhlar 17 → 18. Matni bir xil, rasmi deyarli bir xil boshqa juftlar ko'rib chiqildi: #6103/#6153 (rasmda kichik farq, kalit bir xil) — o'zgartirilmadi; #6163/#6173 va #6639/#6640 — boshqa savollar.
 - 2026-12-21: #6153 (17-bilet) ham #6103 (14-bilet) rasmiga `questions/b021_s05_0_2x.jpg` ulandi (foydalanuvchi qarori; to'g'ri javob ikkalasida "Koʻk avtomobil", rasmlar faqat yashil avtomobil oldidagi chiziq bilan farq qilardi). Lokal + server, zaxira `/root/db-before-6153.dump`. Takroriy guruhlar 18 → 19.
+
+## Server xavfsizligi (2026-12-21)
+- `SECURE_HSTS_SECONDS=31536000` (1 yil) serverdagi `.env` da; ilgari 3600. Oldin `certbot renew --dry-run` muvaffaqiyatli o'tdi, `certbot.timer` faol. Sertifikat yangilanmay qolsa sayt brauzerlarda ochilmaydi — muddatni kuzatib turing.
+- Serverdagi `demo` akkaunti paroli o'zgartirildi (`demo12345` README'da ochiq edi), eski API tokeni o'chirildi. Yangi parol repoda yo'q. Lokal `seed_data` dagi demo/admin parollari o'zgarmagan.
