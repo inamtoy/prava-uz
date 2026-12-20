@@ -258,3 +258,8 @@ Foydalanuvchi qarori: "webni ham mobile kabi chiroyli qil". Manba — `mobile/li
 - Blokni qo'lda ochish: `python manage.py shell -c "from accounts.models import LoginThrottle as T; T.objects.all().delete()"`.
 - DRF `NUM_PROXIES = 1` — ilgari 30/daqiqa cheklovini soxta `X-Forwarded-For` bilan aylanib o'tsa bo'lardi.
 - **Admin manzili** `.env` dagi `ADMIN_URL` dan (sukut: `admin`). Serverda tasodifiy, `/admin/` → 404; repoga yozilmaydi. Admin uni eslab qolishi shart emas: login'dan keyin panelga o'zi o'tadi.
+
+## Rasmlar tiniqlashtirildi (2026-12-21)
+- 901 ta `_asl.jpeg` rasm Upscayl (model `upscayl-standard-4x`, Intel GPU) bilan 4x kattalashtirildi, keyin 2x ga kichraytirilib JPEG q85 qilindi → `savollar/rasmlar_2x/<nom>_2x.jpg` (gitignore, jami ~61 MB). Har nusxa asli bilan solishtirildi: GPU vaqti-vaqti bilan `vkQueueSubmit failed -4` beradi va **xatosiz qora rasm** chiqaradi, shuning uchun tekshiruv bo'lmasa buzuq nusxa o'tib ketadi.
+- 895 ta savol `_2x.jpg` ga o'tkazildi: `python manage.py use_upscaled_images --exclude <ro'yxat> --apply`. Asli qolganlar (shag'al/rels naqshi o'ylab topilgan): `b047_s03_0, b047_s05_0, b052_s05_0, b013_s07_0, b030_s05_0, b009_s01_0`. Belgi, raqam, strelka ma'nosi o'zgargani topilmadi. Ma'lum kamchilik: shag'alli asfaltda ba'zan to'rtburchak silliq dog' (model xususiyati, foydalanuvchi qabul qildi).
+- Asl fayllar o'chirilmagan. Qaytarish: `use_upscaled_images --revert --apply`. Lokal zaxira: `backups/prava_20261221_0155.dump`.

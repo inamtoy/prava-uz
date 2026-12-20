@@ -597,3 +597,61 @@ class AppDownloadTests(TestCase):
         resp = self.client.get(reverse("home"))
         self.assertEqual(resp.status_code, 200)
         self.assertNotContains(resp, reverse("app_download"))
+
+
+class UseUpscaledImagesTests(TestCase):
+    """use_upscaled_images: _asl -> _2x almashtirish, --exclude, yaroqsiz nusxa, --revert."""
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+
+        from PIL import Image
+
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        self.media, self.up = root / "media", root / "up"
+        (self.media / "questions").mkdir(parents=True)
+        self.up.mkdir()
+        topic = Topic.objects.create(name="T", slug="t")
+        self.q = {}
+        for n in ("b1", "b2", "b3"):
+            Image.new("RGB", (10, 8)).save(self.media / f"questions/{n}_asl.jpeg")
+            Image.new("RGB", (20, 16)).save(self.up / f"{n}_2x.jpg")
+            self.q[n] = Question.objects.create(topic=topic, text=n, image=f"questions/{n}_asl.jpeg")
+        override = self.settings(MEDIA_ROOT=str(self.media))
+        override.enable()
+        self.addCleanup(override.disable)
+
+    def run_cmd(self, *args):
+        from django.core.management import call_command
+
+        out = io.StringIO()
+        call_command("use_upscaled_images", "--dir", str(self.up), *args, stdout=out)
+        return out.getvalue()
+
+    def images(self):
+        return {n: Question.objects.get(pk=q.pk).image.name for n, q in self.q.items()}
+
+    def test_dry_run_changes_nothing(self):
+        self.assertIn("Almashtiriladi: 3", self.run_cmd())
+        self.assertEqual(self.images()["b1"], "questions/b1_asl.jpeg")
+        self.assertFalse((self.media / "questions/b1_2x.jpg").exists())
+
+    def test_apply_exclude_and_revert(self):
+        self.run_cmd("--apply", "--exclude", "b2")
+        self.assertEqual(self.images(), {"b1": "questions/b1_2x.jpg", "b2": "questions/b2_asl.jpeg", "b3": "questions/b3_2x.jpg"})
+        self.assertTrue((self.media / "questions/b1_2x.jpg").is_file())
+        self.assertTrue((self.media / "questions/b1_asl.jpeg").is_file())  # asli o'chirilmaydi
+        self.run_cmd("--revert", "--apply")
+        self.assertEqual(set(self.images().values()), {f"questions/{n}_asl.jpeg" for n in self.q})
+
+    def test_wrong_size_copy_blocks_apply(self):
+        from django.core.management.base import CommandError
+        from PIL import Image
+
+        Image.new("RGB", (30, 16)).save(self.up / "b3_2x.jpg")
+        with self.assertRaises(CommandError):
+            self.run_cmd("--apply")
+        self.assertEqual(self.images()["b1"], "questions/b1_asl.jpeg")  # hech narsa yozilmadi
