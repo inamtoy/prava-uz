@@ -73,6 +73,8 @@ class WebGameHost implements GameHost {
     // Instruktor ovozi va motor tovushi: WebView ovozni qo'shimcha bosishsiz ham chiqara olsin
     final platform = _controller.platform;
     if (platform is AndroidWebViewController) platform.setMediaPlaybackRequiresUserGesture(false);
+    // Unumdorlikni kompyuterdan o'lchash uchun (chrome://inspect): faqat --dart-define=GAME_DEBUG=true bilan
+    if (const bool.fromEnvironment('GAME_DEBUG')) AndroidWebViewController.enableDebugging(true);
   }
 
   late final WebViewController _controller;
