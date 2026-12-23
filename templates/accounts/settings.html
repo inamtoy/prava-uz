@@ -53,6 +53,23 @@
     </form>
   </section>
 
+  <section class="card-x settings__card" id="s-exam-date" aria-labelledby="s-exam-date-h">
+    <h2 id="s-exam-date-h" class="settings__h">Imtihon sanasi</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="exam_date">
+      {% with field=exam_date_form.exam_date %}
+        <div class="field">
+          <label class="field__label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          <div class="field__hint">Bosh sahifada necha kun qolgani koʻrinadi. Olib tashlash uchun boʻsh qoldiring.</div>
+          {% for e in field.errors %}<div class="field__error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ e }}</span></div>{% endfor %}
+        </div>
+      {% endwith %}
+      <button type="submit" class="btn btn-accent btn-lg">Saqlash</button>
+    </form>
+  </section>
+
   <section class="card-x settings__card" aria-labelledby="s-password">
     <h2 id="s-password" class="settings__h">Parolni oʻzgartirish</h2>
     <form method="post" novalidate>

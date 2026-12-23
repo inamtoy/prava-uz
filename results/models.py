@@ -4,14 +4,20 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+from quiz.utils import shuffled_answers
+
 
 class Exam(models.Model):
     MODE_EXAM = "exam"
     MODE_PRACTICE = "practice"
     MODE_MISTAKES = "mistakes"
-    MODE_CHOICES = [(MODE_EXAM, "Imtihon"), (MODE_PRACTICE, "Mashq"), (MODE_MISTAKES, "Xatolar ustida ishlash")]
+    MODE_SAVED = "saved"
+    MODE_CHOICES = [
+        (MODE_EXAM, "Imtihon"), (MODE_PRACTICE, "Mashq"), (MODE_MISTAKES, "Xatolar ustida ishlash"),
+        (MODE_SAVED, "Saqlangan savollar"),
+    ]
     # Taymersiz, "o'tdi/o'tmadi"siz rejimlar — mashq ekrani va bilet progressi uchun
-    PRACTICE_MODES = (MODE_PRACTICE, MODE_MISTAKES)
+    PRACTICE_MODES = (MODE_PRACTICE, MODE_MISTAKES, MODE_SAVED)
 
     STATUS_IN_PROGRESS = "in_progress"
     STATUS_FINISHED = "finished"
@@ -100,3 +106,8 @@ class ExamAnswer(models.Model):
 
     def __str__(self):
         return f"{self.exam_id} / {self.order}"
+
+    @property
+    def display_answers(self):
+        """Javoblar shu sessiya uchun aralashtirilgan tartibda: har sessiyada boshqa, sessiya ichida o'zgarmaydi."""
+        return shuffled_answers(self.question.answers.all(), f"{self.exam_id}:{self.question_id}")

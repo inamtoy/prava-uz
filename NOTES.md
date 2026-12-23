@@ -269,3 +269,14 @@ Foydalanuvchi qarori: "webni ham mobile kabi chiroyli qil". Manba — `mobile/li
 ## Server xavfsizligi (2026-12-21)
 - `SECURE_HSTS_SECONDS=31536000` (1 yil) serverdagi `.env` da; ilgari 3600. Oldin `certbot renew --dry-run` muvaffaqiyatli o'tdi, `certbot.timer` faol. Sertifikat yangilanmay qolsa sayt brauzerlarda ochilmaydi — muddatni kuzatib turing.
 - Serverdagi `demo` akkaunti paroli o'zgartirildi (`demo12345` README'da ochiq edi), eski API tokeni o'chirildi. Yangi parol repoda yo'q. Lokal `seed_data` dagi demo/admin parollari o'zgarmagan.
+
+## Saqlanganlar, qidiruv, xabar, imtihon sanasi, javoblarni aralashtirish (2026-12-23)
+app.osonprava.uz bilan solishtirishdan keyin tanlangan 1-bosqich. Mantiq `quiz/library.py` da (sayt va API uchun bitta).
+- **Javoblar tartibi** har sessiyada boshqacha, sessiya ichida o'zgarmaydi: `ExamAnswer.display_answers`, urug' = `imtihon_id:savol_id` (bazaga yozilmaydi). Boshqa variantlarga o'rni bilan ishora qiladigan savollar ("1 va 2.", "C va B javoblar toʻgʻri", "Yuqoridagi barcha...") **aralashtirilmaydi** — `quiz/utils.py: has_positional_answers` (1350 faol savoldan 247 tasi).
+- **Saqlangan savollar** — `saqlangan_savollar` jadvali, `/saqlanganlar/`, yangi rejim `Exam.MODE_SAVED = "saved"` (mashq kabi statistikaga kiradi).
+- **Qidiruv** — `/qidiruv/?q=`: savol va javob matni yoki ID, tutuq belgilari farqsiz; solishtirish Python'da, ko'pi bilan 50 natija.
+- **Imtihon ketayotganda** qidiruv va saqlanganlarda to'g'ri javob va izoh berilmaydi (server ham yubormaydi).
+- **Xato haqida xabar** — `savol_xabarlari` jadvali, admin'da "Xabarlar". Bir o'quvchidan bitta savolga bitta ochiq xabar (qayta yuborilsa yangilanadi).
+- **Imtihon sanasi** — `User.exam_date` (bugundan 2 yilgacha), bosh sahifada "Imtihongacha N kun". O'tib ketsa yana "sanani belgilang" chiqadi.
+- API: `GET/POST /saved/`, `GET /questions/search/`, `POST /questions/<id>/save/`, `POST /questions/<id>/report/`, `POST /me/exam-date/`.
+- Ilovaga `flutter_localizations` (Flutter SDK tarkibida) qo'shildi — sana tanlash oynasi o'zbekcha chiqishi uchun.

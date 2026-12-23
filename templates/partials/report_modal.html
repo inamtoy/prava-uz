@@ -1,0 +1,25 @@
+{# report_reasons: QuestionReport.REASON_CHOICES. Mantiq — static/js/common.js #}
+<div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content report-modal" id="report-form" novalidate>
+      <h2 class="report-modal__title" id="reportModalLabel">Savolda xato bormi?</h2>
+      <p class="field__hint">Xabaringizni administrator koʻrib chiqadi.</p>
+      <fieldset class="report-modal__reasons">
+        <legend class="visually-hidden">Sabab</legend>
+        {% for value, label in report_reasons %}
+          <label class="report-reason"><input type="radio" name="reason" value="{{ value }}" class="form-check-input"> <span>{{ label }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <div class="field">
+        <label class="field__label" for="report-comment">Qoʻshimcha izoh</label>
+        <textarea id="report-comment" name="comment" class="form-control" rows="3" maxlength="500"></textarea>
+      </div>
+      <div id="report-error" class="alert-x alert-x--warning d-none" role="alert"></div>
+      <div class="report-modal__actions">
+        <button type="button" class="btn btn-soft btn-lg" data-bs-dismiss="modal">Bekor qilish</button>
+        <button type="submit" class="btn btn-accent btn-lg">Yuborish</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="action-toast" class="toast-x" role="status" aria-live="polite"></div>

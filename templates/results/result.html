@@ -67,7 +67,7 @@
       <h1 id="result-title" class="result-hero__title">Bu safar oʻta olmadingiz</h1>
       <p class="result-hero__text">Oʻtish uchun kamida 18 ta toʻgʻri javob kerak — xatolar ustida ishlang va qayta urinib koʻring. Quyida har bir xato savol izohi bilan berilgan.</p>
     {% else %}
-      <h1 id="result-title" class="result-hero__title">{% if exam.mode == "mistakes" %}Xatolar ustida ishlash{% else %}Mashq natijasi{% if exam.topic %} — {{ exam.topic.name }}{% endif %}{% endif %}</h1>
+      <h1 id="result-title" class="result-hero__title">{% if exam.mode == "mistakes" or exam.mode == "saved" %}{{ exam.get_mode_display }}{% else %}Mashq natijasi{% if exam.topic %} — {{ exam.topic.name }}{% endif %}{% endif %}</h1>
       <p class="result-hero__text">{{ exam.total_questions }} ta savoldan {{ exam.score }} tasiga toʻgʻri javob berdingiz. Xato qilingan savollarni quyida koʻrib chiqing va biletni mustahkamlang.</p>
     {% endif %}
 

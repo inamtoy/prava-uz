@@ -1,0 +1,9 @@
+{# question: Question (is_saved bilan). Bosishlarni static/js/common.js ushlaydi. #}
+<span class="q-actions">
+  <button type="button" class="q-action{% if question.is_saved %} is-on{% endif %}" data-save-url="{% url 'question_save' question.pk %}" aria-pressed="{% if question.is_saved %}true{% else %}false{% endif %}" aria-label="Savolni saqlash" title="Savolni saqlash">
+    <i class="bi {% if question.is_saved %}bi-bookmark-fill{% else %}bi-bookmark{% endif %}" aria-hidden="true"></i>
+  </button>
+  <button type="button" class="q-action" data-report-url="{% url 'question_report' question.pk %}" aria-label="Xato haqida xabar berish" title="Xato haqida xabar berish">
+    <i class="bi bi-flag" aria-hidden="true"></i>
+  </button>
+</span>

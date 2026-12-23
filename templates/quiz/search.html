@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Savol qidirish — Prava Quiz{% endblock %}
+{% block content %}
+<div class="q-page">
+  <h1 class="q-page__title">Savol qidirish</h1>
+  <form method="get" class="q-search" role="search">
+    <input type="search" name="q" value="{{ query }}" class="form-control form-control-lg" maxlength="200" placeholder="Masalan: quvib oʻtish" aria-label="Savol matni, javob yoki ID"{% if not query %} autofocus{% endif %}>
+    <button type="submit" class="btn btn-accent btn-lg">Qidirish</button>
+  </form>
+  {% if questions %}
+    <p class="text-muted">{{ total }} ta savol topildi{% if total > questions|length %}. Birinchi {{ questions|length }} tasi koʻrsatilgan, soʻrovni aniqlashtiring{% endif %}</p>
+    {% include "partials/question_list.html" %}
+  {% elif query %}
+    <div class="empty-state">
+      <span class="empty-state__icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+      <h3>Hech narsa topilmadi</h3>
+      <p>Kamida 2 ta harf yozing yoki boshqa soʻz bilan urinib koʻring.</p>
+    </div>
+  {% else %}
+    <p class="text-muted">Savol yoki javobdagi soʻzni, yoki savol ID raqamini yozing.</p>
+  {% endif %}
+</div>
+{% include "partials/report_modal.html" %}
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/common.js' %}"></script>{% endblock %}

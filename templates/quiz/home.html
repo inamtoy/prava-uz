@@ -52,7 +52,7 @@
             <a class="action-row" href="{% if oc.is_exam %}{% url 'exam' oc.pk %}{% else %}{% url 'practice' oc.pk %}{% endif %}">
               <span class="action-row__icon"><i class="bi bi-{% if oc.is_exam %}stopwatch{% else %}play-circle{% endif %}" aria-hidden="true"></i></span>
               <span class="action-row__text">
-                <span class="action-row__title">Davom ettirish: {% if oc.is_exam %}Imtihon · {{ oc.minutes_left }} daqiqa qoldi{% elif oc.topic %}{{ oc.topic.name }}{% else %}Xatolar ustida ishlash{% endif %}</span>
+                <span class="action-row__title">Davom ettirish: {% if oc.is_exam %}Imtihon · {{ oc.minutes_left }} daqiqa qoldi{% elif oc.topic %}{{ oc.topic.name }}{% else %}{{ oc.get_mode_display }}{% endif %}</span>
                 <span class="action-row__meta">{{ oc.answered_count }} / {{ oc.total_questions }} savol yechildi</span>
               </span>
               <i class="bi bi-chevron-right" aria-hidden="true"></i>
@@ -72,9 +72,32 @@
               </button>
             </form>
           {% endif %}
+
+          <a class="action-row" href="{% url 'saved_list' %}">
+            <span class="action-row__icon"><i class="bi bi-bookmark" aria-hidden="true"></i></span>
+            <span class="action-row__text">
+              <span class="action-row__title">Saqlangan savollar</span>
+              <span class="action-row__meta">{% if dashboard.saved_count %}<strong>{{ dashboard.saved_count }}</strong> ta savol{% else %}Hali savol saqlamagansiz{% endif %}</span>
+            </span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
         </div>
 
         <div class="dash-side">
+          <a class="action-row" href="{% url 'account_settings' %}#s-exam-date">
+            <span class="action-row__icon"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
+            <span class="action-row__text">
+              {% if user.exam_days_left is None %}
+                <span class="action-row__title">Imtihon sanasini belgilang</span>
+                <span class="action-row__meta">Necha kun qolgani shu yerda koʻrinadi</span>
+              {% else %}
+                <span class="action-row__title">{% if user.exam_days_left == 0 %}Imtihon bugun. Omad!{% else %}Imtihongacha {{ user.exam_days_left }} kun{% endif %}</span>
+                <span class="action-row__meta">{{ user.exam_date|date:"d.m.Y" }}</span>
+              {% endif %}
+            </span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+
           {# Bugungi maqsad + joriy hafta (Du–Ya): maqsad bajarilgan kun — ko'k doira, bugun — ko'k halqa #}
           <section class="card-x goal" aria-labelledby="goal-title">
             <div class="goal__head">

@@ -7,7 +7,7 @@ from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 
 from accounts.models import User
-from quiz.models import Topic
+from quiz.models import Answer, Topic
 from results.models import Exam
 from results.tests import make_questions
 
@@ -383,3 +383,64 @@ class ProfileApiTests(ApiTestBase):
         r = self.client.get("/api/v1/leaderboard/")
         self.assertEqual(r.data["top"], [{"rank": 1, "name": "Ali", "correct": 1, "is_me": True}])
         self.assertEqual(r.data["me"], {"rank": 1, "correct": 1})
+
+
+class LibraryApiTests(ApiTestBase):
+    def setUp(self):
+        super().setUp()
+        self.auth()
+        self.q = self.topic.questions.first()
+
+    def test_requires_token(self):
+        self.client.credentials()
+        for path in ("saved/", "questions/search/?q=savol"):
+            self.assertEqual(self.client.get(f"/api/v1/{path}").status_code, 401)
+
+    def test_save_list_and_practice(self):
+        self.assertEqual(self.client.post("/api/v1/saved/").status_code, 400)
+        r = self.client.post(f"/api/v1/questions/{self.q.pk}/save/", {"saved": True}, format="json")
+        self.assertEqual(r.json(), {"ok": True, "is_saved": True})
+        self.assertEqual(self.client.get("/api/v1/home/").json()["saved_count"], 1)
+        data = self.client.get("/api/v1/saved/").json()
+        self.assertEqual(data["results"][0]["question_id"], self.q.pk)
+        session = self.client.post("/api/v1/saved/")
+        self.assertEqual(session.status_code, 201)
+        self.assertEqual(session.json()["mode"], "saved")
+        self.assertTrue(session.json()["items"][0]["is_saved"])
+        bad = self.client.post(f"/api/v1/questions/{self.q.pk}/save/", {"saved": "x"}, format="json")
+        self.assertEqual(bad.status_code, 400)
+
+    def test_search_hides_answers_during_exam(self):
+        row = self.client.get("/api/v1/questions/search/", {"q": str(self.q.pk)}).json()["results"][0]
+        self.assertEqual(row["correct_answer_id"], self.q.answers.get(is_correct=True).pk)
+        self.client.post("/api/v1/exams/")
+        data = self.client.get("/api/v1/questions/search/", {"q": str(self.q.pk)}).json()
+        self.assertTrue(data["answers_hidden"])
+        self.assertNotIn("correct_answer_id", data["results"][0])
+        self.assertNotIn("explanation", data["results"][0])
+
+    def test_answer_order_is_stable_within_session(self):
+        # "Javob ..." matni variantga ishora deb hisoblanadi (aralashtirilmaydi) — oddiy matn qo'yamiz
+        for a in Answer.objects.filter(question__topic=self.topic):
+            a.text = f"Matn {a.pk}"
+            a.save(update_fields=["text"])
+        session = self.client.post("/api/v1/topics/bilet-1/practice/").json()
+        again = self.client.get(f"/api/v1/sessions/{session['id']}/").json()
+        self.assertEqual(session["items"], again["items"])
+        self.assertTrue(any([a["id"] for a in i["answers"]] != sorted(a["id"] for a in i["answers"]) for i in again["items"]))
+
+    def test_report(self):
+        url = f"/api/v1/questions/{self.q.pk}/report/"
+        self.assertEqual(len(self.client.get(url).json()["reasons"]), 5)
+        self.assertEqual(self.client.post(url, {"reason": "bad"}, format="json").status_code, 400)
+        self.assertEqual(self.client.post(url, {"reason": "image"}, format="json").status_code, 200)
+
+    def test_exam_date(self):
+        day = timezone.localdate() + timedelta(days=10)
+        r = self.client.post("/api/v1/me/exam-date/", {"exam_date": day.isoformat()}, format="json")
+        self.assertEqual(r.json()["exam_days_left"], 10)
+        self.assertEqual(self.client.get("/api/v1/home/").json()["exam_days_left"], 10)
+        past = self.client.post("/api/v1/me/exam-date/", {"exam_date": "2020-01-01"}, format="json")
+        self.assertEqual(past.status_code, 400)
+        cleared = self.client.post("/api/v1/me/exam-date/", {"exam_date": None}, format="json")
+        self.assertIsNone(cleared.json()["exam_date"])

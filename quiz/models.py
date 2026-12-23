@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -48,3 +49,51 @@ class Answer(models.Model):
 
     def __str__(self):
         return self.text
+
+
+class SavedQuestion(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="saved_questions", verbose_name="foydalanuvchi")
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="saves", verbose_name="savol")
+    created_at = models.DateTimeField("saqlangan", auto_now_add=True)
+
+    class Meta:
+        db_table = "saqlangan_savollar"
+        ordering = ["-created_at", "-id"]
+        constraints = [models.UniqueConstraint(fields=["user", "question"], name="saqlangan_savol_yagona")]
+        verbose_name = "saqlangan savol"
+        verbose_name_plural = "saqlangan savollar"
+
+    def __str__(self):
+        return f"{self.user_id} / {self.question_id}"
+
+
+class QuestionReport(models.Model):
+    """O'quvchining savoldagi xato haqidagi xabari. Bir savolga bitta ochiq xabar — qayta yuborilsa yangilanadi."""
+
+    REASON_CHOICES = [
+        ("answer", "Toʻgʻri javob xato belgilangan"),
+        ("image", "Rasm savolga mos emas"),
+        ("text", "Matnda xato bor"),
+        ("explanation", "Izoh tushunarsiz yoki xato"),
+        ("other", "Boshqa"),
+    ]
+    COMMENT_MAX = 500
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="question_reports", verbose_name="foydalanuvchi")
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="reports", verbose_name="savol")
+    reason = models.CharField("sabab", max_length=20, choices=REASON_CHOICES)
+    comment = models.CharField("izoh", max_length=COMMENT_MAX, blank=True)
+    is_resolved = models.BooleanField("koʻrib chiqilgan", default=False)
+    created_at = models.DateTimeField("yuborilgan", auto_now_add=True)
+
+    class Meta:
+        db_table = "savol_xabarlari"
+        ordering = ["is_resolved", "-created_at"]
+        constraints = [
+            models.UniqueConstraint(fields=["user", "question"], condition=models.Q(is_resolved=False), name="savolga_bitta_ochiq_xabar")
+        ]
+        verbose_name = "savol haqida xabar"
+        verbose_name_plural = "savollar haqida xabarlar"
+
+    def __str__(self):
+        return f"#{self.question_id}: {self.get_reason_display()}"

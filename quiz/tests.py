@@ -5,7 +5,9 @@ from django.urls import reverse
 
 from accounts.models import User
 
-from .models import Question, Topic
+from . import library
+from .models import Answer, Question, QuestionReport, SavedQuestion, Topic
+from .utils import shuffled_answers
 
 
 class QuestionAdminTests(TestCase):
@@ -354,8 +356,8 @@ class QueryCountTests(TestCase):
         open_exam = services.start_exam(self.user)
         large = self._counts(exam, practice, open_exam)
         self.assertEqual(small, large)
-        # Umumiy chegara (home: dashboard + keyingi bilet + so'nggi APK = 13)
-        self.assertTrue(all(n <= 13 for n in large.values()), large)
+        # Umumiy chegara (home: dashboard + keyingi bilet + so'nggi APK + saqlanganlar soni = 14)
+        self.assertTrue(all(n <= 14 for n in large.values()), large)
 
 
 class QuestionAdminNavigationTests(TestCase):
@@ -655,3 +657,134 @@ class UseUpscaledImagesTests(TestCase):
         with self.assertRaises(CommandError):
             self.run_cmd("--apply")
         self.assertEqual(self.images()["b1"], "questions/b1_asl.jpeg")  # hech narsa yozilmadi
+
+
+class ShuffledAnswersTests(TestCase):
+    def _answers(self, *texts):
+        return [Answer(pk=i, text=t) for i, t in enumerate(texts, start=1)]
+
+    def test_order_is_stable_per_seed_and_varies_between_sessions(self):
+        answers = self._answers("Qizil", "Yashil", "Sariq", "Koʻk")
+        first = [a.pk for a in shuffled_answers(answers, "1:7")]
+        self.assertEqual(first, [a.pk for a in shuffled_answers(answers, "1:7")])
+        self.assertEqual(sorted(first), [1, 2, 3, 4])
+        orders = {tuple(a.pk for a in shuffled_answers(answers, f"{i}:7")) for i in range(30)}
+        self.assertGreater(len(orders), 5)
+
+    def test_answers_referring_to_other_options_keep_order(self):
+        for text in ("1 va 2.", "3 va 5", "C va B javoblar toʻgʻri.", "Yuqoridagi barcha holatlar.",
+                     "Sanab oʻtilgan hollarda.", "Hammasi."):
+            answers = self._answers("Bir", "Ikki", "Uch", text)
+            for i in range(10):
+                self.assertEqual(shuffled_answers(answers, i), answers, text)
+
+    def test_measurements_are_shuffled(self):
+        answers = self._answers("0,8 mm.", "1,2 mm.", "1,6 mm.", "2,0 mm.")
+        self.assertTrue(any(shuffled_answers(answers, i) != answers for i in range(10)))
+
+
+class LibraryTests(TestCase):
+    """Saqlanganlar, qidiruv va xato haqida xabar (sayt)."""
+
+    def setUp(self):
+        from results.tests import make_questions
+
+        self.user = User.objects.create_user("ali", "ali@example.com", "Kuchli-parol-2026")
+        self.other = User.objects.create_user("vali", "vali@example.com", "Kuchli-parol-2026")
+        self.client.force_login(self.user)
+        self.topic = Topic.objects.create(name="1-bilet", slug="bilet-1", order=1)
+        self.questions = make_questions(self.topic, 22)
+        self.q = self.questions[0]
+        self.q.text = "Quvib oʻtish qayerda taqiqlanadi?"
+        self.q.save()
+
+    def _post(self, name, data, pk=None):
+        return self.client.post(reverse(name, args=[pk or self.q.pk]), data, content_type="application/json")
+
+    def test_pages_require_login(self):
+        self.client.logout()
+        for name in ("saved_list", "question_search"):
+            self.assertEqual(self.client.get(reverse(name)).status_code, 302)
+        self.assertEqual(self._post("question_save", {"saved": True}).status_code, 302)
+
+    def test_save_is_idempotent_private_and_removable(self):
+        for _ in range(2):
+            self.assertTrue(self._post("question_save", {"saved": True}).json()["is_saved"])
+        self.assertEqual(SavedQuestion.objects.filter(user=self.user).count(), 1)
+        self.assertContains(self.client.get(reverse("saved_list")), "Quvib oʻtish")
+        self.client.force_login(self.other)
+        self.assertNotContains(self.client.get(reverse("saved_list")), "Quvib oʻtish")
+        self._post("question_save", {"saved": False})
+        self.assertEqual(SavedQuestion.objects.filter(user=self.user).count(), 1)  # begonaniki o'chmaydi
+        self.client.force_login(self.user)
+        self._post("question_save", {"saved": False})
+        self.assertFalse(SavedQuestion.objects.exists())
+
+    def test_save_rejects_bad_body_and_unknown_question(self):
+        self.assertEqual(self._post("question_save", {"saved": "ha"}).status_code, 400)
+        self.assertEqual(self._post("question_save", [1]).status_code, 400)
+        self.assertEqual(self._post("question_save", {"saved": True}, pk=999999).status_code, 404)
+
+    def test_practice_from_saved(self):
+        from results.models import Exam
+
+        self.assertRedirects(self.client.post(reverse("saved_start")), reverse("saved_list"))
+        self._post("question_save", {"saved": True})
+        self.client.post(reverse("saved_start"))
+        exam = Exam.objects.get(mode=Exam.MODE_SAVED)
+        page = self.client.get(reverse("practice", args=[exam.pk]))
+        self.assertContains(page, "Saqlangan savollar")
+        self.assertContains(page, 'class="q-action is-on"', count=1)
+        self.client.post(reverse("exam_finish", args=[exam.pk]))
+        self.assertContains(self.client.get(reverse("result", args=[exam.pk])), "Saqlangan savollar")
+
+    def test_search_ignores_apostrophes_and_finds_answers_and_id(self):
+        for query in ("o\'tish quvib", "oʻtish", "OTISH", "o’tish", str(self.q.pk), f"#{self.q.pk}"):
+            resp = self.client.get(reverse("question_search"), {"q": query})
+            self.assertEqual(resp.context["questions"][0].pk, self.q.pk, query)
+        found, total = library.search(self.user, "Javob 21-3")
+        self.assertEqual([q.pk for q in found], [self.questions[21].pk])
+        self.assertEqual(library.search(self.user, "a"), ([], 0))
+        self.assertEqual(library.search(self.user, "  '  "), ([], 0))
+        self.assertContains(self.client.get(reverse("question_search"), {"q": "zzz"}), "Hech narsa topilmadi")
+
+    def test_search_skips_inactive(self):
+        Question.objects.filter(pk=self.q.pk).update(is_active=False)
+        self.assertEqual(library.search(self.user, "quvib")[1], 0)
+
+    def test_correct_answer_hidden_while_exam_is_open(self):
+        from results import services
+
+        url = reverse("question_search") + "?q=quvib"
+        self.assertContains(self.client.get(url), 'class="is-correct"', count=1)
+        exam = services.start_exam(self.user)
+        page = self.client.get(url)
+        self.assertNotContains(page, "is-correct")
+        self.assertNotContains(page, self.q.explanation)
+        self.assertContains(page, "Imtihon ketmoqda")
+        services.finish_exam(exam)
+        self.assertContains(self.client.get(url), 'class="is-correct"')
+
+    def test_report_validation_and_single_open_report(self):
+        self.assertEqual(self._post("question_report", {"reason": "xxx"}).status_code, 400)
+        self.assertEqual(self._post("question_report", {"reason": None}).status_code, 400)
+        self.assertEqual(self._post("question_report", {"reason": "other", "comment": " "}).status_code, 400)
+        self.assertTrue(self._post("question_report", {"reason": "image"}).json()["ok"])
+        self._post("question_report", {"reason": "text", "comment": "x" * 900})
+        report = QuestionReport.objects.get()
+        self.assertEqual((report.reason, len(report.comment)), ("text", 500))
+        QuestionReport.objects.update(is_resolved=True)
+        self._post("question_report", {"reason": "answer"})
+        self.assertEqual(QuestionReport.objects.count(), 2)
+
+    def test_report_admin(self):
+        library.report(self.user, self.q, "answer", "Kalit xato")
+        admin = User.objects.create_user("boss", "boss@example.com", "Kuchli-parol-2026", role="admin")
+        self.client.force_login(admin)
+        url = reverse("admin:quiz_questionreport_changelist")
+        self.assertContains(self.client.get(url), "Kalit xato")
+        report = QuestionReport.objects.get()
+        self.assertEqual(self.client.get(reverse("admin:quiz_questionreport_change", args=[report.pk])).status_code, 200)
+        self.client.post(url, {"action": "resolve", "_selected_action": [report.pk]})
+        report.refresh_from_db()
+        self.assertTrue(report.is_resolved)

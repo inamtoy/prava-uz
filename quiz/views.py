@@ -13,7 +13,8 @@ from api.models import AppRelease
 from results import services
 from results.models import Exam
 
-from .models import Question, Topic
+from . import library
+from .models import Question, QuestionReport, Topic
 
 
 def home(request):
@@ -36,6 +37,7 @@ def home(request):
             "overall": services.overall_progress(request.user, total=question_count),
             "goal_choices": request.user.DAILY_GOAL_CHOICES,
             "tickets": services.ticket_progress(request.user),
+            "saved_count": request.user.saved_questions.filter(question__is_active=True).count(),
         }
         dashboard["other_current"] = _other_current(dashboard["current"], dashboard["tickets"]["next"])
     return render(request, "quiz/home.html", {
@@ -142,7 +144,73 @@ def set_daily_goal(request):
 
 
 def _session_items(exam):
-    return exam.items.select_related("question").prefetch_related("question__answers")
+    items = list(exam.items.select_related("question").prefetch_related("question__answers"))
+    saved = library.saved_ids(exam.user)
+    for item in items:
+        item.question.is_saved = item.question_id in saved
+    return items
+
+
+@login_required
+def saved_list(request):
+    return render(request, "quiz/saved.html", {
+        "questions": library.saved_questions(request.user),
+        "answers_hidden": library.has_open_exam(request.user),
+        "report_reasons": QuestionReport.REASON_CHOICES,
+    })
+
+
+@login_required
+@require_POST
+def saved_start(request):
+    try:
+        exam = services.start_saved(request.user)
+    except services.ExamError as e:
+        messages.info(request, str(e))
+        return redirect("saved_list")
+    return redirect("practice", pk=exam.pk)
+
+
+@login_required
+def question_search(request):
+    query = request.GET.get("q", "").strip()[:200]
+    questions, total = library.search(request.user, query)
+    return render(request, "quiz/search.html", {
+        "query": query,
+        "questions": questions,
+        "total": total,
+        "answers_hidden": library.has_open_exam(request.user),
+        "report_reasons": QuestionReport.REASON_CHOICES,
+    })
+
+
+def _json_body(request):
+    try:
+        data = json.loads(request.body or b"{}")
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+@login_required
+@require_POST
+def question_save(request, pk):
+    value = _json_body(request).get("saved")
+    if not isinstance(value, bool):
+        return JsonResponse({"ok": False, "error": "Soʻrov notoʻgʻri."}, status=400)
+    library.set_saved(request.user, get_object_or_404(Question, pk=pk), value)
+    return JsonResponse({"ok": True, "is_saved": value})
+
+
+@login_required
+@require_POST
+def question_report(request, pk):
+    data = _json_body(request)
+    try:
+        library.report(request.user, get_object_or_404(Question, pk=pk), data.get("reason"), data.get("comment"))
+    except services.ExamError as e:
+        return JsonResponse({"ok": False, "error": str(e)}, status=400)
+    return JsonResponse({"ok": True})
 
 
 @login_required
@@ -150,13 +218,14 @@ def practice(request, pk):
     exam = get_object_or_404(Exam.objects.select_related("topic"), pk=pk, user=request.user, mode__in=Exam.PRACTICE_MODES)
     if not exam.is_in_progress:
         return redirect("result", pk=exam.pk)
-    items = list(_session_items(exam))
+    items = _session_items(exam)
     answered = sum(1 for i in items if i.selected_answer_id)
     return render(request, "quiz/practice.html", {
         "exam": exam,
         "title": exam.topic.name if exam.topic_id else exam.get_mode_display(),
         "items": items,
         "answered_count": answered,
+        "report_reasons": QuestionReport.REASON_CHOICES,
         "correct_count": sum(1 for i in items if i.is_correct),
         "start_index": next((n for n, i in enumerate(items) if not i.selected_answer_id), 0),
     })
@@ -246,10 +315,11 @@ def exam(request, pk):
         return redirect("result", pk=exam.pk)
     if not exam.is_in_progress:
         return redirect("result", pk=exam.pk)
-    items = list(_session_items(exam))
+    items = _session_items(exam)
     return render(request, "quiz/exam.html", {
         "exam": exam,
         "items": items,
         "time_left": exam.time_left_seconds,
+        "report_reasons": QuestionReport.REASON_CHOICES,
         "start_index": next((n for n, i in enumerate(items) if not i.selected_answer_id), 0),
     })

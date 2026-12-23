@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Saqlangan savollar — Prava Quiz{% endblock %}
+{% block content %}
+<div class="q-page">
+  <header class="q-page__head">
+    <div>
+      <h1 class="q-page__title">Saqlangan savollar</h1>
+      <p class="text-muted mb-0">{% if questions %}{{ questions|length }} ta savol{% else %}Keyin qaytib koʻrmoqchi boʻlgan savollaringiz{% endif %}</p>
+    </div>
+    {% if questions %}
+      <form method="post" action="{% url 'saved_start' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-accent btn-lg">Mashq qilish</button>
+      </form>
+    {% endif %}
+  </header>
+  {% if questions %}
+    {% include "partials/question_list.html" %}
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-state__icon"><i class="bi bi-bookmark" aria-hidden="true"></i></span>
+      <h3>Hali savol saqlamagansiz</h3>
+      <p>Mashq yoki imtihonda savol yonidagi <i class="bi bi-bookmark" aria-label="xatchoʻp"></i> belgisini bosing.</p>
+      <a href="{% url 'topic_list' %}" class="btn btn-primary">Biletlarga oʻtish</a>
+    </div>
+  {% endif %}
+</div>
+{% include "partials/report_modal.html" %}
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/common.js' %}"></script>{% endblock %}

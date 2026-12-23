@@ -238,3 +238,34 @@ class LoginLockoutTests(TestCase):
         self.assertIn("Juda koʻp xato urinish", resp.json()["error"])
         self.login(self.PASSWORD)
         self.assertFalse(self.logged_in())
+
+
+class ExamDateTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user("ali", "ali@example.com", "Kuchli-parol-2026")
+        self.client.force_login(self.user)
+        self.today = timezone.localdate()
+
+    def _set(self, value):
+        resp = self.client.post(reverse("account_settings"), {"action": "exam_date", "exam_date": value})
+        self.user.refresh_from_db()
+        return resp
+
+    def test_set_show_and_clear(self):
+        self.assertContains(self.client.get(reverse("home")), "Imtihon sanasini belgilang")
+        self._set((self.today + timedelta(days=39)).isoformat())
+        self.assertEqual(self.user.exam_days_left, 39)
+        self.assertContains(self.client.get(reverse("home")), "Imtihongacha 39 kun")
+        self._set("")
+        self.assertIsNone(self.user.exam_date)
+
+    def test_rejects_past_far_and_invalid(self):
+        for value in ((self.today - timedelta(days=1)).isoformat(), "2999-01-01", "abc"):
+            self.assertEqual(self._set(value).status_code, 200)
+            self.assertIsNone(self.user.exam_date)
+
+    def test_today_and_past_date(self):
+        self.user.exam_date = self.today
+        self.assertEqual(self.user.exam_days_left, 0)
+        self.user.exam_date = self.today - timedelta(days=1)
+        self.assertIsNone(self.user.exam_days_left)

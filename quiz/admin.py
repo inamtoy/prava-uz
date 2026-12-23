@@ -12,7 +12,7 @@ from results.dashboard import MIN_QUESTION_ANSWERS, MIN_TOPIC_ANSWERS, MIN_TOPIC
 from results.models import Exam, ExamAnswer
 
 from .forms import AnswerInlineFormSet
-from .models import Answer, Question, Topic
+from .models import Answer, Question, QuestionReport, Topic
 
 FINISHED = (Exam.STATUS_FINISHED, Exam.STATUS_EXPIRED)
 SIDE = "prava-side"  # change_form.html bu fieldset'larni o'ng ustunga chiqaradi
@@ -376,3 +376,46 @@ class QuestionAdmin(PravaListMixin, ModelAdmin):
     def deactivate(self, request, queryset):
         n = queryset.update(is_active=False)
         self.message_user(request, f"{n} ta savol nofaol qilindi — imtihon va mashqda chiqmaydi.", messages.WARNING)
+
+
+@admin.register(QuestionReport)
+class QuestionReportAdmin(PravaListMixin, ModelAdmin):
+    """O'quvchilar yuborgan xabarlar: o'qiladi, savolga o'tiladi va "ko'rib chiqilgan" deb belgilanadi."""
+
+    list_display = ("question_link", "reason", "comment", "user", "created_at", "is_resolved")
+    list_display_links = ("reason",)
+    list_filter = ("reason",)
+    filter_params = ("reason__exact", "is_resolved__exact")
+    list_select_related = ("question", "user")
+    list_per_page = 30
+    search_fields = ("comment", "question__text", "=question__id")
+    actions = ["resolve"]
+    fields = ("question_link", "reason", "comment", "user", "created_at", "is_resolved")
+    readonly_fields = ("question_link", "reason", "comment", "user", "created_at")
+    list_head_title = "Savollar haqida xabarlar"
+    list_head_subtitle = "Oʻquvchilar savolda xato topganda yuborgan xabarlar."
+
+    def has_add_permission(self, request):
+        return False
+
+    def get_list_head(self, request):
+        counts = QuestionReport.objects.aggregate(total=Count("id"), open=Count("id", filter=Q(is_resolved=False)))
+        return {
+            "count_label": f"{counts['open']} ta yangi",
+            "tabs": [
+                tab(request, "is_resolved__exact", None, "Hammasi", counts["total"]),
+                tab(request, "is_resolved__exact", "0", "Yangi", counts["open"]),
+                tab(request, "is_resolved__exact", "1", "Koʻrib chiqilgan", counts["total"] - counts["open"]),
+            ],
+        }
+
+    @display(description="Savol")
+    def question_link(self, obj):
+        text = obj.question.text if len(obj.question.text) <= 90 else obj.question.text[:88] + "…"
+        return format_html('<a class="prava-link" href="{}">#{}</a> {}',
+                           reverse("admin:quiz_question_change", args=[obj.question_id]), obj.question_id, text)
+
+    @action(description="Koʻrib chiqilgan deb belgilash")
+    def resolve(self, request, queryset):
+        count = queryset.update(is_resolved=True)
+        self.message_user(request, f"{count} ta xabar koʻrib chiqilgan deb belgilandi.", messages.SUCCESS)

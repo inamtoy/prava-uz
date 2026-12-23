@@ -131,7 +131,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (Q.isTyping(e) || e.ctrlKey || e.altKey || e.metaKey) return;
-    if (modalEl.classList.contains("show")) return;
+    if (Q.modalOpen()) return;
     if (e.key >= "1" && e.key <= "4") {
       const btn = cards[current].querySelectorAll(".answer-option")[parseInt(e.key, 10) - 1];
       if (btn) choose(cards[current], btn);

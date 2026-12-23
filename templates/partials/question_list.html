@@ -1,0 +1,33 @@
+{# questions, answers_hidden: qidiruv va saqlanganlar ro'yxati #}
+{% if answers_hidden %}
+  <p class="alert-x alert-x--warning">Imtihon ketmoqda: toʻgʻri javob va izohlar imtihon yakunlangach koʻrinadi.</p>
+{% endif %}
+<ul class="q-list" role="list">
+  {% for q in questions %}
+    <li class="card-x q-item">
+      <div class="qc-meta">
+        <span class="chip">{{ q.topic.name }}</span>
+        <span class="q-item__id">ID {{ q.pk }}</span>
+        {% include "partials/question_actions.html" with question=q %}
+      </div>
+      <h2 class="q-item__text">{{ q.text|linebreaksbr }}</h2>
+      <details class="q-item__more">
+        <summary>{% if answers_hidden %}Variantlarni koʻrish{% else %}Javobni koʻrish{% endif %}</summary>
+        {% if q.image %}
+          <figure class="qc-media mt-3 mb-3"><img src="{{ q.image.url }}" alt="Savolga oid rasm" loading="lazy"></figure>
+        {% endif %}
+        <ul class="q-item__answers" role="list">
+          {% for a in q.answers.all %}
+            <li{% if a.is_correct and not answers_hidden %} class="is-correct"{% endif %}>
+              <i class="bi {% if a.is_correct and not answers_hidden %}bi-check-circle-fill{% else %}bi-circle{% endif %}" aria-hidden="true"></i>
+              <span>{{ a.text }}{% if a.is_correct and not answers_hidden %}<span class="visually-hidden"> (toʻgʻri javob)</span>{% endif %}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if q.explanation and not answers_hidden %}
+          <div class="explain explain--info"><i class="bi bi-book" aria-hidden="true"></i><div><span class="explain__title">Izoh</span>{{ q.explanation|linebreaksbr }}</div></div>
+        {% endif %}
+      </details>
+    </li>
+  {% endfor %}
+</ul>

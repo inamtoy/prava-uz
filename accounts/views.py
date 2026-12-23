@@ -12,7 +12,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from results import services
 from results.models import Exam
 
-from .forms import LoginForm, PasswordForm, ProfileForm, RegisterForm
+from .forms import ExamDateForm, LoginForm, PasswordForm, ProfileForm, RegisterForm
 
 ADMIN_ONLY_MESSAGE = "Bu boʻlimga faqat administratorlar kira oladi."
 
@@ -94,13 +94,20 @@ def account_settings(request):
     action = request.POST.get("action") if request.method == "POST" else None
     profile_form = ProfileForm(request.POST if action == "profile" else None, instance=request.user)
     password_form = PasswordForm(request.user, request.POST if action == "password" else None)
+    exam_date_form = ExamDateForm(request.POST if action == "exam_date" else None, instance=request.user)
     if action == "profile" and profile_form.is_valid():
         profile_form.save()
         messages.success(request, "Profil saqlandi.")
+        return redirect("account_settings")
+    if action == "exam_date" and exam_date_form.is_valid():
+        user = exam_date_form.save()
+        messages.success(request, "Imtihon sanasi saqlandi." if user.exam_date else "Imtihon sanasi olib tashlandi.")
         return redirect("account_settings")
     if action == "password" and password_form.is_valid():
         user = password_form.save()
         update_session_auth_hash(request, user)  # parol o'zgargach tizimdan chiqarib yubormaslik
         messages.success(request, "Parol oʻzgartirildi.")
         return redirect("account_settings")
-    return render(request, "accounts/settings.html", {"profile_form": profile_form, "password_form": password_form})
+    return render(request, "accounts/settings.html", {
+        "profile_form": profile_form, "password_form": password_form, "exam_date_form": exam_date_form,
+    })

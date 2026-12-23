@@ -16,6 +16,7 @@
     </nav>
     <div class="site-nav__actions">
       {% if user.is_authenticated %}
+        <a class="btn btn-ghost btn-icon" href="{% url 'question_search' %}" aria-label="Savol qidirish" title="Savol qidirish"><i class="bi bi-search" aria-hidden="true"></i></a>
         <div class="dropdown">
           <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Foydalanuvchi menyusi">
             <span class="avatar">{{ user.first_name|default:user.username|slice:":1" }}</span>
@@ -26,6 +27,7 @@
             <li class="dropdown-header"><strong>{{ user.get_full_name|default:user.username }}</strong><span>{{ user.email }}</span></li>
             <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person"></i> Profil va statistika</a></li>
             <li><a class="dropdown-item" href="{% url 'topic_list' %}"><i class="bi bi-grid"></i> Biletlar</a></li>
+            <li><a class="dropdown-item" href="{% url 'saved_list' %}"><i class="bi bi-bookmark"></i> Saqlangan savollar</a></li>
             <li><a class="dropdown-item" href="{% url 'account_settings' %}"><i class="bi bi-sliders"></i> Sozlamalar</a></li>
             {% if user.is_admin_role %}<li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-gear"></i> Boshqaruv paneli</a></li>{% endif %}
             <li><hr class="dropdown-divider"></li>

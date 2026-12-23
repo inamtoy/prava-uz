@@ -85,5 +85,69 @@
     box.appendChild(body);
   }
 
-  window.PravaQuiz = { getCookie: getCookie, postJSON: postJSON, showAlert: showAlert, isTyping: isTyping, revealAnswer: revealAnswer };
+  function modalOpen() {
+    return !!document.querySelector(".modal.show");
+  }
+
+  /* ---- Savolni saqlash va xato haqida xabar (mashq, imtihon, qidiruv, saqlanganlar) ---- */
+  const NETWORK_ERROR = "Internet aloqasi bilan muammo. Qayta urinib koʻring.";
+  const toastEl = document.getElementById("action-toast");
+  function toast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastEl._timer);
+    toastEl._timer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2200);
+  }
+
+  async function toggleSaved(btn) {
+    const saved = btn.getAttribute("aria-pressed") !== "true";
+    btn.disabled = true;
+    try {
+      const res = await postJSON(btn.dataset.saveUrl, { saved: saved });
+      if (!res.ok) { toast(res.body.error || "Saqlanmadi. Qayta urinib koʻring."); return; }
+      btn.setAttribute("aria-pressed", String(saved));
+      btn.classList.toggle("is-on", saved);
+      btn.querySelector(".bi").className = "bi " + (saved ? "bi-bookmark-fill" : "bi-bookmark");
+      toast(saved ? "Savol saqlandi" : "Saqlanganlardan olib tashlandi");
+    } catch (e) {
+      toast(NETWORK_ERROR);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  const reportModal = document.getElementById("reportModal");
+  const reportForm = document.getElementById("report-form");
+  document.addEventListener("click", function (e) {
+    const save = e.target.closest("[data-save-url]");
+    if (save) { toggleSaved(save); return; }
+    const report = e.target.closest("[data-report-url]");
+    if (report && reportModal) {
+      if (toastEl) toastEl.classList.remove("is-visible"); // oyna tugmalarini yopib qolmasin
+      reportForm.reset();
+      reportForm.dataset.url = report.dataset.reportUrl;
+      document.getElementById("report-error").classList.add("d-none");
+      window.bootstrap.Modal.getOrCreateInstance(reportModal).show();
+    }
+  });
+  if (reportForm) reportForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const errorEl = document.getElementById("report-error");
+    const button = reportForm.querySelector("[type=submit]");
+    const data = new FormData(reportForm);
+    button.disabled = true;
+    try {
+      const res = await postJSON(reportForm.dataset.url, { reason: data.get("reason"), comment: data.get("comment") });
+      if (!res.ok) { showAlert(errorEl, res.body.error || "Yuborilmadi. Qayta urinib koʻring."); return; }
+      window.bootstrap.Modal.getOrCreateInstance(reportModal).hide();
+      toast("Rahmat, xabaringiz yuborildi");
+    } catch (err) {
+      showAlert(errorEl, NETWORK_ERROR);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  window.PravaQuiz = { modalOpen: modalOpen, getCookie: getCookie, postJSON: postJSON, showAlert: showAlert, isTyping: isTyping, revealAnswer: revealAnswer };
 })();

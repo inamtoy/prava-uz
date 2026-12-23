@@ -16,8 +16,9 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
 from accounts import lockout
-from accounts.forms import PasswordForm, ProfileForm, RegisterForm
-from quiz.models import Question, Topic
+from accounts.forms import ExamDateForm, PasswordForm, ProfileForm, RegisterForm
+from quiz import library
+from quiz.models import Question, QuestionReport, Topic
 from results import services
 from results.models import Exam
 
@@ -128,6 +129,16 @@ def change_password(request):
     return Response({"ok": True})
 
 
+@api_view(["POST"])
+def exam_date(request):
+    """Imtihon sanasi: `{"exam_date": "2027-01-31"}`, bo'sh yoki null — olib tashlash."""
+    form = ExamDateForm({"exam_date": request.data.get("exam_date") or ""}, instance=request.user)
+    if not form.is_valid():
+        return _form_errors(form)
+    form.save()
+    return Response({"ok": True, **s.exam_date_data(request.user)})
+
+
 @api_view(["GET"])
 def leaderboard(request):
     board = services.weekly_leaderboard(request.user)
@@ -220,7 +231,60 @@ def home(request):
         "next_ticket": tickets["next"],  # None — hamma bilet yechilgan
         "tickets_solved": tickets["solved"],
         "tickets_total": tickets["total"],
+        "saved_count": user.saved_questions.filter(question__is_active=True).count(),
+        **s.exam_date_data(user),
     })
+
+
+# ---------- Savollar: qidiruv, saqlanganlar, xato haqida xabar ----------
+
+def _question_list(request, questions, total):
+    hidden = library.has_open_exam(request.user)
+    return Response({
+        "results": [s.question_data(request, q, hidden) for q in questions],
+        "total": total,
+        "answers_hidden": hidden,
+    })
+
+
+@api_view(["GET"])
+def question_search(request):
+    return _question_list(request, *library.search(request.user, request.query_params.get("q", "")))
+
+
+@api_view(["GET", "POST"])
+def saved(request):
+    """GET — saqlangan savollar ro'yxati, POST — ulardan mashq boshlash."""
+    if request.method == "GET":
+        questions = library.saved_questions(request.user)
+        return _question_list(request, questions, len(questions))
+    try:
+        exam = services.start_saved(request.user)
+    except services.ExamError as e:
+        return _error(str(e))
+    return Response(s.session_data(request, exam, _items(exam)), status=status.HTTP_201_CREATED)
+
+
+@api_view(["POST"])
+def question_save(request, pk):
+    value = request.data.get("saved")
+    if not isinstance(value, bool):
+        return _error("Soʻrov notoʻgʻri.")
+    library.set_saved(request.user, get_object_or_404(Question, pk=pk), value)
+    return Response({"ok": True, "is_saved": value})
+
+
+@api_view(["GET", "POST"])
+def question_report(request, pk):
+    """GET — sabablar ro'yxati, POST `{reason, comment}` — xabar yuborish."""
+    question = get_object_or_404(Question, pk=pk)
+    if request.method == "GET":
+        return Response({"reasons": [{"value": v, "label": str(label)} for v, label in QuestionReport.REASON_CHOICES]})
+    try:
+        library.report(request.user, question, request.data.get("reason"), request.data.get("comment"))
+    except services.ExamError as e:
+        return _error(str(e))
+    return Response({"ok": True})
 
 
 # ---------- Mashq va imtihon ----------

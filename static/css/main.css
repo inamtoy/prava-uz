@@ -758,3 +758,44 @@ h5, .h5, h6, .h6 { font-size: 1rem; font-weight: 700; }
   }
   .btn:hover, .answer-option:hover:not(:disabled) { transform: none; }
 }
+
+/* ---------- Savol amallari: saqlash, xato haqida xabar ---------- */
+.q-actions { display: inline-flex; gap: .25rem; margin-left: auto; }
+.q-action {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  font-size: 1.125rem; color: var(--ink-500); background: var(--surface-2); border: 0; border-radius: var(--radius-btn); cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.q-action:hover, .q-action.is-on { color: var(--primary); background: var(--primary-50); }
+.q-action:focus-visible { outline: none; box-shadow: var(--ring); }
+.q-action:disabled { opacity: .6; }
+
+.report-modal { padding: 1.5rem; border: 0; border-radius: var(--radius-lg); }
+.report-modal__title { margin: 0; font-size: 1.375rem; }
+.report-modal__reasons { display: grid; margin: 1rem 0; padding: 0; border: 0; }
+.report-reason { display: flex; align-items: center; gap: .75rem; min-height: 48px; cursor: pointer; }
+.report-reason .form-check-input { flex: 0 0 auto; width: 1.25rem; height: 1.25rem; margin: 0; }
+.report-modal__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.report-modal__actions .btn { padding-inline: .75rem; }
+
+/* ---------- Qidiruv va saqlanganlar ---------- */
+.q-page { max-width: 760px; margin: 0 auto; padding-bottom: 3rem; }
+.q-page__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.q-page__title { margin: 0 0 .25rem; font-size: 1.75rem; }
+.q-search { display: flex; gap: .5rem; margin: 1rem 0; }
+.q-search .form-control { flex: 1 1 auto; }
+.q-search .form-control, .report-modal textarea {
+  width: 100%; min-width: 0; min-height: 52px; padding: .75rem 1rem;
+  font: inherit; font-size: 1rem; color: var(--ink-900);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-btn);
+}
+.q-search .form-control:focus, .report-modal textarea:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); }
+.q-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.q-item { min-width: 0; }
+.q-item .qc-meta { margin-bottom: .5rem; }
+.q-item__id { font-size: .8125rem; color: var(--ink-500); }
+.q-item__text { margin: 0; font-size: 1.0625rem; line-height: 1.45; overflow-wrap: anywhere; }
+.q-item__more summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--primary); cursor: pointer; }
+.q-item__answers { display: grid; gap: .625rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.q-item__answers li { display: flex; gap: .625rem; color: var(--ink-700); }
+.q-item__answers li.is-correct { font-weight: 700; color: var(--success); }

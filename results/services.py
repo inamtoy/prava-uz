@@ -10,7 +10,7 @@ from django.db.models.functions import TruncDate
 from django.http import Http404
 from django.utils import timezone
 
-from quiz.models import Answer, Question, Topic
+from quiz.models import Answer, Question, SavedQuestion, Topic
 from quiz.utils import question_key
 
 from .models import Exam, ExamAnswer
@@ -117,6 +117,22 @@ def start_mistakes(user):
     ids = mistake_question_ids(user)
     if not ids:
         raise ExamError("Hozircha xatolaringiz yoʻq — biletlar boʻyicha mashq qiling.")
+    return _create_session(user, Exam.MODE_MISTAKES, _pick_unique(ids))
+
+
+@transaction.atomic
+def start_saved(user):
+    """Saqlangan savollardan mashq (eng oxirgi saqlanganlardan, ko'pi bilan PRACTICE_QUESTION_COUNT ta)."""
+    ids = list(
+        SavedQuestion.objects.filter(user=user, question__is_active=True).values_list("question_id", flat=True)
+    )
+    if not ids:
+        raise ExamError("Saqlangan savollar yoʻq. Savol yonidagi belgini bosib saqlang.")
+    return _create_session(user, Exam.MODE_SAVED, _pick_unique(ids))
+
+
+def _pick_unique(ids):
+    """Berilgan tartibdagi birinchi PRACTICE_QUESTION_COUNT ta savol (bir xillaridan bittasi), aralashtirilgan."""
     by_id = Question.objects.in_bulk(ids)
     picked, seen = [], set()
     for qid in ids:
@@ -129,7 +145,7 @@ def start_mistakes(user):
         if len(picked) == settings.PRACTICE_QUESTION_COUNT:
             break
     random.shuffle(picked)
-    return _create_session(user, Exam.MODE_MISTAKES, picked)
+    return picked
 
 
 WEEKDAYS_UZ = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"]
@@ -249,7 +265,7 @@ def current_session(user):
         Exam.objects.filter(user=user, status=Exam.STATUS_IN_PROGRESS)
         .select_related("topic")
         .annotate(answered=Count("items", filter=Q(items__selected_answer__isnull=False)))
-        .order_by("-started_at")[:5]
+        .order_by("-started_at", "-id")[:5]  # bir lahzada boshlangan bo'lsa — keyingisi
     )
     for exam in sessions:
         if expire_if_needed(exam):

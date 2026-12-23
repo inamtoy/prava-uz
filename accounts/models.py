@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser, UserManager as BaseUserManager
 from django.db import models
+from django.utils import timezone
 
 
 class UserManager(BaseUserManager):
@@ -20,6 +21,16 @@ class User(AbstractUser):
     show_in_leaderboard = models.BooleanField(
         "reytingda koʻrinish", default=True, help_text="Oʻchirilsa, haftalik TOP-10 da ismi chiqmaydi"
     )
+
+    exam_date = models.DateField("imtihon sanasi", null=True, blank=True)
+
+    @property
+    def exam_days_left(self):
+        """Imtihongacha necha kun (bugun — 0). Sana qo'yilmagan yoki o'tib ketgan bo'lsa None."""
+        if self.exam_date is None:
+            return None
+        days = (self.exam_date - timezone.localdate()).days
+        return days if days >= 0 else None
 
     @property
     def display_name(self):

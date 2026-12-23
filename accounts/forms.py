@@ -1,5 +1,8 @@
+from datetime import timedelta
+
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, UserCreationForm
+from django.utils import timezone
 
 from . import lockout
 from .models import User
@@ -92,6 +95,37 @@ class ProfileForm(BootstrapMixin, forms.ModelForm):
         if User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
             raise forms.ValidationError("Bu email boshqa foydalanuvchiga tegishli.")
         return email
+
+
+class ExamDateForm(BootstrapMixin, forms.ModelForm):
+    """Imtihon sanasi: bo'sh — olib tashlash; o'tgan sana qabul qilinmaydi."""
+
+    MAX_DAYS = 730
+
+    class Meta:
+        model = User
+        fields = ("exam_date",)
+        labels = {"exam_date": "Imtihon sanasi"}
+        widgets = {"exam_date": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["exam_date"].input_formats = ["%Y-%m-%d"]
+        self.fields["exam_date"].error_messages["invalid"] = "Sanani toʻgʻri kiriting."
+        today = timezone.localdate()
+        self.fields["exam_date"].widget.attrs.update(
+            min=today.isoformat(), max=(today + timedelta(days=self.MAX_DAYS)).isoformat()
+        )
+        self._style_fields()
+
+    def clean_exam_date(self):
+        value = self.cleaned_data["exam_date"]
+        today = timezone.localdate()
+        if value and value < today:
+            raise forms.ValidationError("Bu sana oʻtib ketgan.")
+        if value and value > today + timedelta(days=self.MAX_DAYS):
+            raise forms.ValidationError("Sana juda uzoq: koʻpi bilan 2 yil.")
+        return value
 
 
 class PasswordForm(BootstrapMixin, PasswordChangeForm):

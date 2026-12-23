@@ -202,6 +202,7 @@ UNFOLD = {
                      and request.GET.get("rasm") != "bor"},
                     {"title": "Rasmlar", "icon": "image", "link": format_lazy("{}?rasm=bor", reverse_lazy("admin:quiz_question_changelist")),
                      "active": lambda request: request.GET.get("rasm") == "bor"},
+                    {"title": "Xabarlar", "icon": "flag", "link": reverse_lazy("admin:quiz_questionreport_changelist")},
                 ],
             },
             {

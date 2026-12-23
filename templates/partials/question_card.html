@@ -3,6 +3,7 @@
 <section class="question-card{% if n != start_index %} d-none{% endif %}" data-index="{{ n }}" data-question-id="{{ item.question_id }}"{% if item.selected_answer_id %} data-answered="1"{% endif %} aria-label="Savol {{ item.order }}">
   <div class="qc-meta">
     <span class="chip chip--dark">Savol {{ item.order }} / {{ total }}</span>
+    {% include "partials/question_actions.html" with question=item.question %}
   </div>
   {% if item.question.image %}
     <figure class="qc-media m-0 mb-3">
@@ -11,7 +12,7 @@
   {% endif %}
   <h2 class="qc-text">{{ item.question.text|linebreaksbr }}</h2>
   <div class="answer-list" role="group" aria-label="Javob variantlari">
-    {% for answer in item.question.answers.all %}
+    {% for answer in item.display_answers %}
       <button type="button"
               class="answer-option{% if answer.pk == item.selected_answer_id %} is-selected{% endif %}{% if reveal and item.selected_answer_id %}{% if answer.is_correct %} is-correct{% elif answer.pk == item.selected_answer_id %} is-wrong{% else %} is-dimmed{% endif %}{% endif %}"
               data-answer-id="{{ answer.pk }}"{% if reveal and item.selected_answer_id %} disabled{% endif %}>
