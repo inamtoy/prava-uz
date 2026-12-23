@@ -49,7 +49,7 @@ class _ResultScreenState extends State<ResultScreen> {
 
     final expired = result['status'] == 'expired';
     return Scaffold(
-      appBar: AppBar(title: Text(isExam ? 'Imtihon natijasi' : (isMistakes ? 'Xatolar ustida ishlash' : 'Mashq natijasi'))),
+      appBar: AppBar(title: Text(isExam ? 'Imtihon natijasi' : (isMistakes ? 'Xatolar ustida ishlash' : (result['mode'] == 'saved' ? 'Saqlangan savollar' : 'Mashq natijasi')))),
       body: Stack(children: [
         ScreenList(children: [
           _Hero(result: result),
@@ -121,7 +121,7 @@ class _Hero extends StatelessWidget {
     final wrong = (result['mistakes_count'] as int?) ?? (total - score);
     final label = isExam
         ? 'Imtihon'
-        : (result['topic'] != null ? '${result['topic']}' : (isMistakes ? 'Xatolar ustida ishlash' : 'Mashq'));
+        : (result['topic'] != null ? '${result['topic']}' : (isMistakes ? 'Xatolar ustida ishlash' : (result['mode'] == 'saved' ? 'Saqlangan savollar' : 'Mashq')));
 
     return HeroPanel(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

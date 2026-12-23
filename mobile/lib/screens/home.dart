@@ -6,6 +6,9 @@ import '../widgets/common.dart';
 import '../widgets/ui.dart';
 import 'game.dart';
 import 'quiz.dart';
+import 'saved.dart';
+import 'search.dart';
+import 'settings.dart';
 
 /// Bosh ekran: keyingi bilet (hero), davom ettirish/xatolar, bugungi maqsad va hafta, umumiy tayyorgarlik.
 class HomeScreen extends StatefulWidget {
@@ -59,6 +62,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _drive() => GameScreen.open(context);
 
+  Future<void> _push(Widget screen) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+    if (mounted) _reload();
+  }
+
+  Future<void> _examDate() async {
+    if (await pickExamDate(context) && mounted) _reload();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -98,6 +110,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 onMistakes: () => _openSession(() => Api.instance.post('/mistakes/')),
                 onOpenTab: widget.onOpenTab,
                 onDrive: _drive,
+                onSaved: () => _push(const SavedScreen()),
+                onSearch: () => _push(const SearchScreen()),
+                onExamDate: _examDate,
               ),
             );
           },
@@ -124,11 +139,17 @@ class HomeDashboard extends StatelessWidget {
     required this.onMistakes,
     required this.onOpenTab,
     this.onDrive,
+    this.onSaved,
+    this.onSearch,
+    this.onExamDate,
     this.busy = false,
   });
 
   /// 3D avtodrom (to'liq ekranli o'yin). null bo'lsa karta ko'rsatilmaydi.
   final VoidCallback? onDrive;
+
+  /// null bo'lsa tegishli karta/tugma ko'rsatilmaydi.
+  final VoidCallback? onSaved, onSearch, onExamDate;
 
   final Map<String, dynamic> data;
   final String userName;
@@ -165,7 +186,7 @@ class HomeDashboard extends StatelessWidget {
     final otherCurrent = current != null && current['id'] != ticketSession?['id'] ? current : null;
 
     final children = <Widget>[
-      _Header(name: userName, subtitle: subtitle, onAvatar: () => onOpenTab(4)),
+      _Header(name: userName, subtitle: subtitle, onAvatar: () => onOpenTab(4), onSearch: onSearch),
       _Hero(
         ticket: ticket,
         known: known,
@@ -174,6 +195,10 @@ class HomeDashboard extends StatelessWidget {
       ),
       if (otherCurrent != null) _ResumeRow(current: otherCurrent, onTap: busy ? null : () => onResume(otherCurrent)),
       if (mistakes > 0) _MistakesRow(count: mistakes, onTap: busy ? null : onMistakes),
+      // Eski serverda bu maydonlar yo'q — kartalar chiqmaydi
+      if (onSaved != null && data.containsKey('saved_count')) _SavedRow(count: data['saved_count'] as int, onTap: busy ? null : onSaved),
+      if (onExamDate != null && data.containsKey('exam_days_left'))
+        _ExamDateRow(date: data['exam_date'] as String?, daysLeft: data['exam_days_left'] as int?, onTap: busy ? null : onExamDate),
       if (onDrive != null) DriveCard(onTap: busy ? null : onDrive),
       _GoalCard(daily: daily),
       _Overall(solved: overall['solved'] as int, total: overall['total'] as int),
@@ -195,9 +220,10 @@ class HomeDashboard extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.name, required this.subtitle, required this.onAvatar});
+  const _Header({required this.name, required this.subtitle, required this.onAvatar, this.onSearch});
   final String name, subtitle;
   final VoidCallback onAvatar;
+  final VoidCallback? onSearch;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -212,7 +238,9 @@ class _Header extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(width: AppSpace.md),
+      const SizedBox(width: AppSpace.sm),
+      if (onSearch != null) IconButton(tooltip: 'Savol qidirish', onPressed: onSearch, icon: const Icon(Icons.search_rounded)),
+      const SizedBox(width: AppSpace.xs),
       Semantics(
         button: true,
         label: 'Profil',
@@ -308,7 +336,7 @@ class _ResumeRow extends StatelessWidget {
     final total = current['total_questions'] as int? ?? 0;
     final what = isExam
         ? 'Imtihon · ${((current['time_left'] as int? ?? 0) ~/ 60)} daqiqa qoldi'
-        : (current['topic'] as String? ?? 'Xatolar ustida ishlash');
+        : (current['topic'] as String? ?? (current['mode'] == 'saved' ? 'Saqlangan savollar' : 'Xatolar ustida ishlash'));
     return ActionCard(
       icon: isExam ? Icons.timer_outlined : Icons.play_circle_outline,
       color: AppColors.primaryText,
@@ -332,6 +360,41 @@ class _MistakesRow extends StatelessWidget {
     background: AppColors.dangerSoft,
     title: 'Xatolarim',
     subtitle: '$count ta savolni qayta yeching',
+    onTap: onTap,
+  );
+}
+
+class _SavedRow extends StatelessWidget {
+  const _SavedRow({required this.count, required this.onTap});
+  final int count;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => ActionCard(
+    icon: Icons.bookmark_border_rounded,
+    color: AppColors.primaryText,
+    background: AppColors.primarySoft,
+    title: 'Saqlangan savollar',
+    subtitle: count > 0 ? '$count ta savol' : 'Hali savol saqlamagansiz',
+    onTap: onTap,
+  );
+}
+
+class _ExamDateRow extends StatelessWidget {
+  const _ExamDateRow({required this.date, required this.daysLeft, required this.onTap});
+  final String? date;
+  final int? daysLeft; // null — sana qo'yilmagan yoki o'tib ketgan
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => ActionCard(
+    icon: Icons.event_outlined,
+    color: AppColors.primaryText,
+    background: AppColors.primarySoft,
+    title: daysLeft == null
+        ? 'Imtihon sanasini belgilang'
+        : (daysLeft == 0 ? 'Imtihon bugun. Omad!' : 'Imtihongacha $daysLeft kun'),
+    subtitle: daysLeft == null ? 'Necha kun qolgani shu yerda koʻrinadi' : formatDate(date!),
     onTap: onTap,
   );
 }

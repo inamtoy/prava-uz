@@ -71,3 +71,23 @@ Map<String, dynamic> profileStats({bool empty = false}) => {
               {'slug': 'bilet-6', 'name': '6-bilet', 'percent': 30},
             ],
     };
+
+Map<String, dynamic> questionList({bool hidden = false}) => {
+      'total': 2,
+      'answers_hidden': hidden,
+      'results': [
+        for (var n = 1; n <= 2; n++)
+          {
+            'question_id': 6100 + n,
+            'topic': '$n-bilet',
+            'text': 'Chorrahada qaysi transport vositasi birinchi boʻlib harakatlanishi kerak?',
+            'image': null,
+            'is_saved': true,
+            'answers': [
+              {'id': n * 10 + 1, 'text': 'Tramvay'},
+              {'id': n * 10 + 2, 'text': 'Yengil avtomobil, chunki u asosiy yoʻlda'},
+            ],
+            if (!hidden) ...{'correct_answer_id': n * 10 + 1, 'explanation': 'Teng ahamiyatli chorrahada tramvay ustun.'},
+          },
+      ],
+    };

@@ -8,6 +8,7 @@ import '../settings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/motion.dart';
+import '../widgets/question_actions.dart';
 import '../widgets/ui.dart';
 import 'result.dart';
 
@@ -417,8 +418,15 @@ class _QuestionCard extends StatelessWidget {
               ),
             ),
           Padding(
-            padding: const EdgeInsets.all(AppSpace.cardPad),
+            padding: const EdgeInsets.fromLTRB(AppSpace.cardPad, AppSpace.cardPad, AppSpace.cardPad, 0),
             child: Text(item['text'] as String, style: AppText.question),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpace.xs),
+              child: QuestionActions(key: ValueKey(item['question_id']), item: item),
+            ),
           ),
         ]),
       ),

@@ -226,7 +226,7 @@ class _RecentRow extends StatelessWidget {
     final passed = e['is_passed'] == true;
     final title = isExam
         ? (passed ? 'Imtihon · oʻtdi' : 'Imtihon · oʻtmadi')
-        : (e['mode'] == 'mistakes' ? 'Xatolar ustida ishlash' : 'Mashq · ${e['topic'] ?? ''}');
+        : (e['mode'] == 'mistakes' ? 'Xatolar ustida ishlash' : e['mode'] == 'saved' ? 'Saqlangan savollar' : 'Mashq · ${e['topic'] ?? ''}');
     final (icon, fg, bg) = !isExam
         ? (Icons.menu_book_outlined, AppColors.primaryText, AppColors.primarySoft)
         : passed

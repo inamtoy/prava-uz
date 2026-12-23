@@ -7,6 +7,8 @@ import 'package:prava_uz/screens/leaderboard.dart';
 import 'package:prava_uz/screens/profile_edit.dart';
 import 'package:prava_uz/screens/quiz.dart';
 import 'package:prava_uz/screens/result.dart';
+import 'package:prava_uz/screens/saved.dart';
+import 'package:prava_uz/screens/search.dart';
 import 'package:prava_uz/screens/settings.dart';
 import 'package:prava_uz/settings.dart';
 import 'package:prava_uz/theme.dart';
@@ -71,6 +73,9 @@ Map<String, dynamic> _home({bool fresh = false, bool allDone = false}) => {
             },
       'tickets_solved': fresh ? 0 : 11,
       'tickets_total': 91,
+      'saved_count': fresh ? 0 : 14,
+      'exam_date': fresh ? null : '2027-01-31',
+      'exam_days_left': fresh ? null : 39,
     };
 
 const _result = {
@@ -103,11 +108,13 @@ final _leaders = {
 };
 
 Widget _dash(Map<String, dynamic> data, String name) => Scaffold(
-      body: HomeDashboard(data: data, userName: name, onTicket: (_) {}, onResume: (_) {}, onMistakes: () {}, onOpenTab: (_) {}, onDrive: () {}),
+      body: HomeDashboard(data: data, userName: name, onTicket: (_) {}, onResume: (_) {}, onMistakes: () {}, onOpenTab: (_) {}, onDrive: () {}, onSaved: () {}, onSearch: () {}, onExamDate: () {}),
     );
 
 /// Ma'lumotni serverdan oladigan ekranlar uchun soxta server javoblari (ekran nomi → yo'l → JSON).
 final _routes = <String, Map<String, Object?>>{
+  'saved': {'/saved/': questionList()},
+  'saved-empty': {'/saved/': {'total': 0, 'answers_hidden': false, 'results': []}},
   'topics': {'/topics/': topicsList()},
   'profile': {'/stats/': profileStats()},
   'exam-start': {'/config/': examConfig, '/exams/': {'current': {'id': 5, 'started_at': '2026-12-15T09:40:00Z'}}},
@@ -163,6 +170,9 @@ void main() {
     'result': () => const ResultScreen(result: _result),
     'leaderboard': () => Scaffold(body: LeaderboardView(data: _leaders, onSettings: () {})),
     'settings': () => const SettingsScreen(),
+    'saved': () => const SavedScreen(),
+    'saved-empty': () => const SavedScreen(),
+    'search': () => const SearchScreen(),
     'topics': () => const TopicsScreen(),
     'exam-start': () => const ExamStartScreen(),
     'profile': () => const ProfileScreen(),
@@ -178,7 +188,7 @@ void main() {
   }
 
   // Katta shrift sozlamasi: yangi dizayndagi ekranlar 360px'da 1.3× va 2× shriftda ham overflow'siz
-  const bigText = ['home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice', 'result', 'topics', 'exam-start', 'leaderboard', 'profile', 'login', 'register'];
+  const bigText = ['saved', 'saved-empty', 'search', 'home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice', 'result', 'topics', 'exam-start', 'leaderboard', 'profile', 'login', 'register'];
   for (final scale in [1.3, 2.0]) {
     for (final key in bigText) {
       testWidgets('360px shrift ${scale}x: $key', (tester) async {

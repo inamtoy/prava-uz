@@ -27,6 +27,10 @@ void showError(BuildContext context, Object error) {
     ..showSnackBar(SnackBar(content: Text(error.toString())));
 }
 
+void showNote(BuildContext context, String text) => ScaffoldMessenger.of(context)
+  ..hideCurrentSnackBar()
+  ..showSnackBar(SnackBar(content: Text(text)));
+
 Future<void> startPractice(BuildContext context, String slug) async {
   try {
     final session = await Api.instance.post('/topics/$slug/practice/');
@@ -42,3 +46,6 @@ String formatSeconds(int s) {
   final sec = (s % 60).toString().padLeft(2, '0');
   return '$m:$sec';
 }
+
+/// '2027-01-31' → '31.01.2027'
+String formatDate(String iso) => iso.split('-').reversed.join('.');

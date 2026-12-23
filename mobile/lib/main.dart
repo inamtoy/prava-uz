@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'api.dart';
 import 'screens/auth.dart';
@@ -134,6 +135,10 @@ class _PravaAppState extends State<PravaApp> with WidgetsBindingObserver, Single
       title: 'Prava Quiz',
       debugShowCheckedModeBanner: false,
       theme: _theme,
+      // Tizim oynalari (sana tanlash, litsenziyalar) ham o'zbekcha
+      locale: const Locale('uz'),
+      supportedLocales: const [Locale('uz')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       // Theme o'zi 200 ms lerp qilmasin — o'tish faqat bitta (surat so'nishi)
       themeAnimationDuration: Duration.zero,
       home: Api.instance.isLoggedIn ? const HomeShell() : const LoginScreen(),

@@ -10,6 +10,51 @@ import '../widgets/update_dialog.dart';
 import 'auth.dart';
 import 'profile_edit.dart';
 
+/// Imtihon sanasini tanlash oynasi (belgilangan bo'lsa — o'zgartirish yoki olib tashlash). `true` — saqlandi.
+Future<bool> pickExamDate(BuildContext context) async {
+  final user = Api.instance.user ?? const {};
+  final now = DateUtils.dateOnly(DateTime.now());
+  final last = now.add(const Duration(days: 729));
+  final current = DateTime.tryParse(user['exam_date'] as String? ?? '');
+  final active = current != null && !current.isBefore(now) && !current.isAfter(last);
+  if (active) {
+    final change = await showAppSheet<bool>(
+      context,
+      title: 'Imtihon sanasi',
+      message: formatDate(user['exam_date'] as String),
+      builder: (ctx) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        AppButton(label: 'Boshqa sana tanlash', onPressed: () => Navigator.pop(ctx, true)),
+        const SizedBox(height: AppSpace.sm),
+        AppButton(label: 'Sanani olib tashlash', kind: ButtonKind.text, danger: true, onPressed: () => Navigator.pop(ctx, false)),
+      ]),
+    );
+    if (change == null || !context.mounted) return false;
+    if (!change) return _saveExamDate(context, null);
+  }
+  final picked = await showDatePicker(
+    context: context,
+    initialDate: active ? current : now,
+    firstDate: now,
+    lastDate: last,
+    helpText: 'Imtihon sanasi',
+    cancelText: 'Bekor qilish',
+    confirmText: 'Saqlash',
+  );
+  if (picked == null || !context.mounted) return false;
+  return _saveExamDate(context, picked);
+}
+
+Future<bool> _saveExamDate(BuildContext context, DateTime? date) async {
+  try {
+    final r = await Api.instance.post('/me/exam-date/', {'exam_date': date?.toIso8601String().substring(0, 10)});
+    Api.instance.user = {...?Api.instance.user, 'exam_date': r['exam_date'], 'exam_days_left': r['exam_days_left']};
+    return true;
+  } catch (e) {
+    if (context.mounted) showError(context, e);
+    return false;
+  }
+}
+
 /// Sozlamalar: profil kartasi, ko'rinish, javob berganda (vibratsiya/ovoz/animatsiya),
 /// mashq va hisob (kunlik maqsad, parol, reyting), ilova haqida, chiqish.
 class SettingsScreen extends StatefulWidget {
@@ -194,6 +239,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SectionHeader('Mashq va hisob', top: AppSpace.xl - 4),
           ListGroup(children: [
             ListRow(icon: Icons.track_changes_outlined, label: 'Kunlik maqsad', value: '$goal savol', onTap: _pickGoal),
+            ListRow(
+              icon: Icons.event_outlined,
+              label: 'Imtihon sanasi',
+              value: user['exam_days_left'] == null ? 'Belgilanmagan' : formatDate(user['exam_date'] as String),
+              onTap: () async {
+                if (await pickExamDate(context) && mounted) setState(() {});
+              },
+            ),
             ListRow(icon: Icons.lock_outline, label: 'Parolni oʻzgartirish', onTap: _changePassword),
             SwitchRow(
               icon: Icons.emoji_events_outlined,
