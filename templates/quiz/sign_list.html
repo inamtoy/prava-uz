@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Yoʻl belgilari — Prava Quiz{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/signs.css' %}">{% endblock %}
+{% block content %}
+<header class="signs-head">
+  <div>
+    <h1 class="display signs-head__title">Yoʻl belgilari</h1>
+    <p class="signs-head__lead">Raqamlari va maʼnosi amaldagi Yoʻl harakati qoidalariga mos (1-ilova).</p>
+  </div>
+  {% if practice_theme %}
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'theme_start' practice_theme %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-accent btn-lg">Belgilar boʻyicha mashq</button>
+      </form>
+    {% else %}
+      <a class="btn btn-accent btn-lg" href="{% url 'login' %}?next={% url 'theme_list' %}">Belgilar boʻyicha mashq</a>
+    {% endif %}
+  {% endif %}
+</header>
+
+<div class="signs-tools">
+  <input type="search" id="sign-search" class="signs-search" placeholder="Raqam yoki nom: 3.27, burilish" aria-label="Belgi raqami yoki nomi" autocomplete="off">
+  <nav class="signs-nav" aria-label="Belgi guruhlari">
+    {% for g in groups %}<a class="signs-nav__item" href="#{{ g.slug }}">{{ g.short }}</a>{% endfor %}
+  </nav>
+</div>
+<p id="sign-count" class="visually-hidden" role="status" aria-live="polite"></p>
+
+{% for g in groups %}
+<section class="sign-group" id="{{ g.slug }}" aria-labelledby="{{ g.slug }}-title">
+  <h2 class="sign-group__title" id="{{ g.slug }}-title">{{ g.name }}</h2>
+  <p class="sign-group__text">{{ g.summary }}</p>
+  <ul class="sign-grid" role="list">
+    {% for s in g.signs %}
+    <li class="sign-card" data-search="{{ s.search }}">
+      <div class="sign-card__images{% if s.images|length > 1 %} is-many{% endif %}">
+        {% for i in s.images %}
+        <figure><img src="{{ i.url }}" width="{{ i.w }}" height="{{ i.h }}" loading="lazy" decoding="async" alt="{{ i.code }} — {{ s.name }}">{% if s.images|length > 1 %}<figcaption>{{ i.code }}</figcaption>{% endif %}</figure>
+        {% endfor %}
+      </div>
+      <h3 class="sign-card__name"><span class="sign-card__code">{{ s.code }}</span> {{ s.name }}</h3>
+      <p class="sign-card__text">{{ s.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<div id="sign-empty" class="empty-state" hidden>
+  <span class="empty-state__icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+  <h3>Bunday belgi topilmadi</h3>
+  <p>Raqamini (masalan 3.27) yoki nomidagi bitta soʻzni yozib koʻring.</p>
+</div>
+
+<p class="signs-source">Manba: <a href="https://lex.uz/docs/-5953883" rel="noopener">Vazirlar Mahkamasining 2022-yil 12-apreldagi 172-son qarori</a>. Izohlar soddalashtirilgan. <a href="{% url 'sign_credits' %}">Rasmlar manbasi</a></p>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/signs.js' %}"></script>{% endblock %}

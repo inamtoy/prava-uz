@@ -1,0 +1,6103 @@
+{
+ "groups": [
+  {
+   "slug": "ogohlantiruvchi",
+   "name": "Ogohlantiruvchi belgilar",
+   "short": "Ogohlantiruvchi",
+   "summary": "Oldinda xavfli joy borligini bildiradi: tezlikni va eʼtiborni sharoitga moslang. Odatda aholi punktida xavfli joydan 50–100 metr, aholi punktidan tashqarida 150–300 metr oldin qoʻyiladi.",
+   "signs": [
+    {
+     "code": "1.1",
+     "name": "Shlagbaumli temir yoʻl kesishmasi",
+     "text": "Oldinda shlagbaum bilan yopiladigan temir yoʻl kesishmasi bor.",
+     "images": [
+      {
+       "code": "1.1",
+       "file": "1.1.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.2",
+     "name": "Shlagbaumsiz temir yoʻl kesishmasi",
+     "text": "Oldindagi temir yoʻl kesishmasida shlagbaum yoʻq: poyezd yaqinlashmayotganiga oʻzingiz ishonch hosil qiling.",
+     "images": [
+      {
+       "code": "1.2",
+       "file": "1.2.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.3.1, 1.3.2",
+     "name": "Bir izli va koʻp izli temir yoʻl",
+     "text": "Shlagbaumsiz kesishmaning oʻzida turadi. 1.3.1 — bitta iz, 1.3.2 — ikki yoki undan ortiq iz.",
+     "images": [
+      {
+       "code": "1.3.1",
+       "file": "1.3.1.webp",
+       "w": 480,
+       "h": 310
+      },
+      {
+       "code": "1.3.2",
+       "file": "1.3.2.webp",
+       "w": 448,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "1.4.1–1.4.6",
+     "name": "Temir yoʻl kesishmasiga yaqinlashuv",
+     "text": "Aholi punktidan tashqarida kesishma yaqinlashayotganini qoʻshimcha eslatadi. Kesishmaga yaqinlashgan sari qiya chiziqlar kamayadi: uchta, ikkita, bitta.",
+     "images": [
+      {
+       "code": "1.4.1",
+       "file": "1.4.1.webp",
+       "w": 240,
+       "h": 480
+      },
+      {
+       "code": "1.4.2",
+       "file": "1.4.2.webp",
+       "w": 240,
+       "h": 480
+      },
+      {
+       "code": "1.4.3",
+       "file": "1.4.3.webp",
+       "w": 240,
+       "h": 480
+      },
+      {
+       "code": "1.4.4",
+       "file": "1.4.4.webp",
+       "w": 240,
+       "h": 480
+      },
+      {
+       "code": "1.4.5",
+       "file": "1.4.5.webp",
+       "w": 240,
+       "h": 480
+      },
+      {
+       "code": "1.4.6",
+       "file": "1.4.6.webp",
+       "w": 240,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "1.5",
+     "name": "Tramvay yoʻli bilan kesishuv",
+     "text": "Oldinda yoʻlni tramvay izlari kesib oʻtadi.",
+     "images": [
+      {
+       "code": "1.5",
+       "file": "1.5.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.6",
+     "name": "Teng ahamiyatli yoʻllar kesishuvi",
+     "text": "Oldindagi chorrahada asosiy yoʻl yoʻq, yoʻllar teng ahamiyatli.",
+     "images": [
+      {
+       "code": "1.6",
+       "file": "1.6.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.7",
+     "name": "Aylanma harakatlanish bilan kesishuv",
+     "text": "Oldinda aylanma harakatli chorraha bor.",
+     "images": [
+      {
+       "code": "1.7",
+       "file": "1.7.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.8",
+     "name": "Svetofor bilan tartibga solish",
+     "text": "Oldindagi chorraha, piyodalar oʻtish joyi yoki yoʻl qismi svetofor bilan boshqariladi.",
+     "images": [
+      {
+       "code": "1.8",
+       "file": "1.8.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.9",
+     "name": "Koʻtarma koʻprik",
+     "text": "Oldinda koʻtariladigan koʻprik yoki sol orqali oʻtish joyi bor.",
+     "images": [
+      {
+       "code": "1.9",
+       "file": "1.9.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.10",
+     "name": "Sohilga chiqish",
+     "text": "Yoʻl daryo yoki boshqa suv havzasi qirgʻogʻiga chiqadi.",
+     "images": [
+      {
+       "code": "1.10",
+       "file": "1.10.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.11.1, 1.11.2",
+     "name": "Xavfli burilish",
+     "text": "Radiusi kichik yoki koʻrinishi cheklangan burilish. 1.11.1 — oʻngga, 1.11.2 — chapga.",
+     "images": [
+      {
+       "code": "1.11.1",
+       "file": "1.11.1.webp",
+       "w": 480,
+       "h": 423
+      },
+      {
+       "code": "1.11.2",
+       "file": "1.11.2.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.12.1, 1.12.2",
+     "name": "Xavfli burilishlar",
+     "text": "Ketma-ket xavfli burilishlar. 1.12.1 — birinchisi oʻngga, 1.12.2 — birinchisi chapga.",
+     "images": [
+      {
+       "code": "1.12.1",
+       "file": "1.12.1.webp",
+       "w": 480,
+       "h": 423
+      },
+      {
+       "code": "1.12.2",
+       "file": "1.12.2.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.13",
+     "name": "Tik nishablik",
+     "text": "Oldinda tik tushish. Foiz qiyalikni koʻrsatadi.",
+     "images": [
+      {
+       "code": "1.13",
+       "file": "1.13.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.14",
+     "name": "Tik balandlik",
+     "text": "Oldinda tik koʻtarilish. Foiz qiyalikni koʻrsatadi.",
+     "images": [
+      {
+       "code": "1.14",
+       "file": "1.14.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.15",
+     "name": "Sirpanchiq yoʻl",
+     "text": "Qatnov qismi juda sirpanchiq: tezlikni kamaytiring, keskin tormoz va burilishdan saqlaning.",
+     "images": [
+      {
+       "code": "1.15",
+       "file": "1.15.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.16",
+     "name": "Notekis yoʻl",
+     "text": "Oʻnqir-choʻnqir, chuqur yoki koʻprikka notekis tutashgan yoʻl.",
+     "images": [
+      {
+       "code": "1.16",
+       "file": "1.16.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.17",
+     "name": "Tosh otilishi xavfi",
+     "text": "Gʻildirak ostidan shagʻal yoki tosh otilib chiqishi mumkin.",
+     "images": [
+      {
+       "code": "1.17",
+       "file": "1.17.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.18.1–1.18.3",
+     "name": "Yoʻlning torayishi",
+     "text": "1.18.1 — ikki tomondan, 1.18.2 — oʻngdan, 1.18.3 — chapdan torayadi.",
+     "images": [
+      {
+       "code": "1.18.1",
+       "file": "1.18.1.webp",
+       "w": 480,
+       "h": 423
+      },
+      {
+       "code": "1.18.2",
+       "file": "1.18.2.webp",
+       "w": 480,
+       "h": 423
+      },
+      {
+       "code": "1.18.3",
+       "file": "1.18.3.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.19",
+     "name": "Ikki tomonlama harakatlanish",
+     "text": "Shu yerdan boshlab roʻparadan ham transport keladi.",
+     "images": [
+      {
+       "code": "1.19",
+       "file": "1.19.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.20",
+     "name": "Piyodalar oʻtish joyi",
+     "text": "Oldinda belgi yoki yoʻl chizigʻi bilan ajratilgan piyodalar oʻtish joyi bor.",
+     "images": [
+      {
+       "code": "1.20",
+       "file": "1.20.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.21",
+     "name": "Bolalar",
+     "text": "Yaqinda maktab yoki boshqa bolalar muassasasi bor: bolalar yoʻlga chiqib qolishi mumkin.",
+     "images": [
+      {
+       "code": "1.21",
+       "file": "1.21.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.22",
+     "name": "Velosiped yoʻlkasi bilan kesishuv",
+     "text": "Oldinda yoʻlni velosiped yoʻlkasi kesib oʻtadi.",
+     "images": [
+      {
+       "code": "1.22",
+       "file": "1.22.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.23",
+     "name": "Taʼmirlash ishlari",
+     "text": "Oldinda yoʻl ishlari ketmoqda. Qisqa muddatli ishlarda belgi ish joyiga 10–15 metr qolganda ham qoʻyilishi mumkin.",
+     "images": [
+      {
+       "code": "1.23",
+       "file": "1.23.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.24",
+     "name": "Mol haydab oʻtish",
+     "text": "Yoʻldan chorva haydab oʻtiladigan joy.",
+     "images": [
+      {
+       "code": "1.24",
+       "file": "1.24.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.25.1–1.25.3",
+     "name": "Hayvonlar va qushlar",
+     "text": "Yoʻlga jonivor chiqib qolishi mumkin. 1.25.1 — yovvoyi hayvonlar, 1.25.2 — past uchuvchi qushlar, 1.25.3 — kemiruvchi va sudralib yuruvchilar.",
+     "images": [
+      {
+       "code": "1.25.1",
+       "file": "1.25.1.webp",
+       "w": 480,
+       "h": 425
+      },
+      {
+       "code": "1.25.2",
+       "file": "1.25.2.webp",
+       "w": 480,
+       "h": 425
+      },
+      {
+       "code": "1.25.3",
+       "file": "1.25.3.webp",
+       "w": 480,
+       "h": 425
+      }
+     ]
+    },
+    {
+     "code": "1.26",
+     "name": "Toshlar tushishi",
+     "text": "Yoʻlga tosh koʻchishi yoki tushishi mumkin.",
+     "images": [
+      {
+       "code": "1.26",
+       "file": "1.26.webp",
+       "w": 480,
+       "h": 425
+      }
+     ]
+    },
+    {
+     "code": "1.27",
+     "name": "Yonlama shamol",
+     "text": "Kuchli yon shamol esadigan joy: rulni mahkam ushlang.",
+     "images": [
+      {
+       "code": "1.27",
+       "file": "1.27.webp",
+       "w": 480,
+       "h": 425
+      }
+     ]
+    },
+    {
+     "code": "1.28",
+     "name": "Pastlab uchuvchi samolyotlar",
+     "text": "Yoʻl ustidan samolyotlar past uchib oʻtadi, kutilmagan shovqin boʻlishi mumkin.",
+     "images": [
+      {
+       "code": "1.28",
+       "file": "1.28.webp",
+       "w": 480,
+       "h": 425
+      }
+     ]
+    },
+    {
+     "code": "1.29",
+     "name": "Tunnel",
+     "text": "Sunʼiy yoritilmagan yoki kirish qismi yomon koʻrinadigan tunnel.",
+     "images": [
+      {
+       "code": "1.29",
+       "file": "1.29.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.30",
+     "name": "Boshqa xavf-xatarlar",
+     "text": "Boshqa ogohlantiruvchi belgilarda yoʻq xavf bor.",
+     "images": [
+      {
+       "code": "1.30",
+       "file": "1.30.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.31",
+     "name": "Sunʼiy yoʻl notekisligi",
+     "text": "Oldinda tezlikni majburan pasaytirish uchun qurilgan notekislik bor.",
+     "images": [
+      {
+       "code": "1.31",
+       "file": "1.31.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.31.1, 1.31.2",
+     "name": "Burilishning yoʻnalishi",
+     "text": "Koʻrinishi cheklangan keskin burilishda yoki taʼmirlanayotgan joyni aylanib oʻtishda qaysi tomonga yurishni koʻrsatadi.",
+     "images": [
+      {
+       "code": "1.31.1",
+       "file": "1.31.1.webp",
+       "w": 480,
+       "h": 108
+      },
+      {
+       "code": "1.31.2",
+       "file": "1.31.2.webp",
+       "w": 480,
+       "h": 108
+      }
+     ]
+    },
+    {
+     "code": "1.31.3",
+     "name": "Burilishning yoʻnalishi (T-simon chorraha)",
+     "text": "T-simon chorrahada, yoʻl ayrilishida yoki taʼmirlanayotgan joy oldida harakat yoʻnalishlarini koʻrsatadi.",
+     "images": [
+      {
+       "code": "1.31.3",
+       "file": "1.31.3.webp",
+       "w": 480,
+       "h": 108
+      }
+     ]
+    },
+    {
+     "code": "1.32",
+     "name": "Tirbandlik",
+     "text": "Oldinda tirbandlik bor. Uni aylanib oʻtish mumkin boʻlgan joydan oldin, vaqtincha yoki oʻzgaruvchan tasvirli belgi sifatida qoʻyiladi.",
+     "images": [
+      {
+       "code": "1.32",
+       "file": "1.32.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.33",
+     "name": "Qatnov qismi kesishmasi hududi",
+     "text": "1.30 chizigʻi bilan belgilangan chorraha yaqin. Oldinda tirbandlik boʻlib, kesishmada toʻxtab qoladigan boʻlsangiz, unga kirmang.",
+     "images": [
+      {
+       "code": "1.33",
+       "file": "1.33.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "1.34",
+     "name": "Diqqat, boshqariladigan toʻsiq",
+     "text": "Oldinda yoʻlni yopadigan boshqariladigan qurilma bor.",
+     "images": [
+      {
+       "code": "1.34",
+       "file": "1.34.webp",
+       "w": 480,
+       "h": 425
+      }
+     ]
+    },
+    {
+     "code": "1.35",
+     "name": "Piyodalar yoʻl yoqasidan yurishi mumkin boʻlgan hudud",
+     "text": "Yoʻl yoqasida piyodalar boʻlishi mumkin.",
+     "images": [
+      {
+       "code": "1.35",
+       "file": "1.35.webp",
+       "w": 480,
+       "h": 425
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "imtiyoz",
+   "name": "Imtiyoz belgilari",
+   "short": "Imtiyoz",
+   "summary": "Chorraha, kesishma va yoʻlning tor joylaridan kim birinchi oʻtishini belgilaydi.",
+   "signs": [
+    {
+     "code": "2.1",
+     "name": "Asosiy yoʻl",
+     "text": "Tartibga solinmagan chorrahalardan birinchi boʻlib oʻtish huquqini beradi.",
+     "images": [
+      {
+       "code": "2.1",
+       "file": "2.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "2.2",
+     "name": "Asosiy yoʻlning oxiri",
+     "text": "Asosiy yoʻl shu yerda tugaydi, oldinda oʻtish ustunligi yoʻq.",
+     "images": [
+      {
+       "code": "2.2",
+       "file": "2.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "2.3.1",
+     "name": "Ikkinchi darajali yoʻl bilan kesishuv",
+     "text": "Oldinda ikkinchi darajali yoʻl ikki tomondan kesib oʻtadi. Aholi punktida 50–100 metr, undan tashqarida 150–300 metr oldin qoʻyiladi.",
+     "images": [
+      {
+       "code": "2.3.1",
+       "file": "2.3.1.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "2.3.2",
+     "name": "Ikkinchi darajali yoʻl bilan tutashuv: oʻngdan",
+     "text": "Ikkinchi darajali yoʻl oʻng tomondan qoʻshiladi.",
+     "images": [
+      {
+       "code": "2.3.2",
+       "file": "2.3.2.webp",
+       "w": 480,
+       "h": 423
+      },
+      {
+       "code": "2.3.2",
+       "file": "2.3.2-2.webp",
+       "w": 480,
+       "h": 423
+      },
+      {
+       "code": "2.3.2",
+       "file": "2.3.2-3.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "2.3.3",
+     "name": "Ikkinchi darajali yoʻl bilan tutashuv: chapdan",
+     "text": "Ikkinchi darajali yoʻl chap tomondan qoʻshiladi.",
+     "images": [
+      {
+       "code": "2.3.3",
+       "file": "2.3.3.webp",
+       "w": 480,
+       "h": 423
+      },
+      {
+       "code": "2.3.3",
+       "file": "2.3.3-2.webp",
+       "w": 480,
+       "h": 423
+      },
+      {
+       "code": "2.3.3",
+       "file": "2.3.3-3.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "2.4",
+     "name": "Yoʻl bering!",
+     "text": "Kesib oʻtilayotgan yoʻldagi transportga yoʻl bering. Ostida 7.13 boʻlsa — asosiy yoʻldan kelayotganlarga. Yoʻl boʻsh boʻlsa, toʻxtash shart emas.",
+     "images": [
+      {
+       "code": "2.4",
+       "file": "2.4.webp",
+       "w": 480,
+       "h": 423
+      }
+     ]
+    },
+    {
+     "code": "2.5",
+     "name": "Toʻxtamasdan harakatlanish taqiqlangan",
+     "text": "Toʻxtash chizigʻi oldida, u boʻlmasa kesib oʻtiladigan qatnov qismi chetida albatta toʻxtang, keyin yoʻl bering. Temir yoʻl kesishmasi yoki karantin maskani oldida ham qoʻyiladi.",
+     "images": [
+      {
+       "code": "2.5",
+       "file": "2.5.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "2.6",
+     "name": "Roʻpara harakatlanishning ustunligi",
+     "text": "Yoʻlning tor joyida roʻparadan kelayotgan transportga yoʻl bering.",
+     "images": [
+      {
+       "code": "2.6",
+       "file": "2.6.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "2.7",
+     "name": "Roʻparadagi harakatlanishga nisbatan imtiyoz",
+     "text": "Yoʻlning tor joyidan siz birinchi oʻtasiz.",
+     "images": [
+      {
+       "code": "2.7",
+       "file": "2.7.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "taqiqlovchi",
+   "name": "Taqiqlovchi belgilar",
+   "short": "Taqiqlovchi",
+   "summary": "Harakatni taqiqlaydi yoki cheklaydi. 3.16, 3.20, 3.22, 3.24 va 3.26–3.30 belgilari eng yaqin chorrahagacha, chorraha boʻlmasa aholi punkti oxirigacha amal qiladi.",
+   "signs": [
+    {
+     "code": "3.1",
+     "name": "Kirish taqiqlangan",
+     "text": "Shu tomondan hech qanday transport kirmaydi. Yoʻnalishli transportga taalluqli emas.",
+     "images": [
+      {
+       "code": "3.1",
+       "file": "3.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.2",
+     "name": "Harakatlanish taqiqlangan",
+     "text": "Yoʻlda barcha transport vositalarining harakati taqiqlangan. Yoʻnalishli transport, shu yerda yashovchi yoki ishlovchilar va ularga xizmat koʻrsatuvchi transport bundan mustasno.",
+     "images": [
+      {
+       "code": "3.2",
+       "file": "3.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.3",
+     "name": "Mexanik transport vositalarining harakatlanishi taqiqlangan",
+     "text": "Dvigatelli transport vositalari kirmaydi.",
+     "images": [
+      {
+       "code": "3.3",
+       "file": "3.3.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.4",
+     "name": "Yuk avtomobillarining harakatlanishi taqiqlangan",
+     "text": "Toʻliq vazni belgidagidan (yozilmagan boʻlsa — 3,5 tonnadan) ogʻir yuk avtomobillari, shuningdek traktor va oʻziyurar uskunalar uchun. Bortida qiya oq chizigʻi bor yoki odam tashuvchi yuk avtomobillariga taalluqli emas.",
+     "images": [
+      {
+       "code": "3.4",
+       "file": "3.4.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.5",
+     "name": "Mototsikl va elektromototsikllar harakatlanishi taqiqlangan",
+     "text": "Mototsikl va elektromototsikllar kirmaydi.",
+     "images": [
+      {
+       "code": "3.5",
+       "file": "3.5.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.5.1",
+     "name": "Skuter va mopedlar harakatlanishi taqiqlangan",
+     "text": "Skuter, moped va kichik hajmdagi boshqa mototransport kirmaydi.",
+     "images": [
+      {
+       "code": "3.5.1",
+       "file": "3.5.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.6",
+     "name": "Traktorlar harakatlanishi taqiqlangan",
+     "text": "Traktor va oʻziyurar uskunalar kirmaydi.",
+     "images": [
+      {
+       "code": "3.6",
+       "file": "3.6.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.7",
+     "name": "Tirkama bilan harakatlanish taqiqlangan",
+     "text": "Yuk avtomobili va traktorlar tirkama bilan yurmaydi, mexanik transportni shatakka olish ham mumkin emas.",
+     "images": [
+      {
+       "code": "3.7",
+       "file": "3.7.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.8",
+     "name": "Ot-arava harakatlanishi taqiqlangan",
+     "text": "Ot-arava, otliq va yuk ortilgan hayvonlar yurmaydi, chorva haydab oʻtilmaydi.",
+     "images": [
+      {
+       "code": "3.8",
+       "file": "3.8.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.9",
+     "name": "Velosipedda harakatlanish taqiqlangan",
+     "text": "Velosiped va mopedda yurish mumkin emas.",
+     "images": [
+      {
+       "code": "3.9",
+       "file": "3.9.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.10",
+     "name": "Piyodaning harakatlanishi taqiqlangan",
+     "text": "Piyodalar yurmaydi. Belgi faqat oʻzi turgan tomonga taalluqli.",
+     "images": [
+      {
+       "code": "3.10",
+       "file": "3.10.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.11",
+     "name": "Vazn cheklangan",
+     "text": "Haqiqiy umumiy vazni belgidagidan ogʻir transport oʻtmaydi.",
+     "images": [
+      {
+       "code": "3.11",
+       "file": "3.11.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.12",
+     "name": "Oʻqqa tushadigan ogʻirlik cheklangan",
+     "text": "Biror oʻqiga tushadigan ogʻirlik belgidagidan ortiq boʻlgan transport oʻtmaydi.",
+     "images": [
+      {
+       "code": "3.12",
+       "file": "3.12.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.13",
+     "name": "Cheklangan balandlik",
+     "text": "Balandligi (yuk bilan yoki yuksiz) belgidagidan ortiq transport oʻtmaydi.",
+     "images": [
+      {
+       "code": "3.13",
+       "file": "3.13.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.14",
+     "name": "Cheklangan kenglik",
+     "text": "Kengligi (yuk bilan yoki yuksiz) belgidagidan ortiq transport oʻtmaydi.",
+     "images": [
+      {
+       "code": "3.14",
+       "file": "3.14.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.15",
+     "name": "Cheklangan uzunlik",
+     "text": "Uzunligi (yuk bilan yoki yuksiz) belgidagidan ortiq transport va avtopoyezdlar oʻtmaydi.",
+     "images": [
+      {
+       "code": "3.15",
+       "file": "3.15.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.16",
+     "name": "Eng kam oraliq",
+     "text": "Oldingi transport bilan oraliq belgidagidan kam boʻlmasin.",
+     "images": [
+      {
+       "code": "3.16",
+       "file": "3.16.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.17.1",
+     "name": "Bojxona",
+     "text": "Bojxona nazorat punkti oldida toʻxtamasdan oʻtish mumkin emas.",
+     "images": [
+      {
+       "code": "3.17.1",
+       "file": "3.17.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.17.2",
+     "name": "Xavf-xatar",
+     "text": "Avariya, yongʻin yoki boshqa xavf tufayli barcha transportga, istisnosiz, bundan keyin yurish taqiqlangan.",
+     "images": [
+      {
+       "code": "3.17.2",
+       "file": "3.17.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.17.3",
+     "name": "Nazorat joyi",
+     "text": "Tekshiruvdan oʻtish majburiy boʻlgan nazorat punkti.",
+     "images": [
+      {
+       "code": "3.17.3",
+       "file": "3.17.3.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.18.1",
+     "name": "Oʻngga burilish taqiqlangan",
+     "text": "Belgi oldidagi kesishmada oʻngga burilib boʻlmaydi. Yoʻnalishli transportga taalluqli emas.",
+     "images": [
+      {
+       "code": "3.18.1",
+       "file": "3.18.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.18.2",
+     "name": "Chapga burilish taqiqlangan",
+     "text": "Belgi oldidagi kesishmada chapga burilib boʻlmaydi, lekin qayrilish taqiqlanmaydi. Yoʻnalishli transportga taalluqli emas.",
+     "images": [
+      {
+       "code": "3.18.2",
+       "file": "3.18.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.19",
+     "name": "Qayrilish taqiqlangan",
+     "text": "Orqaga qayrilib olish mumkin emas, chapga burilish esa taqiqlanmaydi.",
+     "images": [
+      {
+       "code": "3.19",
+       "file": "3.19.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.20",
+     "name": "Quvib oʻtish taqiqlangan",
+     "text": "Quvib oʻtish mumkin emas. Soatiga 40 km dan sekin ketayotgan yakka transport vositasi bundan mustasno.",
+     "images": [
+      {
+       "code": "3.20",
+       "file": "3.20.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.21",
+     "name": "Quvib oʻtish taqiqlangan hududning oxiri",
+     "text": "3.20 belgisining cheklovi tugadi.",
+     "images": [
+      {
+       "code": "3.21",
+       "file": "3.21.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.22",
+     "name": "Yuk avtomobillarida quvib oʻtish taqiqlangan",
+     "text": "Toʻliq vazni 3,5 tonnadan ortiq yuk avtomobillari quvib oʻtmaydi. Soatiga 40 km dan sekin transport, traktor, ot-arava va velosipedni quvib oʻtish mumkin.",
+     "images": [
+      {
+       "code": "3.22",
+       "file": "3.22.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.23",
+     "name": "Yuk avtomobillarida quvib oʻtish taqiqlangan hududning oxiri",
+     "text": "3.22 belgisining cheklovi tugadi.",
+     "images": [
+      {
+       "code": "3.23",
+       "file": "3.23.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.24",
+     "name": "Yuqori tezlik cheklangan",
+     "text": "Belgidagidan tez yurish mumkin emas. Aholi punktidan oldin qoʻyilgan boʻlsa, 5.22 belgisigacha amal qiladi.",
+     "images": [
+      {
+       "code": "3.24",
+       "file": "3.24.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.25",
+     "name": "Yuqori tezlik cheklangan hududning oxiri",
+     "text": "3.24 belgisining cheklovi tugadi.",
+     "images": [
+      {
+       "code": "3.25",
+       "file": "3.25.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.26",
+     "name": "Tovush moslamalaridan foydalanish taqiqlangan",
+     "text": "Signal chalish mumkin emas. Faqat yoʻl-transport hodisasining oldini olish uchun ruxsat etiladi.",
+     "images": [
+      {
+       "code": "3.26",
+       "file": "3.26.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.27",
+     "name": "Toʻxtash taqiqlangan",
+     "text": "Toʻxtash ham, toʻxtab turish ham mumkin emas. Belgi faqat oʻzi turgan tomonga taalluqli.",
+     "images": [
+      {
+       "code": "3.27",
+       "file": "3.27.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.28",
+     "name": "Toʻxtab turish taqiqlangan",
+     "text": "Toʻxtab turish mumkin emas, qisqa toʻxtash esa taqiqlanmaydi. Belgi faqat oʻzi turgan tomonga taalluqli.",
+     "images": [
+      {
+       "code": "3.28",
+       "file": "3.28.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.29",
+     "name": "Oyning toq kunlarida toʻxtab turish taqiqlangan",
+     "text": "Bitta chiziq — toq kunlar. Qarama-qarshi tomonda 3.30 ham boʻlsa, soat 19:00–21:00 da ikkala tomonda toʻxtab turish mumkin.",
+     "images": [
+      {
+       "code": "3.29",
+       "file": "3.29.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.30",
+     "name": "Oyning juft kunlarida toʻxtab turish taqiqlangan",
+     "text": "Ikkita chiziq — juft kunlar. Qarama-qarshi tomonda 3.29 ham boʻlsa, soat 19:00–21:00 da ikkala tomonda toʻxtab turish mumkin.",
+     "images": [
+      {
+       "code": "3.30",
+       "file": "3.30.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.31",
+     "name": "Barcha cheklovlarning oxiri",
+     "text": "3.16, 3.20, 3.22, 3.24 va 3.26–3.30 belgilaridan bir nechtasi birga amal qilgan hudud tugadi.",
+     "images": [
+      {
+       "code": "3.31",
+       "file": "3.31.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.32",
+     "name": "Xavfli yuk tashiyotgan transport harakati taqiqlangan",
+     "text": "Xavfli yuk ortgan transport kirmaydi.",
+     "images": [
+      {
+       "code": "3.32",
+       "file": "3.32.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.33",
+     "name": "Portlovchi va tez alangalanuvchi yuk tashiyotgan transport harakati taqiqlangan",
+     "text": "Portlovchi yoki tez yonuvchi yuk ortgan transport kirmaydi.",
+     "images": [
+      {
+       "code": "3.33",
+       "file": "3.33.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.34",
+     "name": "Individual harakatlanish vositalarini boshqarish taqiqlangan",
+     "text": "Elektrosamokat va shunga oʻxshash vositalarda yurish mumkin emas.",
+     "images": [
+      {
+       "code": "3.34",
+       "file": "3.34.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "3.35",
+     "name": "Ekologik zona",
+     "text": "Ekologik toifasi “oʻrta” yoki “zararli” boʻlgan avtotransport kirmaydi. Zonaga kirishdan 150–300 metr oldin qoʻyiladi.",
+     "images": [
+      {
+       "code": "3.35",
+       "file": "3.35.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "buyuruvchi",
+   "name": "Buyuruvchi belgilar",
+   "short": "Buyuruvchi",
+   "summary": "Qanday harakatlanish shartligini koʻrsatadi yoki shu tartibni bekor qiladi.",
+   "signs": [
+    {
+     "code": "4.1.1",
+     "name": "Harakatlanish toʻgʻriga",
+     "text": "Faqat toʻgʻriga yurish mumkin. Yoʻl boshida turgan boʻlsa, eng yaqin chorrahagacha amal qiladi va oʻngdagi hovliga burilishni taqiqlamaydi.",
+     "images": [
+      {
+       "code": "4.1.1",
+       "file": "4.1.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.1.2",
+     "name": "Harakatlanish oʻngga",
+     "text": "Faqat oʻngga yurish mumkin.",
+     "images": [
+      {
+       "code": "4.1.2",
+       "file": "4.1.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.1.3",
+     "name": "Harakatlanish chapga",
+     "text": "Chapga yurish mumkin, qayrilib olishga ham ruxsat bor.",
+     "images": [
+      {
+       "code": "4.1.3",
+       "file": "4.1.3.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.1.4",
+     "name": "Harakatlanish toʻgʻriga yoki oʻngga",
+     "text": "Faqat toʻgʻriga yoki oʻngga yurish mumkin.",
+     "images": [
+      {
+       "code": "4.1.4",
+       "file": "4.1.4.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.1.5",
+     "name": "Harakatlanish toʻgʻriga yoki chapga",
+     "text": "Toʻgʻriga yoki chapga yurish mumkin, qayrilib olishga ham ruxsat bor.",
+     "images": [
+      {
+       "code": "4.1.5",
+       "file": "4.1.5.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.1.6",
+     "name": "Harakatlanish oʻngga yoki chapga",
+     "text": "Oʻngga yoki chapga yurish mumkin, qayrilib olishga ham ruxsat bor.",
+     "images": [
+      {
+       "code": "4.1.6",
+       "file": "4.1.6.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.2.1",
+     "name": "Toʻsiqni chapdan aylanib oʻtish",
+     "text": "Toʻsiqni faqat chap tomondan aylanib oʻting.",
+     "images": [
+      {
+       "code": "4.2.1",
+       "file": "4.2.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.2.2",
+     "name": "Toʻsiqni oʻngdan aylanib oʻtish",
+     "text": "Toʻsiqni faqat oʻng tomondan aylanib oʻting.",
+     "images": [
+      {
+       "code": "4.2.2",
+       "file": "4.2.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.2.3",
+     "name": "Toʻsiqni oʻngdan yoki chapdan aylanib oʻtish",
+     "text": "Toʻsiqni istalgan tomondan aylanib oʻtish mumkin.",
+     "images": [
+      {
+       "code": "4.2.3",
+       "file": "4.2.3.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.3",
+     "name": "Aylanma harakatlanish",
+     "text": "Koʻrsatkichlar yoʻnalishida aylanma harakatlaning.",
+     "images": [
+      {
+       "code": "4.3",
+       "file": "4.3.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.4",
+     "name": "Yengil avtomobillar harakati",
+     "text": "Yengil avtomobil, avtobus, mototsikl, moped, skuter, yoʻnalishli transport va toʻliq vazni 3,5 tonnagacha yuk avtomobillariga ruxsat.",
+     "images": [
+      {
+       "code": "4.4",
+       "file": "4.4.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.5",
+     "name": "Velosiped yoʻlkasi",
+     "text": "Faqat velosiped va individual harakatlanish vositalari uchun. Trotuar yoki piyodalar yoʻlkasi boʻlmasa, piyodalar ham yurishi mumkin.",
+     "images": [
+      {
+       "code": "4.5",
+       "file": "4.5.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.6",
+     "name": "Piyodalar yoʻlkasi",
+     "text": "Faqat piyodalar yuradi.",
+     "images": [
+      {
+       "code": "4.6",
+       "file": "4.6.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.6.1, 4.6.2",
+     "name": "Birgalikdagi yoʻlak va uning oxiri",
+     "text": "Piyodalar, velosipedchilar va individual harakatlanish vositalari bitta yoʻlakdan birga yuradi. 4.6.2 — shunday yoʻlak tugadi.",
+     "images": [
+      {
+       "code": "4.6.1",
+       "file": "4.6.1.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "4.6.2",
+       "file": "4.6.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.6.3–4.6.6",
+     "name": "Alohida ajratilgan yoʻlak va uning oxiri",
+     "text": "Piyodalar bilan velosiped va individual vositalar yonma-yon, lekin alohida tomonlardan yuradi. 4.6.4 va 4.6.6 — shunday yoʻlak tugadi.",
+     "images": [
+      {
+       "code": "4.6.3",
+       "file": "4.6.3.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "4.6.4",
+       "file": "4.6.4.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "4.6.5",
+       "file": "4.6.5.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "4.6.6",
+       "file": "4.6.6.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.7",
+     "name": "Eng kam tezlik",
+     "text": "Belgidagi yoki undan yuqori tezlikda yuring.",
+     "images": [
+      {
+       "code": "4.7",
+       "file": "4.7.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.8",
+     "name": "Eng kam tezlik belgilangan yoʻlning oxiri",
+     "text": "4.7 belgisining talabi tugadi.",
+     "images": [
+      {
+       "code": "4.8",
+       "file": "4.8.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "4.9.1–4.9.3",
+     "name": "Xavfli yuk tashiyotgan transportning yoʻnalishi",
+     "text": "“Xavfli yuk” belgili transport faqat koʻrsatilgan tomonga yuradi: 4.9.1 — toʻgʻriga, 4.9.2 — chapga, 4.9.3 — oʻngga.",
+     "images": [
+      {
+       "code": "4.9.1",
+       "file": "4.9.1.webp",
+       "w": 320,
+       "h": 480
+      },
+      {
+       "code": "4.9.2",
+       "file": "4.9.2.webp",
+       "w": 320,
+       "h": 480
+      },
+      {
+       "code": "4.9.3",
+       "file": "4.9.3.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "axborot",
+   "name": "Axborot-koʻrsatkich belgilari",
+   "short": "Axborot",
+   "summary": "Yoʻlning harakat tartibini bildiradi hamda aholi punktlari va boshqa manzillar haqida maʼlumot beradi.",
+   "signs": [
+    {
+     "code": "5.1",
+     "name": "Avtomagistral",
+     "text": "Shu yerdan avtomagistralda harakatlanish tartibi boshlanadi.",
+     "images": [
+      {
+       "code": "5.1",
+       "file": "5.1.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.2",
+     "name": "Avtomagistralning oxiri",
+     "text": "Avtomagistral tartibi tugadi.",
+     "images": [
+      {
+       "code": "5.2",
+       "file": "5.2.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.3",
+     "name": "Avtomobillar uchun moʻljallangan yoʻl",
+     "text": "Faqat avtomobil, avtobus, mototsikl, moped va skuterlar uchun yoʻl.",
+     "images": [
+      {
+       "code": "5.3",
+       "file": "5.3.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.4",
+     "name": "Avtomobillar uchun moʻljallangan yoʻlning oxiri",
+     "text": "5.3 belgisi bilan boshlangan yoʻl tugadi.",
+     "images": [
+      {
+       "code": "5.4",
+       "file": "5.4.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.5",
+     "name": "Bir tomonlama harakatli yoʻl",
+     "text": "Butun kenglik boʻylab hamma bir tomonga yuradi.",
+     "images": [
+      {
+       "code": "5.5",
+       "file": "5.5.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.6",
+     "name": "Bir tomonlama harakatli yoʻlning oxiri",
+     "text": "Bir tomonlama harakat tugadi.",
+     "images": [
+      {
+       "code": "5.6",
+       "file": "5.6.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.7.1, 5.7.2",
+     "name": "Bir tomonlama harakatli yoʻlga chiqish",
+     "text": "Kesib oʻtiladigan yoʻlda harakat faqat strelka tomonga.",
+     "images": [
+      {
+       "code": "5.7.1",
+       "file": "5.7.1.webp",
+       "w": 480,
+       "h": 160
+      },
+      {
+       "code": "5.7.2",
+       "file": "5.7.2.webp",
+       "w": 480,
+       "h": 160
+      }
+     ]
+    },
+    {
+     "code": "5.8.1",
+     "name": "Tasmalar boʻyicha harakat yoʻnalishi",
+     "text": "Nechta tasma borligi va har biridan qayerga yurish mumkinligini koʻrsatadi. Eng chap tasmadan chapga ruxsat boʻlsa, qayrilish ham mumkin.",
+     "images": [
+      {
+       "code": "5.8.1",
+       "file": "5.8.1.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "5.8.2",
+     "name": "Tasma boʻyicha harakatlanish yoʻnalishi",
+     "text": "Bitta tasmadan qayerga yurish mumkinligini koʻrsatadi, boshqa tomonga yurish taqiqlangan.",
+     "images": [
+      {
+       "code": "5.8.2",
+       "file": "5.8.2.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.8.2",
+       "file": "5.8.2-2.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.8.2",
+       "file": "5.8.2-3.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.8.2",
+       "file": "5.8.2-4.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.8.2",
+       "file": "5.8.2-5.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.8.3",
+     "name": "Tasmaning boshlanishi",
+     "text": "Sekinlashish tasmasi yoki koʻtarilishdagi qoʻshimcha tasma boshlanadi. Belgida eng kam tezlik koʻrsatilgan boʻlsa, undan sekin yuradiganlar qoʻshimcha tasmaga oʻtadi.",
+     "images": [
+      {
+       "code": "5.8.3",
+       "file": "5.8.3.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.8.3",
+       "file": "5.8.3-2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.8.4",
+     "name": "Oʻrta tasmaning boshlanishi",
+     "text": "Uch tasmali yoʻlda oʻrta tasma shu yoʻnalish uchun ochiladi.",
+     "images": [
+      {
+       "code": "5.8.4",
+       "file": "5.8.4.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.8.5",
+     "name": "Tasma oxiri",
+     "text": "Koʻtarilishdagi qoʻshimcha tasma yoki tezlanish tasmasi tugaydi.",
+     "images": [
+      {
+       "code": "5.8.5",
+       "file": "5.8.5.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.8.6",
+     "name": "Oʻrta tasmaning oxiri",
+     "text": "Uch tasmali yoʻlda shu yoʻnalishdagi oʻrta tasma tugaydi.",
+     "images": [
+      {
+       "code": "5.8.6",
+       "file": "5.8.6.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.8.7, 5.8.8",
+     "name": "Tasmalar boʻyicha harakatlanish yoʻnalishi",
+     "text": "Tasmalarning qaysi tomonga ajratilganini koʻrsatadi. Tasmada taqiqlovchi belgi chizilgan boʻlsa, oʻsha transportga shu tasma yopiq.",
+     "images": [
+      {
+       "code": "5.8.7",
+       "file": "5.8.7.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "5.8.7",
+       "file": "5.8.7-2.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "5.8.8",
+       "file": "5.8.8.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "5.9",
+     "name": "Yoʻnalishli transport uchun tasma",
+     "text": "Belgi ostidagi tasma yoʻnalishli transport uchun. Yoʻlning oʻng chetida tursa — oʻng tasma.",
+     "images": [
+      {
+       "code": "5.9",
+       "file": "5.9.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.10.1",
+     "name": "Yoʻnalishli transport tasmasi bor yoʻl",
+     "text": "Yoʻnalishli transport ajratilgan tasmada umumiy oqimga qarshi yuradi.",
+     "images": [
+      {
+       "code": "5.10.1",
+       "file": "5.10.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.10.2, 5.10.3",
+     "name": "Yoʻnalishli transport tasmasi bor yoʻlga chiqish",
+     "text": "Kesib oʻtiladigan yoʻlda yoʻnalishli transport oqimga qarshi keladi: ikkala tomonga qarang.",
+     "images": [
+      {
+       "code": "5.10.2",
+       "file": "5.10.2.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.10.3",
+       "file": "5.10.3.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.10.4",
+     "name": "Yoʻnalishli transport tasmasi bor yoʻlning oxiri",
+     "text": "5.10.1 belgisi bilan boshlangan yoʻl tugadi.",
+     "images": [
+      {
+       "code": "5.10.4",
+       "file": "5.10.4.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.11.1, 5.11.2",
+     "name": "Qayrilib olish joyi va oraligʻi",
+     "text": "Qayrilib olish mumkin, lekin chapga burilish taqiqlangan. 5.11.2 — qayrilish oraligʻining uzunligi ham koʻrsatilgan.",
+     "images": [
+      {
+       "code": "5.11.1",
+       "file": "5.11.1.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.11.2",
+       "file": "5.11.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.12",
+     "name": "Avtobus va (yoki) trolleybus toʻxtash joyi",
+     "text": "Avtobus yoki trolleybus bekati.",
+     "images": [
+      {
+       "code": "5.12",
+       "file": "5.12.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.13",
+     "name": "Tramvay toʻxtash joyi",
+     "text": "Tramvay bekati.",
+     "images": [
+      {
+       "code": "5.13",
+       "file": "5.13.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.14",
+     "name": "Yoʻnalishsiz taksilar toʻxtab turish joyi",
+     "text": "Taksilar kutib turadigan joy.",
+     "images": [
+      {
+       "code": "5.14",
+       "file": "5.14.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.15",
+     "name": "Toʻxtab turish joyi",
+     "text": "Transportni qoldirish mumkin boʻlgan joy. Shartlari ostidagi qoʻshimcha belgilarda koʻrsatiladi.",
+     "images": [
+      {
+       "code": "5.15",
+       "file": "5.15.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.15.1",
+     "name": "Pullik toʻxtab turish joyi",
+     "text": "Transport haq evaziga qoldiriladi.",
+     "images": [
+      {
+       "code": "5.15.1",
+       "file": "5.15.1.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.15.2, 5.15.3",
+     "name": "Yer usti va yer osti avtomobil qoʻyish joyi",
+     "text": "5.15.2 — yer usti, 5.15.3 — yer osti avtoturargohi.",
+     "images": [
+      {
+       "code": "5.15.2",
+       "file": "5.15.2.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.15.3",
+       "file": "5.15.3.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.15.4",
+     "name": "Elektr quvvatlashli avtomobil qoʻyish joyi",
+     "text": "Elektromobilni quvvatlab turish mumkin boʻlgan joy.",
+     "images": [
+      {
+       "code": "5.15.4",
+       "file": "5.15.4.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.16.1, 5.16.2",
+     "name": "Piyodalar oʻtish joyi",
+     "text": "Piyodalar yoʻlni shu yerdan kesib oʻtadi. Yoʻlda “zebra” chizilmagan boʻlsa, 5.16.2 yoʻlning oʻng tomonida oʻtish joyining yaqin chegarasida, 5.16.1 chap tomonda uzoq chegarasida turadi.",
+     "images": [
+      {
+       "code": "5.16.1",
+       "file": "5.16.1.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.16.2",
+       "file": "5.16.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.17.1–5.17.4",
+     "name": "Yer osti va yer usti piyodalar oʻtish joyi",
+     "text": "5.17.1 va 5.17.2 — yer ostidan, 5.17.3 va 5.17.4 — yer ustidan oʻtish joyi.",
+     "images": [
+      {
+       "code": "5.17.1",
+       "file": "5.17.1.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.17.2",
+       "file": "5.17.2.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.17.3",
+       "file": "5.17.3.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.17.4",
+       "file": "5.17.4.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.18",
+     "name": "Tavsiya etilgan tezlik",
+     "text": "Shu joy uchun tavsiya qilingan tezlik. Eng yaqin chorrahagacha, ogohlantiruvchi belgi bilan birga boʻlsa — xavfli qism oxirigacha amal qiladi.",
+     "images": [
+      {
+       "code": "5.18",
+       "file": "5.18.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.19.1–5.19.4",
+     "name": "Oxiri berk yoʻl",
+     "text": "Koʻrsatilgan tomondagi yoʻlning davomi yoʻq.",
+     "images": [
+      {
+       "code": "5.19.1",
+       "file": "5.19.1.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.19.2",
+       "file": "5.19.2.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.19.3",
+       "file": "5.19.3.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.19.4",
+       "file": "5.19.4.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.20.1, 5.20.2",
+     "name": "Yoʻnalishlarning dastlabki koʻrsatkichi",
+     "text": "Chorrahadan oldin manzillarga qaysi tomonga yurishni koʻrsatadi. 5.20.1 pastidagi raqam — chorrahagacha masofa.",
+     "images": [
+      {
+       "code": "5.20.1",
+       "file": "5.20.1.webp",
+       "w": 360,
+       "h": 480
+      },
+      {
+       "code": "5.20.1",
+       "file": "5.20.1-2.webp",
+       "w": 480,
+       "h": 303
+      },
+      {
+       "code": "5.20.1",
+       "file": "5.20.1-3.webp",
+       "w": 480,
+       "h": 275
+      },
+      {
+       "code": "5.20.1",
+       "file": "5.20.1-4.webp",
+       "w": 480,
+       "h": 369
+      },
+      {
+       "code": "5.20.2",
+       "file": "5.20.2.webp",
+       "w": 480,
+       "h": 192
+      }
+     ]
+    },
+    {
+     "code": "5.20.3",
+     "name": "Harakatlanish chizmasi",
+     "text": "Ayrim burilishlar taqiqlangan yoki murakkab chorrahada qanday yurishni koʻrsatadi.",
+     "images": [
+      {
+       "code": "5.20.3",
+       "file": "5.20.3.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.20.4",
+     "name": "Turli sathdagi kesishmada burilish va qayrilish",
+     "text": "Yoʻllar turli balandlikda kesishgan joyda qanday burilish yoki qayrilib olishni koʻrsatadi.",
+     "images": [
+      {
+       "code": "5.20.4",
+       "file": "5.20.4.webp",
+       "w": 320,
+       "h": 480
+      },
+      {
+       "code": "5.20.4",
+       "file": "5.20.4-2.webp",
+       "w": 320,
+       "h": 480
+      },
+      {
+       "code": "5.20.4",
+       "file": "5.20.4-3.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.20.5",
+     "name": "Xizmat koʻrsatish maydoni",
+     "text": "Oldinda haydovchilarga xizmat koʻrsatish maydoni bor.",
+     "images": [
+      {
+       "code": "5.20.5",
+       "file": "5.20.5.webp",
+       "w": 480,
+       "h": 272
+      }
+     ]
+    },
+    {
+     "code": "5.21.1, 5.21.2",
+     "name": "Yoʻnalish koʻrsatkichlari",
+     "text": "Manzillarga yurish tomonini, baʼzan masofani (km) koʻrsatadi.",
+     "images": [
+      {
+       "code": "5.21.1",
+       "file": "5.21.1.webp",
+       "w": 480,
+       "h": 76
+      },
+      {
+       "code": "5.21.1",
+       "file": "5.21.1-2.webp",
+       "w": 480,
+       "h": 241
+      },
+      {
+       "code": "5.21.2",
+       "file": "5.21.2.webp",
+       "w": 480,
+       "h": 118
+      }
+     ]
+    },
+    {
+     "code": "5.22",
+     "name": "Aholi punktining boshlanishi (oq fon)",
+     "text": "Aholi punktlaridagi harakat tartibi, jumladan tezlik cheklovi shu yerdan boshlanadi.",
+     "images": [
+      {
+       "code": "5.22",
+       "file": "5.22.webp",
+       "w": 480,
+       "h": 142
+      }
+     ]
+    },
+    {
+     "code": "5.23",
+     "name": "Aholi punktining oxiri (oq fon)",
+     "text": "Aholi punktlaridagi harakat tartibi tugadi.",
+     "images": [
+      {
+       "code": "5.23",
+       "file": "5.23.webp",
+       "w": 480,
+       "h": 142
+      }
+     ]
+    },
+    {
+     "code": "5.24",
+     "name": "Aholi punktining boshlanishi (koʻk fon)",
+     "text": "Aholi punktining nomini bildiradi, lekin bu yoʻlda aholi punktlaridagi harakat tartibi amal qilmaydi.",
+     "images": [
+      {
+       "code": "5.24",
+       "file": "5.24.webp",
+       "w": 480,
+       "h": 99
+      }
+     ]
+    },
+    {
+     "code": "5.25",
+     "name": "Aholi punktining oxiri (koʻk fon)",
+     "text": "5.24 belgisi bilan koʻrsatilgan aholi punkti tugadi.",
+     "images": [
+      {
+       "code": "5.25",
+       "file": "5.25.webp",
+       "w": 480,
+       "h": 99
+      }
+     ]
+    },
+    {
+     "code": "5.26",
+     "name": "Manzil nomi",
+     "text": "Koʻcha, daryo, koʻl, dovon kabi joyning nomi.",
+     "images": [
+      {
+       "code": "5.26",
+       "file": "5.26.webp",
+       "w": 480,
+       "h": 90
+      },
+      {
+       "code": "5.26",
+       "file": "5.26-2.webp",
+       "w": 480,
+       "h": 107
+      }
+     ]
+    },
+    {
+     "code": "5.27",
+     "name": "Masofalar koʻrsatkichi",
+     "text": "Yoʻnalishdagi aholi punktlarigacha qolgan masofa (km).",
+     "images": [
+      {
+       "code": "5.27",
+       "file": "5.27.webp",
+       "w": 480,
+       "h": 204
+      }
+     ]
+    },
+    {
+     "code": "5.28",
+     "name": "Kilometr belgisi",
+     "text": "Yoʻlning boshi yoki oxirigacha boʻlgan masofa (km).",
+     "images": [
+      {
+       "code": "5.28",
+       "file": "5.28.webp",
+       "w": 480,
+       "h": 321
+      }
+     ]
+    },
+    {
+     "code": "5.29.1, 5.29.2",
+     "name": "Yoʻl raqami",
+     "text": "5.29.1 — yoʻlning raqami, 5.29.2 — raqami va yoʻnalishi.",
+     "images": [
+      {
+       "code": "5.29.1",
+       "file": "5.29.1.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.29.1",
+       "file": "5.29.1-2.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "5.29.2",
+       "file": "5.29.2.webp",
+       "w": 480,
+       "h": 160
+      },
+      {
+       "code": "5.29.2",
+       "file": "5.29.2-2.webp",
+       "w": 480,
+       "h": 160
+      },
+      {
+       "code": "5.29.2",
+       "file": "5.29.2-3.webp",
+       "w": 480,
+       "h": 160
+      }
+     ]
+    },
+    {
+     "code": "5.30.1–5.30.3",
+     "name": "Yuk avtomobillari uchun yoʻnalish",
+     "text": "Biror tomonga yurish taqiqlangan boʻlsa, yuk avtomobili va traktorlarga tavsiya etilgan yoʻlni koʻrsatadi.",
+     "images": [
+      {
+       "code": "5.30.1",
+       "file": "5.30.1.webp",
+       "w": 480,
+       "h": 160
+      },
+      {
+       "code": "5.30.2",
+       "file": "5.30.2.webp",
+       "w": 480,
+       "h": 160
+      },
+      {
+       "code": "5.30.3",
+       "file": "5.30.3.webp",
+       "w": 480,
+       "h": 160
+      }
+     ]
+    },
+    {
+     "code": "5.31",
+     "name": "Aylanib oʻtish tasviri",
+     "text": "Vaqtincha yopilgan yoʻl qismini aylanib oʻtish chizmasi.",
+     "images": [
+      {
+       "code": "5.31",
+       "file": "5.31.webp",
+       "w": 384,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.32.1–5.32.3",
+     "name": "Chetlab oʻtish yoʻnalishi",
+     "text": "Vaqtincha yopilgan joyni qaysi tomondan chetlab oʻtishni koʻrsatadi.",
+     "images": [
+      {
+       "code": "5.32.1",
+       "file": "5.32.1.webp",
+       "w": 480,
+       "h": 160
+      },
+      {
+       "code": "5.32.2",
+       "file": "5.32.2.webp",
+       "w": 480,
+       "h": 160
+      },
+      {
+       "code": "5.32.3",
+       "file": "5.32.3.webp",
+       "w": 480,
+       "h": 160
+      }
+     ]
+    },
+    {
+     "code": "5.33",
+     "name": "Toʻxtash chizigʻi",
+     "text": "Svetofor yoki tartibga soluvchi taqiqlaganda transport toʻxtaydigan joy.",
+     "images": [
+      {
+       "code": "5.33",
+       "file": "5.33.webp",
+       "w": 480,
+       "h": 160
+      }
+     ]
+    },
+    {
+     "code": "5.34.1, 5.34.2",
+     "name": "Boshqa qatnov qismiga oʻtish koʻrsatkichi",
+     "text": "Ajratuvchi boʻlakli yoʻlda yopiq joyni aylanib oʻtish yoki oʻng qatnov qismiga qaytish yoʻnalishi.",
+     "images": [
+      {
+       "code": "5.34.1",
+       "file": "5.34.1.webp",
+       "w": 360,
+       "h": 480
+      },
+      {
+       "code": "5.34.2",
+       "file": "5.34.2.webp",
+       "w": 360,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.35",
+     "name": "Reversiv harakatlanish",
+     "text": "Shu yerdan ayrim tasmalarda harakat yoʻnalishi qarama-qarshi tomonga oʻzgarishi mumkin.",
+     "images": [
+      {
+       "code": "5.35",
+       "file": "5.35.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.36",
+     "name": "Reversiv harakatlanishning oxiri",
+     "text": "Yoʻnalishi oʻzgaradigan tasmalar tugadi.",
+     "images": [
+      {
+       "code": "5.36",
+       "file": "5.36.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.37",
+     "name": "Reversiv harakatlanish yoʻliga chiqish",
+     "text": "Kesib oʻtiladigan yoʻlda yoʻnalishi oʻzgaradigan tasmalar bor.",
+     "images": [
+      {
+       "code": "5.37",
+       "file": "5.37.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.38",
+     "name": "Turar joy dahasi",
+     "text": "Turar joy dahasidagi harakat tartibi boshlanadi: tezlik soatiga 20 km dan oshmaydi.",
+     "images": [
+      {
+       "code": "5.38",
+       "file": "5.38.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.39",
+     "name": "Turar joy dahasining oxiri",
+     "text": "Turar joy dahasidagi tartib tugadi.",
+     "images": [
+      {
+       "code": "5.39",
+       "file": "5.39.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.40",
+     "name": "Falokatli holatlar uchun kirish yoʻli",
+     "text": "Falokatli holatda foydalaniladigan maxsus yoʻl.",
+     "images": [
+      {
+       "code": "5.40",
+       "file": "5.40.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.41",
+     "name": "Foto va video qayd etish",
+     "text": "Qoidalarga rioya qilish statsionar qurilmalar bilan nazorat qilinadi.",
+     "images": [
+      {
+       "code": "5.41",
+       "file": "5.41.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.42",
+     "name": "Qizil chiroqda oʻngga harakatlanish",
+     "text": "Svetoforning qizil chirogʻi yonida tursa, qizilda ham oʻngga burilish mumkin. Piyodalar va boshqa transportga yoʻl berish shart.",
+     "images": [
+      {
+       "code": "5.42",
+       "file": "5.42.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.43",
+     "name": "Radar",
+     "text": "Tezlik radar bilan nazorat qilinadi. Statsionar radardan kamida 250, koʻpi bilan 500 metr oldin qoʻyiladi.",
+     "images": [
+      {
+       "code": "5.43",
+       "file": "5.43.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.44, 5.45",
+     "name": "Velosiped va individual vositalar uchun tasma",
+     "text": "5.44 — velosipedchilar va individual harakatlanish vositalari tasmasi, 5.45 — uning oxiri.",
+     "images": [
+      {
+       "code": "5.44",
+       "file": "5.44.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.45",
+       "file": "5.45.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.46",
+     "name": "Maktab",
+     "text": "Maktab yoki bogʻcha oldida qoʻyiladi.",
+     "images": [
+      {
+       "code": "5.46",
+       "file": "5.46.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.47",
+     "name": "Turizm obyektlari yoʻnalish koʻrsatkichi",
+     "text": "Turizm obyektiga qaysi tomonga yurishni, baʼzan masofani (km) koʻrsatadi.",
+     "images": [
+      {
+       "code": "5.47",
+       "file": "5.47.webp",
+       "w": 480,
+       "h": 115
+      }
+     ]
+    },
+    {
+     "code": "5.47.1, 5.47.2",
+     "name": "Turizm obyektlari va axborot markazi",
+     "text": "5.47.1 — turizm obyekti, 5.47.2 — turizm axborot markazi.",
+     "images": [
+      {
+       "code": "5.47.1",
+       "file": "5.47.1.webp",
+       "w": 480,
+       "h": 480
+      },
+      {
+       "code": "5.47.2",
+       "file": "5.47.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "5.48",
+     "name": "Baland piyodalar oʻtish joyi",
+     "text": "Notekislik ustiga qurilgan piyodalar oʻtish joyi. 5.16.1 va 5.16.2 belgilari bilan birga qoʻyiladi.",
+     "images": [
+      {
+       "code": "5.48",
+       "file": "5.48.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "servis",
+   "name": "Servis belgilari",
+   "short": "Servis",
+   "summary": "Yoʻldagi xizmat joylari qayerdaligini bildiradi.",
+   "signs": [
+    {
+     "code": "6.1",
+     "name": "Tibbiy yordam koʻrsatish joyi",
+     "text": "Birinchi tibbiy yordam olish mumkin.",
+     "images": [
+      {
+       "code": "6.1",
+       "file": "6.1.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.2",
+     "name": "Shifoxona",
+     "text": "Yaqinda shifoxona bor.",
+     "images": [
+      {
+       "code": "6.2",
+       "file": "6.2.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.3.1, 6.3.2",
+     "name": "Yonilgʻi quyish shoxobchasi",
+     "text": "6.3.1 — oddiy, 6.3.2 — koʻp tarmoqli (bir necha turdagi yonilgʻi) shoxobcha.",
+     "images": [
+      {
+       "code": "6.3.1",
+       "file": "6.3.1.webp",
+       "w": 320,
+       "h": 480
+      },
+      {
+       "code": "6.3.2",
+       "file": "6.3.2.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.3.3",
+     "name": "Elektromobillarni quvvatlash shoxobchasi",
+     "text": "Elektromobilni quvvatlash joyi.",
+     "images": [
+      {
+       "code": "6.3.3",
+       "file": "6.3.3.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.4",
+     "name": "Texnik xizmat koʻrsatish joyi",
+     "text": "Avtomobilga texnik xizmat koʻrsatiladi.",
+     "images": [
+      {
+       "code": "6.4",
+       "file": "6.4.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.5",
+     "name": "Avtomobillarni yuvish joyi",
+     "text": "Avtomobil yuvish shoxobchasi.",
+     "images": [
+      {
+       "code": "6.5",
+       "file": "6.5.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.6",
+     "name": "Telefon",
+     "text": "Telefon bor joy.",
+     "images": [
+      {
+       "code": "6.6",
+       "file": "6.6.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.7",
+     "name": "Oshxona",
+     "text": "Ovqatlanish joyi.",
+     "images": [
+      {
+       "code": "6.7",
+       "file": "6.7.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.8",
+     "name": "Ichimlik suvi",
+     "text": "Ichimlik suvi bor.",
+     "images": [
+      {
+       "code": "6.8",
+       "file": "6.8.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.9",
+     "name": "Mehmonxona yoki motel",
+     "text": "Tunash joyi.",
+     "images": [
+      {
+       "code": "6.9",
+       "file": "6.9.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.10",
+     "name": "Kemping",
+     "text": "Chodir tikib dam olish joyi.",
+     "images": [
+      {
+       "code": "6.10",
+       "file": "6.10.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.11",
+     "name": "Dam olish joyi",
+     "text": "Yoʻlda toʻxtab dam olish joyi.",
+     "images": [
+      {
+       "code": "6.11",
+       "file": "6.11.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.12",
+     "name": "YPX maskani",
+     "text": "Yoʻl-patrul xizmati maskani.",
+     "images": [
+      {
+       "code": "6.12",
+       "file": "6.12.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.13",
+     "name": "Avtotashuvchilarning nazorat punkti",
+     "text": "Xalqaro avtomobil tashuvlari nazorat qilinadigan joy.",
+     "images": [
+      {
+       "code": "6.13",
+       "file": "6.13.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.14",
+     "name": "Hojatxona",
+     "text": "Hojatxona bor.",
+     "images": [
+      {
+       "code": "6.14",
+       "file": "6.14.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.15",
+     "name": "Chiqindi yigʻish joyi",
+     "text": "Chiqindi tashlash joyi.",
+     "images": [
+      {
+       "code": "6.15",
+       "file": "6.15.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.16",
+     "name": "Choʻmilish havzasi",
+     "text": "Choʻmilish joyi.",
+     "images": [
+      {
+       "code": "6.16",
+       "file": "6.16.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.17",
+     "name": "Ichki ishlar boʻlimi",
+     "text": "Yaqinda ichki ishlar boʻlimi bor.",
+     "images": [
+      {
+       "code": "6.17",
+       "file": "6.17.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.18",
+     "name": "Radio aloqasi",
+     "text": "Koʻrsatilgan toʻlqinda radio eshitish mumkin.",
+     "images": [
+      {
+       "code": "6.18",
+       "file": "6.18.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.19",
+     "name": "Jomeʼ masjidi",
+     "text": "Yaqinda masjid bor.",
+     "images": [
+      {
+       "code": "6.19",
+       "file": "6.19.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.20",
+     "name": "Cherkov",
+     "text": "Yaqinda cherkov bor.",
+     "images": [
+      {
+       "code": "6.20",
+       "file": "6.20.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.21",
+     "name": "Ibodatxona",
+     "text": "Yaqinda ibodatxona bor.",
+     "images": [
+      {
+       "code": "6.21",
+       "file": "6.21.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.22",
+     "name": "Temir yoʻl vokzali",
+     "text": "Yaqinda temir yoʻl vokzali bor.",
+     "images": [
+      {
+       "code": "6.22",
+       "file": "6.22.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.23",
+     "name": "Aeroport",
+     "text": "Yaqinda aeroport bor.",
+     "images": [
+      {
+       "code": "6.23",
+       "file": "6.23.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.24",
+     "name": "Bozor",
+     "text": "Yaqinda bozor bor.",
+     "images": [
+      {
+       "code": "6.24",
+       "file": "6.24.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.25",
+     "name": "Turistik axborot markazi",
+     "text": "Sayyohlarga maʼlumot beriladigan joy.",
+     "images": [
+      {
+       "code": "6.25",
+       "file": "6.25.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.26",
+     "name": "Qoʻriqxona",
+     "text": "Yaqinda qoʻriqxona bor.",
+     "images": [
+      {
+       "code": "6.26",
+       "file": "6.26.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.27",
+     "name": "Manzarali joy",
+     "text": "Chiroyli manzarali joy.",
+     "images": [
+      {
+       "code": "6.27",
+       "file": "6.27.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "6.28",
+     "name": "Meʼmorchilik yodgorligi",
+     "text": "Yaqinda meʼmorchilik yodgorligi bor.",
+     "images": [
+      {
+       "code": "6.28",
+       "file": "6.28.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "qoshimcha",
+   "name": "Qoʻshimcha axborot belgilari",
+   "short": "Qoʻshimcha",
+   "summary": "Asosiy belgi ostiga qoʻyiladi va uning taʼsirini aniqlashtiradi yoki cheklaydi. Yakka oʻzi qoʻllanmaydi.",
+   "signs": [
+    {
+     "code": "7.1.1",
+     "name": "Obyektgacha masofa",
+     "text": "Xavfli joygacha yoki cheklov boshlanadigan joygacha qolgan masofa.",
+     "images": [
+      {
+       "code": "7.1.1",
+       "file": "7.1.1.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.1.2",
+     "name": "STOP belgisigacha masofa",
+     "text": "Aholi punktidan tashqarida 2.4 belgisi ostiga qoʻyiladi: chorrahada 2.5 belgisi bor va ungacha shuncha masofa qoldi.",
+     "images": [
+      {
+       "code": "7.1.2",
+       "file": "7.1.2.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "7.1.3, 7.1.4",
+     "name": "Chetdagi obyektgacha masofa",
+     "text": "Yoʻldan chetdagi manzilgacha masofa. 7.1.3 — oʻngda, 7.1.4 — chapda.",
+     "images": [
+      {
+       "code": "7.1.3",
+       "file": "7.1.3.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.1.4",
+       "file": "7.1.4.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.2.1",
+     "name": "Taʼsir oraligʻi",
+     "text": "Xavfli joyning uzunligi yoki taqiqlovchi belgi amal qiladigan masofa.",
+     "images": [
+      {
+       "code": "7.2.1",
+       "file": "7.2.1.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.2.2–7.2.4",
+     "name": "3.27–3.30 belgilarining taʼsir oraligʻi",
+     "text": "7.2.2 — taqiq shuncha masofada amal qiladi, 7.2.3 — taqiq shu yerda tugaydi, 7.2.4 — siz hali taqiq oraligʻidasiz.",
+     "images": [
+      {
+       "code": "7.2.2",
+       "file": "7.2.2.webp",
+       "w": 240,
+       "h": 480
+      },
+      {
+       "code": "7.2.3",
+       "file": "7.2.3.webp",
+       "w": 240,
+       "h": 480
+      },
+      {
+       "code": "7.2.4",
+       "file": "7.2.4.webp",
+       "w": 240,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "7.2.5, 7.2.6",
+     "name": "Taʼsir oraligʻi: oʻngga va chapga",
+     "text": "Maydon yoki bino oldida toʻxtash taqiqi qaysi tomonga va qancha masofaga amal qilishini koʻrsatadi.",
+     "images": [
+      {
+       "code": "7.2.5",
+       "file": "7.2.5.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.2.6",
+       "file": "7.2.6.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.3.1–7.3.3",
+     "name": "Taʼsir yoʻnalishlari",
+     "text": "Chorraha oldidagi belgi qaysi tomonga taalluqli ekanini koʻrsatadi.",
+     "images": [
+      {
+       "code": "7.3.1",
+       "file": "7.3.1.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.3.2",
+       "file": "7.3.2.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.3.3",
+       "file": "7.3.3.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.4.1–7.4.10",
+     "name": "Transport vositasining turi",
+     "text": "Asosiy belgi faqat shu turdagi transportga taalluqli. 7.4.1 — toʻliq vazni 3,5 tonnadan ortiq yuk avtomobillari, 7.4.3 — yengil avtomobillar, 7.4.9 — elektromobillar, 7.4.10 — yoʻnalishsiz taksilar.",
+     "images": [
+      {
+       "code": "7.4.1",
+       "file": "7.4.1.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.4.2",
+       "file": "7.4.2.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.4.3",
+       "file": "7.4.3.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.4.4",
+       "file": "7.4.4.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.4.5",
+       "file": "7.4.5.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.4.6",
+       "file": "7.4.6.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.4.7",
+       "file": "7.4.7.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.4.8",
+       "file": "7.4.8.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.4.9",
+       "file": "7.4.9.webp",
+       "w": 480,
+       "h": 286
+      },
+      {
+       "code": "7.4.10",
+       "file": "7.4.10.webp",
+       "w": 480,
+       "h": 286
+      }
+     ]
+    },
+    {
+     "code": "7.5.1–7.5.3",
+     "name": "Amal qilish kunlari",
+     "text": "7.5.1 — shanba, yakshanba va bayramlar, 7.5.2 — ish kunlari, 7.5.3 — yozilgan hafta kunlari.",
+     "images": [
+      {
+       "code": "7.5.1",
+       "file": "7.5.1.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.5.2",
+       "file": "7.5.2.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.5.3",
+       "file": "7.5.3.webp",
+       "w": 480,
+       "h": 247
+      }
+     ]
+    },
+    {
+     "code": "7.5.4–7.5.7",
+     "name": "Amal qilish vaqti",
+     "text": "Belgi qaysi soatlarda amal qilishini koʻrsatadi, 7.5.5–7.5.7 da kunlari ham bor.",
+     "images": [
+      {
+       "code": "7.5.4",
+       "file": "7.5.4.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.5.5",
+       "file": "7.5.5.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.5.6",
+       "file": "7.5.6.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.5.7",
+       "file": "7.5.7.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.6.1–7.6.9",
+     "name": "Toʻxtab turish joyiga qoʻyish usuli",
+     "text": "7.6.1 — barcha transport qatnov qismida, trotuar yoniga qoʻyiladi. 7.6.2–7.6.9 — yengil avtomobil va mototransport rasmda koʻrsatilgandek qoʻyiladi.",
+     "images": [
+      {
+       "code": "7.6.1",
+       "file": "7.6.1.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.6.2",
+       "file": "7.6.2.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.6.3",
+       "file": "7.6.3.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.6.4",
+       "file": "7.6.4.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.6.5",
+       "file": "7.6.5.webp",
+       "w": 480,
+       "h": 240
+      },
+      {
+       "code": "7.6.6",
+       "file": "7.6.6.webp",
+       "w": 480,
+       "h": 286
+      },
+      {
+       "code": "7.6.7",
+       "file": "7.6.7.webp",
+       "w": 480,
+       "h": 286
+      },
+      {
+       "code": "7.6.8",
+       "file": "7.6.8.webp",
+       "w": 480,
+       "h": 286
+      },
+      {
+       "code": "7.6.9",
+       "file": "7.6.9.webp",
+       "w": 480,
+       "h": 286
+      }
+     ]
+    },
+    {
+     "code": "7.7",
+     "name": "Dvigatelni ishlatmasdan toʻxtab turish joyi",
+     "text": "5.15 belgili joyda dvigatelni oʻchirib turish kerak.",
+     "images": [
+      {
+       "code": "7.7",
+       "file": "7.7.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.8",
+     "name": "Pulli xizmat koʻrsatish joyi",
+     "text": "Xizmat haq evaziga.",
+     "images": [
+      {
+       "code": "7.8",
+       "file": "7.8.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.9",
+     "name": "Toʻxtab turish muddati cheklangan",
+     "text": "5.15 belgili joyda eng koʻpi bilan shuncha vaqt turish mumkin.",
+     "images": [
+      {
+       "code": "7.9",
+       "file": "7.9.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.10",
+     "name": "Avtomobillarni koʻrikdan oʻtkazish joyi",
+     "text": "5.15 yoki 6.11 belgili maydonda estakada yoki koʻrik chuquri bor.",
+     "images": [
+      {
+       "code": "7.10",
+       "file": "7.10.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.11",
+     "name": "Ruxsat etilgan toʻla vazni cheklangan",
+     "text": "Asosiy belgi toʻla vazni koʻrsatilganidan ogʻir transportga taalluqli.",
+     "images": [
+      {
+       "code": "7.11",
+       "file": "7.11.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.12",
+     "name": "Xavfli yoʻl yoqasi",
+     "text": "Yoʻl ishlari tufayli yoʻl yoqasiga chiqish xavfli. 1.23 belgisi bilan qoʻllanadi.",
+     "images": [
+      {
+       "code": "7.12",
+       "file": "7.12.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.13",
+     "name": "Asosiy yoʻlning yoʻnalishi",
+     "text": "Chorrahada asosiy yoʻl qayerga burilishini koʻrsatadi: yoʻgʻon chiziq — asosiy yoʻl.",
+     "images": [
+      {
+       "code": "7.13",
+       "file": "7.13.webp",
+       "w": 480,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "7.14",
+     "name": "Harakatlanish tasmasi",
+     "text": "Belgi yoki svetofor qaysi tasmaga taalluqli ekanini koʻrsatadi.",
+     "images": [
+      {
+       "code": "7.14",
+       "file": "7.14.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.15",
+     "name": "Koʻzi ojiz piyodalar",
+     "text": "Piyodalar oʻtish joyidan koʻzi ojiz kishilar ham foydalanadi.",
+     "images": [
+      {
+       "code": "7.15",
+       "file": "7.15.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.16",
+     "name": "Nam qoplama",
+     "text": "Belgi faqat yoʻl nam boʻlganda amal qiladi.",
+     "images": [
+      {
+       "code": "7.16",
+       "file": "7.16.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.17",
+     "name": "Nogironlar",
+     "text": "5.15 belgisi bilan: joy “Nogiron” taniqlik belgisi bor transport uchun ajratilgan.",
+     "images": [
+      {
+       "code": "7.17",
+       "file": "7.17.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.18",
+     "name": "Nogironlar mustasno",
+     "text": "Asosiy belgi “Nogiron” taniqlik belgisi bor transportga taalluqli emas.",
+     "images": [
+      {
+       "code": "7.18",
+       "file": "7.18.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.19",
+     "name": "Foto va video qayd etish",
+     "text": "Harakat avtomatik foto va video vositalari bilan qayd etiladi.",
+     "images": [
+      {
+       "code": "7.19",
+       "file": "7.19.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.20",
+     "name": "Xavfli yuk toifasi",
+     "text": "Xavfli yukning toifa raqamini koʻrsatadi.",
+     "images": [
+      {
+       "code": "7.20",
+       "file": "7.20.webp",
+       "w": 480,
+       "h": 240
+      }
+     ]
+    },
+    {
+     "code": "7.21",
+     "name": "Evakuator ishlamoqda",
+     "text": "3.27–3.30 belgilari oraligʻida toʻxtagan transport evakuator bilan olib ketiladi.",
+     "images": [
+      {
+       "code": "7.21",
+       "file": "7.21.webp",
+       "w": 480,
+       "h": 286
+      }
+     ]
+    },
+    {
+     "code": "7.22.1–7.22.3",
+     "name": "Toʻsiq",
+     "text": "Toʻsiqni uzoqdan koʻrinadigan qiladi. 4.2.1–4.2.3 belgilari bilan birga qoʻyiladi.",
+     "images": [
+      {
+       "code": "7.22.1",
+       "file": "7.22.1.webp",
+       "w": 307,
+       "h": 480
+      },
+      {
+       "code": "7.22.2",
+       "file": "7.22.2.webp",
+       "w": 307,
+       "h": 480
+      },
+      {
+       "code": "7.22.3",
+       "file": "7.22.3.webp",
+       "w": 307,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "7.23",
+     "name": "Navbat bilan oʻtish",
+     "text": "Yoʻl toraygan joyda ikki tasmadagi transport navbatma-navbat oʻtadi.",
+     "images": [
+      {
+       "code": "7.23",
+       "file": "7.23.webp",
+       "w": 320,
+       "h": 480
+      },
+      {
+       "code": "7.23",
+       "file": "7.23-2.webp",
+       "w": 320,
+       "h": 480
+      },
+      {
+       "code": "7.23",
+       "file": "7.23-3.webp",
+       "w": 320,
+       "h": 480
+      }
+     ]
+    },
+    {
+     "code": "7.24",
+     "name": "Transport vositasining davlat raqami",
+     "text": "Asosiy belgi davlat raqami koʻrsatilgan transportga bogʻliqligini bildiradi.",
+     "images": [
+      {
+       "code": "7.24",
+       "file": "7.24.webp",
+       "w": 480,
+       "h": 213
+      }
+     ]
+    },
+    {
+     "code": "7.25",
+     "name": "Faqat xizmat avtomobillari",
+     "text": "Asosiy belgi xizmat avtomobillariga taalluqli.",
+     "images": [
+      {
+       "code": "7.25",
+       "file": "7.25.webp",
+       "w": 480,
+       "h": 213
+      }
+     ]
+    },
+    {
+     "code": "7.26",
+     "name": "Sunʼiy notekislik",
+     "text": "Asosiy belgi sunʼiy notekislik bor joyga tegishli.",
+     "images": [
+      {
+       "code": "7.26",
+       "file": "7.26.webp",
+       "w": 480,
+       "h": 247
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "credits": [
+  {
+   "code": "1.1",
+   "title": "RU road sign 1.1.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.1.svg"
+  },
+  {
+   "code": "1.2",
+   "title": "RU road sign 1.2.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.2.svg"
+  },
+  {
+   "code": "1.3.1",
+   "title": "RU road sign 1.3.1.svg",
+   "author": "Meddoc13",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.3.1.svg"
+  },
+  {
+   "code": "1.3.2",
+   "title": "RU road sign 1.3.2.svg",
+   "author": "Meddoc13",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.3.2.svg"
+  },
+  {
+   "code": "1.4.1",
+   "title": "RU road sign 1.4.1.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.4.1.svg"
+  },
+  {
+   "code": "1.4.2",
+   "title": "RU road sign 1.4.2.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.4.2.svg"
+  },
+  {
+   "code": "1.4.3",
+   "title": "RU road sign 1.4.3.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.4.3.svg"
+  },
+  {
+   "code": "1.4.4",
+   "title": "RU road sign 1.4.4.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.4.4.svg"
+  },
+  {
+   "code": "1.4.5",
+   "title": "RU road sign 1.4.5.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.4.5.svg"
+  },
+  {
+   "code": "1.4.6",
+   "title": "RU road sign 1.4.6.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.4.6.svg"
+  },
+  {
+   "code": "1.5",
+   "title": "RU road sign 1.5.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.5.svg"
+  },
+  {
+   "code": "1.6",
+   "title": "RU road sign 1.6.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.6.svg"
+  },
+  {
+   "code": "1.7",
+   "title": "RU road sign 1.7.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.7.svg"
+  },
+  {
+   "code": "1.8",
+   "title": "RU road sign 1.8.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.8.svg"
+  },
+  {
+   "code": "1.9",
+   "title": "RU road sign 1.9.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.9.svg"
+  },
+  {
+   "code": "1.10",
+   "title": "RU road sign 1.10.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.10.svg"
+  },
+  {
+   "code": "1.11.1",
+   "title": "RU road sign 1.11.1.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.11.1.svg"
+  },
+  {
+   "code": "1.11.2",
+   "title": "RU road sign 1.11.2.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.11.2.svg"
+  },
+  {
+   "code": "1.12.1",
+   "title": "RU road sign 1.12.1.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.12.1.svg"
+  },
+  {
+   "code": "1.12.2",
+   "title": "RU road sign 1.12.2.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.12.2.svg"
+  },
+  {
+   "code": "1.13",
+   "title": "RU road sign 1.13.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.13.svg"
+  },
+  {
+   "code": "1.14",
+   "title": "RU road sign 1.14.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.14.svg"
+  },
+  {
+   "code": "1.15",
+   "title": "RU road sign 1.15.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.15.svg"
+  },
+  {
+   "code": "1.16",
+   "title": "RU road sign 1.16.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.16.svg"
+  },
+  {
+   "code": "1.17",
+   "title": "RU road sign 1.18.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.18.svg"
+  },
+  {
+   "code": "1.18.1",
+   "title": "RU road sign 1.20.1.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.20.1.svg"
+  },
+  {
+   "code": "1.18.2",
+   "title": "RU road sign 1.20.2.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.20.2.svg"
+  },
+  {
+   "code": "1.18.3",
+   "title": "RU road sign 1.20.3.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.20.3.svg"
+  },
+  {
+   "code": "1.19",
+   "title": "RU road sign 1.21.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.21.svg"
+  },
+  {
+   "code": "1.20",
+   "title": "RU road sign 1.22.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.22.svg"
+  },
+  {
+   "code": "1.21",
+   "title": "RU road sign 1.23.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.23.svg"
+  },
+  {
+   "code": "1.22",
+   "title": "RU road sign 1.24.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.24.svg"
+  },
+  {
+   "code": "1.23",
+   "title": "SU road sign 1.23.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_1.23.svg"
+  },
+  {
+   "code": "1.24",
+   "title": "RU road sign 1.26.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.26.svg"
+  },
+  {
+   "code": "1.25.1",
+   "title": "RU road sign 1.27.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.27.svg"
+  },
+  {
+   "code": "1.25.2",
+   "title": "UZ road sign 1.25.2.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_1.25.2.svg"
+  },
+  {
+   "code": "1.25.3",
+   "title": "UZ road sign 1.25.3.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_1.25.3.svg"
+  },
+  {
+   "code": "1.26",
+   "title": "RU road sign 1.28.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.28.svg"
+  },
+  {
+   "code": "1.27",
+   "title": "RU road sign 1.29.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.29.svg"
+  },
+  {
+   "code": "1.28",
+   "title": "RU road sign 1.30.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.30.svg"
+  },
+  {
+   "code": "1.29",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "1.30",
+   "title": "RU road sign 1.33.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.33.svg"
+  },
+  {
+   "code": "1.31",
+   "title": "RU road sign 1.17.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.17.svg"
+  },
+  {
+   "code": "1.31.1",
+   "title": "RU road sign 1.34.1 A.svg",
+   "author": "Papa November",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.34.1_A.svg"
+  },
+  {
+   "code": "1.31.2",
+   "title": "RU road sign 1.34.2 A.svg",
+   "author": "Aleksej Tikhin",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.34.2_A.svg"
+  },
+  {
+   "code": "1.31.3",
+   "title": "RU road sign 1.34.3 A.svg",
+   "author": "Aleksej Tikhin",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_1.34.3_A.svg"
+  },
+  {
+   "code": "1.32",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "1.33",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "1.34",
+   "title": "UZ road sign 1.34.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_1.34.svg"
+  },
+  {
+   "code": "1.35",
+   "title": "UZ road sign 1.35.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_1.35.svg"
+  },
+  {
+   "code": "2.1",
+   "title": "RU road sign 2.1.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.1.svg"
+  },
+  {
+   "code": "2.2",
+   "title": "RU road sign 2.2.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.2.svg"
+  },
+  {
+   "code": "2.3.1",
+   "title": "RU road sign 2.3.1.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.3.1.svg"
+  },
+  {
+   "code": "2.3.2",
+   "title": "RU road sign 2.3.2.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.3.2.svg"
+  },
+  {
+   "code": "2.3.2",
+   "title": "RU road sign 2.3.4.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.3.4.svg"
+  },
+  {
+   "code": "2.3.2",
+   "title": "RU road sign 2.3.6.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.3.6.svg"
+  },
+  {
+   "code": "2.3.3",
+   "title": "RU road sign 2.3.3.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.3.3.svg"
+  },
+  {
+   "code": "2.3.3",
+   "title": "RU road sign 2.3.5.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.3.5.svg"
+  },
+  {
+   "code": "2.3.3",
+   "title": "RU road sign 2.3.7.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.3.7.svg"
+  },
+  {
+   "code": "2.4",
+   "title": "RU road sign 2.4.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.4.svg"
+  },
+  {
+   "code": "2.5",
+   "title": "RU road sign 2.5.svg",
+   "author": "Nikolaev_ec06ffa5, font by Alexander Sapozhnikov",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.5.svg"
+  },
+  {
+   "code": "2.6",
+   "title": "RU road sign 2.6.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.6.svg"
+  },
+  {
+   "code": "2.7",
+   "title": "RU road sign 2.7.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_2.7.svg"
+  },
+  {
+   "code": "3.1",
+   "title": "RU road sign 3.1.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.1.svg"
+  },
+  {
+   "code": "3.2",
+   "title": "RU road sign 3.2.svg",
+   "author": "Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.2.svg"
+  },
+  {
+   "code": "3.3",
+   "title": "RU road sign 3.3.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.3.svg"
+  },
+  {
+   "code": "3.4",
+   "title": "RU road sign 3.4.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.4.svg"
+  },
+  {
+   "code": "3.5",
+   "title": "RU road sign 3.5.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.5.svg"
+  },
+  {
+   "code": "3.5.1",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "3.6",
+   "title": "RU road sign 3.6.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.6.svg"
+  },
+  {
+   "code": "3.7",
+   "title": "SU road sign 3.7.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_3.7.svg"
+  },
+  {
+   "code": "3.8",
+   "title": "RU road sign 3.8.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.8.svg"
+  },
+  {
+   "code": "3.9",
+   "title": "RU road sign 3.9.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.9.svg"
+  },
+  {
+   "code": "3.10",
+   "title": "RU road sign 3.10.svg",
+   "author": "User:Flrn",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.10.svg"
+  },
+  {
+   "code": "3.11",
+   "title": "AZ road sign 3.11.svg",
+   "author": "Gigillo83",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:AZ_road_sign_3.11.svg"
+  },
+  {
+   "code": "3.12",
+   "title": "UZ road sign 3.12.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_3.12.svg"
+  },
+  {
+   "code": "3.13",
+   "title": "AZ road sign 3.13.svg",
+   "author": "Gigillo83",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:AZ_road_sign_3.13.svg"
+  },
+  {
+   "code": "3.14",
+   "title": "AZ road sign 3.14.svg",
+   "author": "Gigillo83",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:AZ_road_sign_3.14.svg"
+  },
+  {
+   "code": "3.15",
+   "title": "AZ road sign 3.15.svg",
+   "author": "Gigillo83",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:AZ_road_sign_3.15.svg"
+  },
+  {
+   "code": "3.16",
+   "title": "UZ road sign 3.16.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_3.16.svg"
+  },
+  {
+   "code": "3.17.1",
+   "title": "UZ road sign 3.17.1 (2022).svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_3.17.1_(2022).svg"
+  },
+  {
+   "code": "3.17.2",
+   "title": "UZ road sign 3.17.2.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_3.17.2.svg"
+  },
+  {
+   "code": "3.17.3",
+   "title": "UZ road sign 3.17.3.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_3.17.3.svg"
+  },
+  {
+   "code": "3.18.1",
+   "title": "RU road sign 3.18.1.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.18.1.svg"
+  },
+  {
+   "code": "3.18.2",
+   "title": "RU road sign 3.18.2.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.18.2.svg"
+  },
+  {
+   "code": "3.19",
+   "title": "RU road sign 3.19.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.19.svg"
+  },
+  {
+   "code": "3.20",
+   "title": "RU road sign 3.20.svg",
+   "author": "3.20.png: User:Юкатан derivative work: Rudloff (talk)",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.20.svg"
+  },
+  {
+   "code": "3.21",
+   "title": "RU road sign 3.21.svg",
+   "author": "3.21.png: User:Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.21.svg"
+  },
+  {
+   "code": "3.22",
+   "title": "RU road sign 3.22.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.22.svg"
+  },
+  {
+   "code": "3.23",
+   "title": "RU road sign 3.23.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.23.svg"
+  },
+  {
+   "code": "3.24",
+   "title": "RU road sign 3.24-50.svg",
+   "author": "User:Flrn",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.24-50.svg"
+  },
+  {
+   "code": "3.25",
+   "title": "RU road sign 3.25.svg",
+   "author": "Nikolaev_ec06ffa5, font by Alexander Sapozhnikov",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.25.svg"
+  },
+  {
+   "code": "3.26",
+   "title": "RU road sign 3.26.svg",
+   "author": "User:Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.26.svg"
+  },
+  {
+   "code": "3.27",
+   "title": "RU road sign 3.27.svg",
+   "author": "3.27.png: User:Юкатан derivative work: Beao",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.27.svg"
+  },
+  {
+   "code": "3.28",
+   "title": "RU road sign 3.28.svg",
+   "author": "3.28.png: User:Юкатан derivative work: Beao",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.28.svg"
+  },
+  {
+   "code": "3.29",
+   "title": "RU road sign 3.29.svg",
+   "author": "3.29.png: User:Юкатан derivative work: Beao",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.29.svg"
+  },
+  {
+   "code": "3.30",
+   "title": "RU road sign 3.30.svg",
+   "author": "3.30.png: User:Юкатан derivative work: Beao",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.30.svg"
+  },
+  {
+   "code": "3.31",
+   "title": "RU road sign 3.31.svg",
+   "author": "Original: Юкатан Vector: Rudloff",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.31.svg"
+  },
+  {
+   "code": "3.32",
+   "title": "RU road sign 3.32.svg",
+   "author": "3.32.png: User:Юкатан derivative work: Beao",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.32.svg"
+  },
+  {
+   "code": "3.33",
+   "title": "RU road sign 3.33.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_3.33.svg"
+  },
+  {
+   "code": "3.34",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "3.35",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "4.1.1",
+   "title": "RU road sign 4.1.1.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.1.1.svg"
+  },
+  {
+   "code": "4.1.2",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "4.1.3",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "4.1.4",
+   "title": "RU road sign 4.1.4.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.1.4.svg"
+  },
+  {
+   "code": "4.1.5",
+   "title": "RU road sign 4.1.5.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.1.5.svg"
+  },
+  {
+   "code": "4.1.6",
+   "title": "RU road sign 4.1.6.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.1.6.svg"
+  },
+  {
+   "code": "4.2.1",
+   "title": "RU road sign 4.2.2.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.2.2.svg"
+  },
+  {
+   "code": "4.2.2",
+   "title": "RU road sign 4.2.1.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.2.1.svg"
+  },
+  {
+   "code": "4.2.3",
+   "title": "RU road sign 4.2.3.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.2.3.svg"
+  },
+  {
+   "code": "4.3",
+   "title": "RU road sign 4.3.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.3.svg"
+  },
+  {
+   "code": "4.4",
+   "title": "SU road sign 4.4.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_4.4.svg"
+  },
+  {
+   "code": "4.5",
+   "title": "RU road sign 4.4.1.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.4.1.svg"
+  },
+  {
+   "code": "4.6",
+   "title": "RU road sign 4.5.1.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.5.1.svg"
+  },
+  {
+   "code": "4.6.1",
+   "title": "RU road sign 4.5.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.5.2.svg"
+  },
+  {
+   "code": "4.6.2",
+   "title": "RU road sign 4.5.3.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.5.3.svg"
+  },
+  {
+   "code": "4.6.3",
+   "title": "RU road sign 4.5.4.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.5.4.svg"
+  },
+  {
+   "code": "4.6.4",
+   "title": "RU road sign 4.5.6.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.5.6.svg"
+  },
+  {
+   "code": "4.6.5",
+   "title": "RU road sign 4.5.5.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.5.5.svg"
+  },
+  {
+   "code": "4.6.6",
+   "title": "RU road sign 4.5.7.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.5.7.svg"
+  },
+  {
+   "code": "4.7",
+   "title": "RU road sign 4.6-50.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.6-50.svg"
+  },
+  {
+   "code": "4.8",
+   "title": "RU road sign 4.7-50.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.7-50.svg"
+  },
+  {
+   "code": "4.9.1",
+   "title": "RU road sign 4.8.1.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.8.1.svg"
+  },
+  {
+   "code": "4.9.2",
+   "title": "RU road sign 4.8.3.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.8.3.svg"
+  },
+  {
+   "code": "4.9.3",
+   "title": "RU road sign 4.8.2.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_4.8.2.svg"
+  },
+  {
+   "code": "5.1",
+   "title": "RU road sign 5.1.svg",
+   "author": "Gauravjuvekar",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.1.svg"
+  },
+  {
+   "code": "5.2",
+   "title": "RU road sign 5.2.svg",
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.2.svg"
+  },
+  {
+   "code": "5.3",
+   "title": "RU road sign 5.3.svg",
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.3.svg"
+  },
+  {
+   "code": "5.4",
+   "title": "RU road sign 5.4.svg",
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.4.svg"
+  },
+  {
+   "code": "5.5",
+   "title": "RU road sign 5.5.svg",
+   "author": "Life of Riley",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.5.svg"
+  },
+  {
+   "code": "5.6",
+   "title": "RU road sign 5.6.svg",
+   "author": "Life of Riley",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.6.svg"
+  },
+  {
+   "code": "5.7.1",
+   "title": "RU road sign 5.7.1.svg",
+   "author": "Gauravjuvekar",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.7.1.svg"
+  },
+  {
+   "code": "5.7.2",
+   "title": "RU road sign 5.7.2.svg",
+   "author": "Gauravjuvekar",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.7.2.svg"
+  },
+  {
+   "code": "5.8.1",
+   "title": "RU road sign 5.15.1.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.1.svg"
+  },
+  {
+   "code": "5.8.2",
+   "title": "RU road sign 5.15.2 A.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.2_A.svg"
+  },
+  {
+   "code": "5.8.2",
+   "title": "RU road sign 5.15.2 B.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.2_B.svg"
+  },
+  {
+   "code": "5.8.2",
+   "title": "RU road sign 5.15.2 C.svg",
+   "author": "Life of Riley",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.2_C.svg"
+  },
+  {
+   "code": "5.8.2",
+   "title": "RU road sign 5.15.2 D.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.2_D.svg"
+  },
+  {
+   "code": "5.8.2",
+   "title": "RU road sign 5.15.2 E.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.2_E.svg"
+  },
+  {
+   "code": "5.8.3",
+   "title": "RU road sign 5.15.3 A.svg",
+   "author": "Nikolaev_ec06ffa5, font by Alexander Sapozhnikov",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.3_A.svg"
+  },
+  {
+   "code": "5.8.3",
+   "title": "RU road sign 5.15.3 B.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.3_B.svg"
+  },
+  {
+   "code": "5.8.4",
+   "title": "RU road sign 5.15.4 A.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.4_A.svg"
+  },
+  {
+   "code": "5.8.5",
+   "title": "RU road sign 5.15.5.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.5.svg"
+  },
+  {
+   "code": "5.8.6",
+   "title": "RU road sign 5.15.6.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.6.svg"
+  },
+  {
+   "code": "5.8.7",
+   "title": "SU road sign 5.8.7 A.svg",
+   "author": "Nikolaev_ec06ffa5, edited by WWBM",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_5.8.7_A.svg"
+  },
+  {
+   "code": "5.8.7",
+   "title": "RU road sign 5.15.7 B.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.7_B.svg"
+  },
+  {
+   "code": "5.8.8",
+   "title": "RU road sign 5.15.7 A.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.15.7_A.svg"
+  },
+  {
+   "code": "5.9",
+   "title": "RU road sign 5.14.1.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.14.1.svg"
+  },
+  {
+   "code": "5.10.1",
+   "title": "RU road sign 5.11.1.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.11.1.svg"
+  },
+  {
+   "code": "5.10.2",
+   "title": "RU road sign 5.13.1.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.13.1.svg"
+  },
+  {
+   "code": "5.10.3",
+   "title": "RU road sign 5.13.1.svg (oʻzgartirilgan)",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.13.1.svg"
+  },
+  {
+   "code": "5.10.4",
+   "title": "RU road sign 5.12.1.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.12.1.svg"
+  },
+  {
+   "code": "5.11.1",
+   "title": "RU road sign 6.3.1.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.3.1.svg"
+  },
+  {
+   "code": "5.11.2",
+   "title": "UZ road sign 5.11.2.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.11.2.svg"
+  },
+  {
+   "code": "5.12",
+   "title": "RU road sign 5.16.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.16.svg"
+  },
+  {
+   "code": "5.13",
+   "title": "RU road sign 5.17.svg",
+   "author": "Popadius",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.17.svg"
+  },
+  {
+   "code": "5.14",
+   "title": "UZ road sign 5.14.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.14.svg"
+  },
+  {
+   "code": "5.15",
+   "title": "RU road sign 6.4 A.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.4_A.svg"
+  },
+  {
+   "code": "5.15.1",
+   "title": "UZ road sign 5.15.1.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.15.1.svg"
+  },
+  {
+   "code": "5.15.2",
+   "title": "UZ road sign 5.15.2.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.15.2.svg"
+  },
+  {
+   "code": "5.15.3",
+   "title": "UZ road sign 5.15.3.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.15.3.svg"
+  },
+  {
+   "code": "5.15.4",
+   "title": "UZ road sign 5.15.4.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.15.4.svg"
+  },
+  {
+   "code": "5.16.1",
+   "title": "RU road sign 5.19.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.19.2.svg"
+  },
+  {
+   "code": "5.16.2",
+   "title": "RU road sign 5.19.1.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.19.1.svg"
+  },
+  {
+   "code": "5.17.1",
+   "title": "SU road sign 5.17.1.svg",
+   "author": "5.17.1_(Road_sign).png 6.6_(Road_sign).png Master Shadow derivative work: KorneySan (talk) derivative work: Pedroca cerebral Talk-Up",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_5.17.1.svg"
+  },
+  {
+   "code": "5.17.2",
+   "title": "RU road sign 6.6.svg",
+   "author": "6.6_(Road_sign).png Master Shadow derivative work: Pedroca cerebral Talk-Up",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.6.svg"
+  },
+  {
+   "code": "5.17.3",
+   "title": "SU road sign 5.17.3.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_5.17.3.svg"
+  },
+  {
+   "code": "5.17.4",
+   "title": "RU road sign 6.7.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.7.svg"
+  },
+  {
+   "code": "5.18",
+   "title": "RU road sign 6.2-50.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.2-50.svg"
+  },
+  {
+   "code": "5.19.1",
+   "title": "RU road sign 6.8.1.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.8.1.svg"
+  },
+  {
+   "code": "5.19.2",
+   "title": "RU road sign 6.8.3.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.8.3.svg"
+  },
+  {
+   "code": "5.19.3",
+   "title": "RU road sign 6.8.2.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.8.2.svg"
+  },
+  {
+   "code": "5.19.4",
+   "title": "UZ road sign 5.19.4.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.19.4.svg"
+  },
+  {
+   "code": "5.20.1",
+   "title": "UZ road sign 5.20.1 A.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.20.1_A.svg"
+  },
+  {
+   "code": "5.20.1",
+   "title": "UZ road sign 5.20.1 B.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.20.1_B.svg"
+  },
+  {
+   "code": "5.20.1",
+   "title": "UZ road sign 5.20.1 C.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.20.1_C.svg"
+  },
+  {
+   "code": "5.20.1",
+   "title": "UZ road sign 5.20.1 D.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.20.1_D.svg"
+  },
+  {
+   "code": "5.20.2",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "5.20.3",
+   "title": "SU road sign 5.20.3.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_5.20.3.svg"
+  },
+  {
+   "code": "5.20.4",
+   "title": "UZ road sign 5.20.4 A.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.20.4_A.svg"
+  },
+  {
+   "code": "5.20.4",
+   "title": "UZ road sign 5.20.4 B.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.20.4_B.svg"
+  },
+  {
+   "code": "5.20.4",
+   "title": "UZ road sign 5.20.4 C.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.20.4_C.svg"
+  },
+  {
+   "code": "5.20.5",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "5.21.1",
+   "title": "UZ road sign 5.21.1 A.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.21.1_A.svg"
+  },
+  {
+   "code": "5.21.1",
+   "title": "UZ road sign 5.21.1 B.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.21.1_B.svg"
+  },
+  {
+   "code": "5.21.2",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "5.22",
+   "title": "UZ road sign 5.22.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.22.svg"
+  },
+  {
+   "code": "5.23",
+   "title": "UZ road sign 5.23.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.23.svg"
+  },
+  {
+   "code": "5.24",
+   "title": "UZ road sign 5.24.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.24.svg"
+  },
+  {
+   "code": "5.25",
+   "title": "UZ road sign 5.25.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.25.svg"
+  },
+  {
+   "code": "5.26",
+   "title": "UZ road sign 5.26 A.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.26_A.svg"
+  },
+  {
+   "code": "5.26",
+   "title": "UZ road sign 5.26 B.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.26_B.svg"
+  },
+  {
+   "code": "5.27",
+   "title": "UZ road sign 5.27.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.27.svg"
+  },
+  {
+   "code": "5.28",
+   "title": "SU road sign 5.28.svg",
+   "author": "WWBM",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_5.28.svg"
+  },
+  {
+   "code": "5.29.1",
+   "title": "SU road sign 5.29.1 A.svg",
+   "author": "WWBM",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_5.29.1_A.svg"
+  },
+  {
+   "code": "5.29.1",
+   "title": "SU road sign 5.29.1 B.svg",
+   "author": "WWBM",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_5.29.1_B.svg"
+  },
+  {
+   "code": "5.29.2",
+   "title": "RU road sign 6.14.2 C.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.14.2_C.svg"
+  },
+  {
+   "code": "5.29.2",
+   "title": "RU road sign 6.14.2 B.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.14.2_B.svg"
+  },
+  {
+   "code": "5.29.2",
+   "title": "RU road sign 6.14.2 A.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.14.2_A.svg"
+  },
+  {
+   "code": "5.30.1",
+   "title": "RU road sign 6.15.1.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.15.1.svg"
+  },
+  {
+   "code": "5.30.2",
+   "title": "RU road sign 6.15.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.15.2.svg"
+  },
+  {
+   "code": "5.30.3",
+   "title": "RU road sign 6.15.3.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.15.3.svg"
+  },
+  {
+   "code": "5.31",
+   "title": "UZ road sign 5.31.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.31.svg"
+  },
+  {
+   "code": "5.32.1",
+   "title": "UZ road sign 5.32.1.svg",
+   "author": "WWBM",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.32.1.svg"
+  },
+  {
+   "code": "5.32.2",
+   "title": "UZ road sign 5.32.3.svg",
+   "author": "WWBM",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.32.3.svg"
+  },
+  {
+   "code": "5.32.3",
+   "title": "UZ road sign 5.32.2.svg",
+   "author": "WWBM",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.32.2.svg"
+  },
+  {
+   "code": "5.33",
+   "title": "BY road sign 5.33.svg",
+   "author": "WWBM",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:BY_road_sign_5.33.svg"
+  },
+  {
+   "code": "5.34.1",
+   "title": "RU road sign 6.19.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.19.2.svg"
+  },
+  {
+   "code": "5.34.2",
+   "title": "RU road sign 6.19.1.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_6.19.1.svg"
+  },
+  {
+   "code": "5.35",
+   "title": "RU road sign 5.8.svg",
+   "author": "Life of Riley",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.8.svg"
+  },
+  {
+   "code": "5.36",
+   "title": "RU road sign 5.9.svg",
+   "author": "Life of Riley",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.9.svg"
+  },
+  {
+   "code": "5.37",
+   "title": "RU road sign 5.10.svg",
+   "author": "Life of Riley",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.10.svg"
+  },
+  {
+   "code": "5.38",
+   "title": "RU road sign 5.21.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.21.svg"
+  },
+  {
+   "code": "5.39",
+   "title": "RU road sign 5.22.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_5.22.svg"
+  },
+  {
+   "code": "5.40",
+   "title": "5.40 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:5.40_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "5.41",
+   "title": "UZ road sign 5.41.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.41.svg"
+  },
+  {
+   "code": "5.42",
+   "title": "UZ road sign 5.42.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.42.svg"
+  },
+  {
+   "code": "5.43",
+   "title": "5.43 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:5.43_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "5.44",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "5.45",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "5.46",
+   "title": "UZ road sign 5.46.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.46.svg"
+  },
+  {
+   "code": "5.47",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "5.47.1",
+   "title": "UZ road sign 5.47.1.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.47.1.svg"
+  },
+  {
+   "code": "5.47.2",
+   "title": "UZ road sign 5.47.2.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_5.47.2.svg"
+  },
+  {
+   "code": "5.48",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "6.1",
+   "title": "RU road sign 7.1.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.1.svg"
+  },
+  {
+   "code": "6.2",
+   "title": "RU road sign 7.2.svg",
+   "author": "Gigillo83",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.2.svg"
+  },
+  {
+   "code": "6.3.1",
+   "title": "RU road sign 7.3.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.3.svg"
+  },
+  {
+   "code": "6.3.2",
+   "title": "BY road sign 6.3.2.svg",
+   "author": "KorneySan",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:BY_road_sign_6.3.2.svg"
+  },
+  {
+   "code": "6.3.3",
+   "title": "6.3.4 Belarus road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:6.3.4_Belarus_road_sign.svg"
+  },
+  {
+   "code": "6.4",
+   "title": "RU road sign 7.4.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.4.svg"
+  },
+  {
+   "code": "6.5",
+   "title": "RU road sign 7.5.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.5.svg"
+  },
+  {
+   "code": "6.6",
+   "title": "RU road sign 7.6.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.6.svg"
+  },
+  {
+   "code": "6.7",
+   "title": "RU road sign 7.7.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.7.svg"
+  },
+  {
+   "code": "6.8",
+   "title": "RU road sign 7.8.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.8.svg"
+  },
+  {
+   "code": "6.9",
+   "title": "RU road sign 7.9.svg",
+   "author": "Юкатан",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.9.svg"
+  },
+  {
+   "code": "6.10",
+   "title": "RU road sign 7.10.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.10.svg"
+  },
+  {
+   "code": "6.11",
+   "title": "RU road sign 7.11.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.11.svg"
+  },
+  {
+   "code": "6.12",
+   "title": "UZ road sign 6.12.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.12.svg"
+  },
+  {
+   "code": "6.13",
+   "title": "6.13 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:6.13_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "6.14",
+   "title": "RU road sign 7.18.svg",
+   "author": "Юкатан",
+   "license": "Public domain",
+   "license_url": "",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.18.svg"
+  },
+  {
+   "code": "6.15",
+   "title": "6.15 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:6.15_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "6.16",
+   "title": "RU road sign 7.17.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_7.17.svg"
+  },
+  {
+   "code": "6.17",
+   "title": "UZ road sign 6.17.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.17.svg"
+  },
+  {
+   "code": "6.18",
+   "title": "UZ road sign 6.18.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.18.svg"
+  },
+  {
+   "code": "6.19",
+   "title": "UZ road sign 6.19.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.19.svg"
+  },
+  {
+   "code": "6.20",
+   "title": "UZ road sign 6.20.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.20.svg"
+  },
+  {
+   "code": "6.21",
+   "title": "UZ road sign 6.21.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.21.svg"
+  },
+  {
+   "code": "6.22",
+   "title": "UZ road sign 6.22.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.22.svg"
+  },
+  {
+   "code": "6.23",
+   "title": "UZ road sign 6.23.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.23.svg"
+  },
+  {
+   "code": "6.24",
+   "title": "UZ road sign 6.24.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.24.svg"
+  },
+  {
+   "code": "6.25",
+   "title": "UZ road sign 6.25.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.25.svg"
+  },
+  {
+   "code": "6.26",
+   "title": "UZ road sign 6.26.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.26.svg"
+  },
+  {
+   "code": "6.27",
+   "title": "UZ road sign 6.27.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.27.svg"
+  },
+  {
+   "code": "6.28",
+   "title": "UZ road sign 6.28.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_6.28.svg"
+  },
+  {
+   "code": "7.1.1",
+   "title": "7.1.1 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.1.1_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.1.2",
+   "title": "7.1.2 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.1.2_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.1.3",
+   "title": "7.1.3 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.1.3_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.1.4",
+   "title": "7.1.4 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.1.4_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.2.1",
+   "title": "7.2.1 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.2.1_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.2.2",
+   "title": "RU road sign 8.2.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.2.2.svg"
+  },
+  {
+   "code": "7.2.3",
+   "title": "RU road sign 8.2.3.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.2.3.svg"
+  },
+  {
+   "code": "7.2.4",
+   "title": "RU road sign 8.2.4.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.2.4.svg"
+  },
+  {
+   "code": "7.2.5",
+   "title": "7.2.5 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.2.5_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.2.6",
+   "title": "7.2.6 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.2.6_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.3.1",
+   "title": "RU road sign 8.3.1.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.3.1.svg"
+  },
+  {
+   "code": "7.3.2",
+   "title": "RU road sign 8.3.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.3.2.svg"
+  },
+  {
+   "code": "7.3.3",
+   "title": "RU road sign 8.3.3.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.3.3.svg"
+  },
+  {
+   "code": "7.4.1",
+   "title": "RU road sign 8.4.1.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.4.1.svg"
+  },
+  {
+   "code": "7.4.2",
+   "title": "SU road sign 7.4.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:SU_road_sign_7.4.2.svg"
+  },
+  {
+   "code": "7.4.3",
+   "title": "RU road sign 8.4.3.2.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.4.3.2.svg"
+  },
+  {
+   "code": "7.4.4",
+   "title": "RU road sign 8.4.4.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.4.4.svg"
+  },
+  {
+   "code": "7.4.5",
+   "title": "RU road sign 8.4.5.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.4.5.svg"
+  },
+  {
+   "code": "7.4.6",
+   "title": "RU road sign 8.4.6.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.4.6.svg"
+  },
+  {
+   "code": "7.4.7",
+   "title": "RU road sign 8.4.7.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.4.7.svg"
+  },
+  {
+   "code": "7.4.8",
+   "title": "RU road sign 8.4.8.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.4.8.svg"
+  },
+  {
+   "code": "7.4.9",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.4.10",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.5.1",
+   "title": "RU road sign 8.5.1.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.5.1.svg"
+  },
+  {
+   "code": "7.5.2",
+   "title": "RU road sign 8.5.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.5.2.svg"
+  },
+  {
+   "code": "7.5.3",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.5.4",
+   "title": "RU road sign 8.5.4.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.5.4.svg"
+  },
+  {
+   "code": "7.5.5",
+   "title": "RU road sign 8.5.5.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.5.5.svg"
+  },
+  {
+   "code": "7.5.6",
+   "title": "RU road sign 8.5.6.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.5.6.svg"
+  },
+  {
+   "code": "7.5.7",
+   "title": "7.5.7 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.5.7_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.6.1",
+   "title": "RU road sign 8.6.1.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.6.1.svg"
+  },
+  {
+   "code": "7.6.2",
+   "title": "RU road sign 8.6.2.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.6.2.svg"
+  },
+  {
+   "code": "7.6.3",
+   "title": "RU road sign 8.6.3.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.6.3.svg"
+  },
+  {
+   "code": "7.6.4",
+   "title": "RU road sign 8.6.4.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.6.4.svg"
+  },
+  {
+   "code": "7.6.5",
+   "title": "RU road sign 8.6.5.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.6.5.svg"
+  },
+  {
+   "code": "7.6.6",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.6.7",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.6.8",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.6.9",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.7",
+   "title": "7.7 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.7_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.8",
+   "title": "RU road sign 8.8.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.8.svg"
+  },
+  {
+   "code": "7.9",
+   "title": "7.9 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.9_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.10",
+   "title": "RU road sign 8.10.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.10.svg"
+  },
+  {
+   "code": "7.11",
+   "title": "7.11 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.11_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.12",
+   "title": "RU road sign 8.12.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.12.svg"
+  },
+  {
+   "code": "7.13",
+   "title": "RU road sign 8.13.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.13.svg"
+  },
+  {
+   "code": "7.14",
+   "title": "RU road sign 8.14.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.14.svg"
+  },
+  {
+   "code": "7.15",
+   "title": "RU road sign 8.15.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.15.svg"
+  },
+  {
+   "code": "7.16",
+   "title": "RU road sign 8.16.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.16.svg"
+  },
+  {
+   "code": "7.17",
+   "title": "RU road sign 8.17.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.17.svg"
+  },
+  {
+   "code": "7.18",
+   "title": "RU road sign 8.18.svg",
+   "author": "Nikolaev_ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.18.svg"
+  },
+  {
+   "code": "7.19",
+   "title": "RU road sign 8.23.svg",
+   "author": "Nikolaev ec06ffa5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:RU_road_sign_8.23.svg"
+  },
+  {
+   "code": "7.20",
+   "title": "7.20 Uzbekistan road sign.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:7.20_Uzbekistan_road_sign.svg"
+  },
+  {
+   "code": "7.21",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.22.1",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.22.2",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.22.3",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.23",
+   "title": "UZ road sign 7.23 A.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_7.23_A.svg"
+  },
+  {
+   "code": "7.23",
+   "title": "UZ road sign 7.23 B.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_7.23_B.svg"
+  },
+  {
+   "code": "7.23",
+   "title": "UZ road sign 7.23 C.svg",
+   "author": "มองโกเลีย๔๔",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:UZ_road_sign_7.23_C.svg"
+  },
+  {
+   "code": "7.24",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.25",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  },
+  {
+   "code": "7.26",
+   "title": "Oʻzimiz chizgan rasm",
+   "author": "Prava Quiz",
+   "license": "Erkin foydalanish mumkin (CC0)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": ""
+  }
+ ]
+}

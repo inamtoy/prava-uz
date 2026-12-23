@@ -13,7 +13,7 @@ from api.models import AppRelease
 from results import services
 from results.models import Exam
 
-from . import library
+from . import library, signs
 from .models import Question, QuestionReport, Theme, Topic
 
 
@@ -100,6 +100,19 @@ def topic_list(request):
         "overall_progress": round(solved * 100 / total_questions) if total_questions else 0,
         "weakest_topics": services.user_stats(request.user)["weakest_topics"],
     })
+
+
+def sign_list(request):
+    """Yo'l belgilari ma'lumotnomasi — kirmaganlarga ham ochiq."""
+    practice = Theme.objects.filter(slug=signs.PRACTICE_THEME, questions__is_active=True).exists()
+    return render(request, "quiz/sign_list.html", {
+        "groups": signs.groups(),
+        "practice_theme": signs.PRACTICE_THEME if practice else "",
+    })
+
+
+def sign_credits(request):
+    return render(request, "quiz/sign_credits.html", {"credits": signs.credits()})
 
 
 @login_required

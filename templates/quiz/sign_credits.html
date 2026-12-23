@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Belgi rasmlari manbasi — Prava Quiz{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/signs.css' %}">{% endblock %}
+{% block content %}
+<div class="q-page">
+  <h1 class="q-page__title">Belgi rasmlari manbasi</h1>
+  <p class="text-muted">Rasmlarning koʻpi Wikimedia Commons’dan olingan va WebP formatiga oʻtkazilgan. CC BY-SA litsenziyali rasmlar va ular asosida chizilganlari oʻsha litsenziya bilan tarqatiladi. <a href="{% url 'sign_list' %}">Belgilarga qaytish</a></p>
+  <ul class="credits" role="list">
+    {% for c in credits %}
+    <li><strong>{{ c.code }}</strong> {% if c.url %}<a href="{{ c.url }}" rel="noopener">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %} · {{ c.author }} · {% if c.license_url %}<a href="{{ c.license_url }}" rel="noopener license">{{ c.license }}</a>{% else %}{{ c.license }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

@@ -17,7 +17,7 @@ from rest_framework.throttling import AnonRateThrottle
 
 from accounts import lockout
 from accounts.forms import ExamDateForm, PasswordForm, ProfileForm, RegisterForm
-from quiz import library
+from quiz import library, signs
 from quiz.models import Question, QuestionReport, Theme, Topic
 from results import services
 from results.models import Exam
@@ -201,6 +201,28 @@ def topics(request):
     )
     progress = services.topic_progress(request.user)
     return Response([s.topic_data(t, progress.get(t.pk, 0)) for t in qs])
+
+
+@api_view(["GET"])
+def sign_list(request):
+    """Yo'l belgilari ma'lumotnomasi (hammasi birdan — ilova o'zi qidiradi)."""
+    return Response({
+        "groups": [
+            {
+                "slug": g["slug"], "name": g["name"], "short": g["short"], "summary": g["summary"],
+                "signs": [
+                    {
+                        "code": x["code"], "name": x["name"], "text": x["text"], "search": x["search"],
+                        "images": [{"code": i["code"], "url": request.build_absolute_uri(i["url"])} for i in x["images"]],
+                    }
+                    for x in g["signs"]
+                ],
+            }
+            for g in signs.groups()
+        ],
+        "credits": signs.credits(),
+        "practice_theme": signs.PRACTICE_THEME,
+    })
 
 
 @api_view(["GET"])

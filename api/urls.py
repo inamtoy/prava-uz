@@ -21,6 +21,7 @@ urlpatterns = [
     path("app/version/", views.app_version, name="api_app_version"),
     path("topics/", views.topics, name="api_topics"),
     path("topics/<slug:slug>/practice/", views.practice_start, name="api_practice_start"),
+    path("signs/", views.sign_list, name="api_signs"),
     path("themes/", views.themes, name="api_themes"),
     path("themes/<slug:slug>/practice/", views.theme_start, name="api_theme_start"),
     path("exams/", views.exam_current_or_start, name="api_exams"),

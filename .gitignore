@@ -27,3 +27,6 @@ answer_keys_diff.csv
 
 # 3D avtodrom o'yini — alohida git repo
 3dgame/
+
+# Belgi rasmlari manbasi (tools/fetch_signs.py qayta oladi)
+tools/signs_src/

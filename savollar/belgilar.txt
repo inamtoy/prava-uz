@@ -1,0 +1,233 @@
+# raqam | nomi | izoh | rasmlar (raqam=manba, vergul bilan)
+## ogohlantiruvchi | Ogohlantiruvchi belgilar | Oldinda xavfli joy borligini bildiradi: tezlikni va eʼtiborni sharoitga moslang. Odatda aholi punktida xavfli joydan 50–100 metr, aholi punktidan tashqarida 150–300 metr oldin qoʻyiladi.
+1.1 | Shlagbaumli temir yoʻl kesishmasi | Oldinda shlagbaum bilan yopiladigan temir yoʻl kesishmasi bor. | RU 1.1
+1.2 | Shlagbaumsiz temir yoʻl kesishmasi | Oldindagi temir yoʻl kesishmasida shlagbaum yoʻq: poyezd yaqinlashmayotganiga oʻzingiz ishonch hosil qiling. | RU 1.2
+1.3.1, 1.3.2 | Bir izli va koʻp izli temir yoʻl | Shlagbaumsiz kesishmaning oʻzida turadi. 1.3.1 — bitta iz, 1.3.2 — ikki yoki undan ortiq iz. | 1.3.1=RU 1.3.1, 1.3.2=RU 1.3.2
+1.4.1–1.4.6 | Temir yoʻl kesishmasiga yaqinlashuv | Aholi punktidan tashqarida kesishma yaqinlashayotganini qoʻshimcha eslatadi. Kesishmaga yaqinlashgan sari qiya chiziqlar kamayadi: uchta, ikkita, bitta. | 1.4.1=RU 1.4.1, 1.4.2=RU 1.4.2, 1.4.3=RU 1.4.3, 1.4.4=RU 1.4.4, 1.4.5=RU 1.4.5, 1.4.6=RU 1.4.6
+1.5 | Tramvay yoʻli bilan kesishuv | Oldinda yoʻlni tramvay izlari kesib oʻtadi. | RU 1.5
+1.6 | Teng ahamiyatli yoʻllar kesishuvi | Oldindagi chorrahada asosiy yoʻl yoʻq, yoʻllar teng ahamiyatli. | RU 1.6
+1.7 | Aylanma harakatlanish bilan kesishuv | Oldinda aylanma harakatli chorraha bor. | RU 1.7
+1.8 | Svetofor bilan tartibga solish | Oldindagi chorraha, piyodalar oʻtish joyi yoki yoʻl qismi svetofor bilan boshqariladi. | RU 1.8
+1.9 | Koʻtarma koʻprik | Oldinda koʻtariladigan koʻprik yoki sol orqali oʻtish joyi bor. | RU 1.9
+1.10 | Sohilga chiqish | Yoʻl daryo yoki boshqa suv havzasi qirgʻogʻiga chiqadi. | RU 1.10
+1.11.1, 1.11.2 | Xavfli burilish | Radiusi kichik yoki koʻrinishi cheklangan burilish. 1.11.1 — oʻngga, 1.11.2 — chapga. | 1.11.1=RU 1.11.1, 1.11.2=RU 1.11.2
+1.12.1, 1.12.2 | Xavfli burilishlar | Ketma-ket xavfli burilishlar. 1.12.1 — birinchisi oʻngga, 1.12.2 — birinchisi chapga. | 1.12.1=RU 1.12.1, 1.12.2=RU 1.12.2
+1.13 | Tik nishablik | Oldinda tik tushish. Foiz qiyalikni koʻrsatadi. | RU 1.13
+1.14 | Tik balandlik | Oldinda tik koʻtarilish. Foiz qiyalikni koʻrsatadi. | RU 1.14
+1.15 | Sirpanchiq yoʻl | Qatnov qismi juda sirpanchiq: tezlikni kamaytiring, keskin tormoz va burilishdan saqlaning. | RU 1.15
+1.16 | Notekis yoʻl | Oʻnqir-choʻnqir, chuqur yoki koʻprikka notekis tutashgan yoʻl. | RU 1.16
+1.17 | Tosh otilishi xavfi | Gʻildirak ostidan shagʻal yoki tosh otilib chiqishi mumkin. | RU 1.18
+1.18.1–1.18.3 | Yoʻlning torayishi | 1.18.1 — ikki tomondan, 1.18.2 — oʻngdan, 1.18.3 — chapdan torayadi. | 1.18.1=RU 1.20.1, 1.18.2=RU 1.20.2, 1.18.3=RU 1.20.3
+1.19 | Ikki tomonlama harakatlanish | Shu yerdan boshlab roʻparadan ham transport keladi. | RU 1.21
+1.20 | Piyodalar oʻtish joyi | Oldinda belgi yoki yoʻl chizigʻi bilan ajratilgan piyodalar oʻtish joyi bor. | RU 1.22
+1.21 | Bolalar | Yaqinda maktab yoki boshqa bolalar muassasasi bor: bolalar yoʻlga chiqib qolishi mumkin. | RU 1.23
+1.22 | Velosiped yoʻlkasi bilan kesishuv | Oldinda yoʻlni velosiped yoʻlkasi kesib oʻtadi. | RU 1.24
+1.23 | Taʼmirlash ishlari | Oldinda yoʻl ishlari ketmoqda. Qisqa muddatli ishlarda belgi ish joyiga 10–15 metr qolganda ham qoʻyilishi mumkin. | SU 1.23
+1.24 | Mol haydab oʻtish | Yoʻldan chorva haydab oʻtiladigan joy. | RU 1.26
+1.25.1–1.25.3 | Hayvonlar va qushlar | Yoʻlga jonivor chiqib qolishi mumkin. 1.25.1 — yovvoyi hayvonlar, 1.25.2 — past uchuvchi qushlar, 1.25.3 — kemiruvchi va sudralib yuruvchilar. | 1.25.1=RU 1.27, 1.25.2=UZ 1.25.2, 1.25.3=UZ 1.25.3
+1.26 | Toshlar tushishi | Yoʻlga tosh koʻchishi yoki tushishi mumkin. | RU 1.28
+1.27 | Yonlama shamol | Kuchli yon shamol esadigan joy: rulni mahkam ushlang. | RU 1.29
+1.28 | Pastlab uchuvchi samolyotlar | Yoʻl ustidan samolyotlar past uchib oʻtadi, kutilmagan shovqin boʻlishi mumkin. | RU 1.30
+1.29 | Tunnel | Sunʼiy yoritilmagan yoki kirish qismi yomon koʻrinadigan tunnel. | @1.29
+1.30 | Boshqa xavf-xatarlar | Boshqa ogohlantiruvchi belgilarda yoʻq xavf bor. | RU 1.33
+1.31 | Sunʼiy yoʻl notekisligi | Oldinda tezlikni majburan pasaytirish uchun qurilgan notekislik bor. | RU 1.17
+1.31.1, 1.31.2 | Burilishning yoʻnalishi | Koʻrinishi cheklangan keskin burilishda yoki taʼmirlanayotgan joyni aylanib oʻtishda qaysi tomonga yurishni koʻrsatadi. | 1.31.1=RU 1.34.1 A, 1.31.2=RU 1.34.2 A
+1.31.3 | Burilishning yoʻnalishi (T-simon chorraha) | T-simon chorrahada, yoʻl ayrilishida yoki taʼmirlanayotgan joy oldida harakat yoʻnalishlarini koʻrsatadi. | RU 1.34.3 A
+1.32 | Tirbandlik | Oldinda tirbandlik bor. Uni aylanib oʻtish mumkin boʻlgan joydan oldin, vaqtincha yoki oʻzgaruvchan tasvirli belgi sifatida qoʻyiladi. | @1.32
+1.33 | Qatnov qismi kesishmasi hududi | 1.30 chizigʻi bilan belgilangan chorraha yaqin. Oldinda tirbandlik boʻlib, kesishmada toʻxtab qoladigan boʻlsangiz, unga kirmang. | @1.33
+1.34 | Diqqat, boshqariladigan toʻsiq | Oldinda yoʻlni yopadigan boshqariladigan qurilma bor. | UZ 1.34
+1.35 | Piyodalar yoʻl yoqasidan yurishi mumkin boʻlgan hudud | Yoʻl yoqasida piyodalar boʻlishi mumkin. | UZ 1.35
+## imtiyoz | Imtiyoz belgilari | Chorraha, kesishma va yoʻlning tor joylaridan kim birinchi oʻtishini belgilaydi.
+2.1 | Asosiy yoʻl | Tartibga solinmagan chorrahalardan birinchi boʻlib oʻtish huquqini beradi. | RU 2.1
+2.2 | Asosiy yoʻlning oxiri | Asosiy yoʻl shu yerda tugaydi, oldinda oʻtish ustunligi yoʻq. | RU 2.2
+2.3.1 | Ikkinchi darajali yoʻl bilan kesishuv | Oldinda ikkinchi darajali yoʻl ikki tomondan kesib oʻtadi. Aholi punktida 50–100 metr, undan tashqarida 150–300 metr oldin qoʻyiladi. | RU 2.3.1
+2.3.2 | Ikkinchi darajali yoʻl bilan tutashuv: oʻngdan | Ikkinchi darajali yoʻl oʻng tomondan qoʻshiladi. | RU 2.3.2, RU 2.3.4, RU 2.3.6
+2.3.3 | Ikkinchi darajali yoʻl bilan tutashuv: chapdan | Ikkinchi darajali yoʻl chap tomondan qoʻshiladi. | RU 2.3.3, RU 2.3.5, RU 2.3.7
+2.4 | Yoʻl bering! | Kesib oʻtilayotgan yoʻldagi transportga yoʻl bering. Ostida 7.13 boʻlsa — asosiy yoʻldan kelayotganlarga. Yoʻl boʻsh boʻlsa, toʻxtash shart emas. | RU 2.4
+2.5 | Toʻxtamasdan harakatlanish taqiqlangan | Toʻxtash chizigʻi oldida, u boʻlmasa kesib oʻtiladigan qatnov qismi chetida albatta toʻxtang, keyin yoʻl bering. Temir yoʻl kesishmasi yoki karantin maskani oldida ham qoʻyiladi. | RU 2.5
+2.6 | Roʻpara harakatlanishning ustunligi | Yoʻlning tor joyida roʻparadan kelayotgan transportga yoʻl bering. | RU 2.6
+2.7 | Roʻparadagi harakatlanishga nisbatan imtiyoz | Yoʻlning tor joyidan siz birinchi oʻtasiz. | RU 2.7
+## taqiqlovchi | Taqiqlovchi belgilar | Harakatni taqiqlaydi yoki cheklaydi. 3.16, 3.20, 3.22, 3.24 va 3.26–3.30 belgilari eng yaqin chorrahagacha, chorraha boʻlmasa aholi punkti oxirigacha amal qiladi.
+3.1 | Kirish taqiqlangan | Shu tomondan hech qanday transport kirmaydi. Yoʻnalishli transportga taalluqli emas. | RU 3.1
+3.2 | Harakatlanish taqiqlangan | Yoʻlda barcha transport vositalarining harakati taqiqlangan. Yoʻnalishli transport, shu yerda yashovchi yoki ishlovchilar va ularga xizmat koʻrsatuvchi transport bundan mustasno. | RU 3.2
+3.3 | Mexanik transport vositalarining harakatlanishi taqiqlangan | Dvigatelli transport vositalari kirmaydi. | RU 3.3
+3.4 | Yuk avtomobillarining harakatlanishi taqiqlangan | Toʻliq vazni belgidagidan (yozilmagan boʻlsa — 3,5 tonnadan) ogʻir yuk avtomobillari, shuningdek traktor va oʻziyurar uskunalar uchun. Bortida qiya oq chizigʻi bor yoki odam tashuvchi yuk avtomobillariga taalluqli emas. | RU 3.4
+3.5 | Mototsikl va elektromototsikllar harakatlanishi taqiqlangan | Mototsikl va elektromototsikllar kirmaydi. | RU 3.5
+3.5.1 | Skuter va mopedlar harakatlanishi taqiqlangan | Skuter, moped va kichik hajmdagi boshqa mototransport kirmaydi. | @3.5.1
+3.6 | Traktorlar harakatlanishi taqiqlangan | Traktor va oʻziyurar uskunalar kirmaydi. | RU 3.6
+3.7 | Tirkama bilan harakatlanish taqiqlangan | Yuk avtomobili va traktorlar tirkama bilan yurmaydi, mexanik transportni shatakka olish ham mumkin emas. | SU 3.7
+3.8 | Ot-arava harakatlanishi taqiqlangan | Ot-arava, otliq va yuk ortilgan hayvonlar yurmaydi, chorva haydab oʻtilmaydi. | RU 3.8
+3.9 | Velosipedda harakatlanish taqiqlangan | Velosiped va mopedda yurish mumkin emas. | RU 3.9
+3.10 | Piyodaning harakatlanishi taqiqlangan | Piyodalar yurmaydi. Belgi faqat oʻzi turgan tomonga taalluqli. | RU 3.10
+3.11 | Vazn cheklangan | Haqiqiy umumiy vazni belgidagidan ogʻir transport oʻtmaydi. | AZ 3.11
+3.12 | Oʻqqa tushadigan ogʻirlik cheklangan | Biror oʻqiga tushadigan ogʻirlik belgidagidan ortiq boʻlgan transport oʻtmaydi. | UZ 3.12
+3.13 | Cheklangan balandlik | Balandligi (yuk bilan yoki yuksiz) belgidagidan ortiq transport oʻtmaydi. | AZ 3.13
+3.14 | Cheklangan kenglik | Kengligi (yuk bilan yoki yuksiz) belgidagidan ortiq transport oʻtmaydi. | AZ 3.14
+3.15 | Cheklangan uzunlik | Uzunligi (yuk bilan yoki yuksiz) belgidagidan ortiq transport va avtopoyezdlar oʻtmaydi. | AZ 3.15
+3.16 | Eng kam oraliq | Oldingi transport bilan oraliq belgidagidan kam boʻlmasin. | UZ 3.16
+3.17.1 | Bojxona | Bojxona nazorat punkti oldida toʻxtamasdan oʻtish mumkin emas. | UZ 3.17.1 (2022)
+3.17.2 | Xavf-xatar | Avariya, yongʻin yoki boshqa xavf tufayli barcha transportga, istisnosiz, bundan keyin yurish taqiqlangan. | UZ 3.17.2
+3.17.3 | Nazorat joyi | Tekshiruvdan oʻtish majburiy boʻlgan nazorat punkti. | UZ 3.17.3
+3.18.1 | Oʻngga burilish taqiqlangan | Belgi oldidagi kesishmada oʻngga burilib boʻlmaydi. Yoʻnalishli transportga taalluqli emas. | RU 3.18.1
+3.18.2 | Chapga burilish taqiqlangan | Belgi oldidagi kesishmada chapga burilib boʻlmaydi, lekin qayrilish taqiqlanmaydi. Yoʻnalishli transportga taalluqli emas. | RU 3.18.2
+3.19 | Qayrilish taqiqlangan | Orqaga qayrilib olish mumkin emas, chapga burilish esa taqiqlanmaydi. | RU 3.19
+3.20 | Quvib oʻtish taqiqlangan | Quvib oʻtish mumkin emas. Soatiga 40 km dan sekin ketayotgan yakka transport vositasi bundan mustasno. | RU 3.20
+3.21 | Quvib oʻtish taqiqlangan hududning oxiri | 3.20 belgisining cheklovi tugadi. | RU 3.21
+3.22 | Yuk avtomobillarida quvib oʻtish taqiqlangan | Toʻliq vazni 3,5 tonnadan ortiq yuk avtomobillari quvib oʻtmaydi. Soatiga 40 km dan sekin transport, traktor, ot-arava va velosipedni quvib oʻtish mumkin. | RU 3.22
+3.23 | Yuk avtomobillarida quvib oʻtish taqiqlangan hududning oxiri | 3.22 belgisining cheklovi tugadi. | RU 3.23
+3.24 | Yuqori tezlik cheklangan | Belgidagidan tez yurish mumkin emas. Aholi punktidan oldin qoʻyilgan boʻlsa, 5.22 belgisigacha amal qiladi. | RU 3.24-50
+3.25 | Yuqori tezlik cheklangan hududning oxiri | 3.24 belgisining cheklovi tugadi. | RU 3.25
+3.26 | Tovush moslamalaridan foydalanish taqiqlangan | Signal chalish mumkin emas. Faqat yoʻl-transport hodisasining oldini olish uchun ruxsat etiladi. | RU 3.26
+3.27 | Toʻxtash taqiqlangan | Toʻxtash ham, toʻxtab turish ham mumkin emas. Belgi faqat oʻzi turgan tomonga taalluqli. | RU 3.27
+3.28 | Toʻxtab turish taqiqlangan | Toʻxtab turish mumkin emas, qisqa toʻxtash esa taqiqlanmaydi. Belgi faqat oʻzi turgan tomonga taalluqli. | RU 3.28
+3.29 | Oyning toq kunlarida toʻxtab turish taqiqlangan | Bitta chiziq — toq kunlar. Qarama-qarshi tomonda 3.30 ham boʻlsa, soat 19:00–21:00 da ikkala tomonda toʻxtab turish mumkin. | RU 3.29
+3.30 | Oyning juft kunlarida toʻxtab turish taqiqlangan | Ikkita chiziq — juft kunlar. Qarama-qarshi tomonda 3.29 ham boʻlsa, soat 19:00–21:00 da ikkala tomonda toʻxtab turish mumkin. | RU 3.30
+3.31 | Barcha cheklovlarning oxiri | 3.16, 3.20, 3.22, 3.24 va 3.26–3.30 belgilaridan bir nechtasi birga amal qilgan hudud tugadi. | RU 3.31
+3.32 | Xavfli yuk tashiyotgan transport harakati taqiqlangan | Xavfli yuk ortgan transport kirmaydi. | RU 3.32
+3.33 | Portlovchi va tez alangalanuvchi yuk tashiyotgan transport harakati taqiqlangan | Portlovchi yoki tez yonuvchi yuk ortgan transport kirmaydi. | RU 3.33
+3.34 | Individual harakatlanish vositalarini boshqarish taqiqlangan | Elektrosamokat va shunga oʻxshash vositalarda yurish mumkin emas. | @3.34
+3.35 | Ekologik zona | Ekologik toifasi “oʻrta” yoki “zararli” boʻlgan avtotransport kirmaydi. Zonaga kirishdan 150–300 metr oldin qoʻyiladi. | @3.35
+## buyuruvchi | Buyuruvchi belgilar | Qanday harakatlanish shartligini koʻrsatadi yoki shu tartibni bekor qiladi.
+4.1.1 | Harakatlanish toʻgʻriga | Faqat toʻgʻriga yurish mumkin. Yoʻl boshida turgan boʻlsa, eng yaqin chorrahagacha amal qiladi va oʻngdagi hovliga burilishni taqiqlamaydi. | RU 4.1.1
+4.1.2 | Harakatlanish oʻngga | Faqat oʻngga yurish mumkin. | @4.1.2
+4.1.3 | Harakatlanish chapga | Chapga yurish mumkin, qayrilib olishga ham ruxsat bor. | @4.1.3
+4.1.4 | Harakatlanish toʻgʻriga yoki oʻngga | Faqat toʻgʻriga yoki oʻngga yurish mumkin. | RU 4.1.4
+4.1.5 | Harakatlanish toʻgʻriga yoki chapga | Toʻgʻriga yoki chapga yurish mumkin, qayrilib olishga ham ruxsat bor. | RU 4.1.5
+4.1.6 | Harakatlanish oʻngga yoki chapga | Oʻngga yoki chapga yurish mumkin, qayrilib olishga ham ruxsat bor. | RU 4.1.6
+4.2.1 | Toʻsiqni chapdan aylanib oʻtish | Toʻsiqni faqat chap tomondan aylanib oʻting. | RU 4.2.2
+4.2.2 | Toʻsiqni oʻngdan aylanib oʻtish | Toʻsiqni faqat oʻng tomondan aylanib oʻting. | RU 4.2.1
+4.2.3 | Toʻsiqni oʻngdan yoki chapdan aylanib oʻtish | Toʻsiqni istalgan tomondan aylanib oʻtish mumkin. | RU 4.2.3
+4.3 | Aylanma harakatlanish | Koʻrsatkichlar yoʻnalishida aylanma harakatlaning. | RU 4.3
+4.4 | Yengil avtomobillar harakati | Yengil avtomobil, avtobus, mototsikl, moped, skuter, yoʻnalishli transport va toʻliq vazni 3,5 tonnagacha yuk avtomobillariga ruxsat. | SU 4.4
+4.5 | Velosiped yoʻlkasi | Faqat velosiped va individual harakatlanish vositalari uchun. Trotuar yoki piyodalar yoʻlkasi boʻlmasa, piyodalar ham yurishi mumkin. | RU 4.4.1
+4.6 | Piyodalar yoʻlkasi | Faqat piyodalar yuradi. | RU 4.5.1
+4.6.1, 4.6.2 | Birgalikdagi yoʻlak va uning oxiri | Piyodalar, velosipedchilar va individual harakatlanish vositalari bitta yoʻlakdan birga yuradi. 4.6.2 — shunday yoʻlak tugadi. | 4.6.1=RU 4.5.2, 4.6.2=RU 4.5.3
+4.6.3–4.6.6 | Alohida ajratilgan yoʻlak va uning oxiri | Piyodalar bilan velosiped va individual vositalar yonma-yon, lekin alohida tomonlardan yuradi. 4.6.4 va 4.6.6 — shunday yoʻlak tugadi. | 4.6.3=RU 4.5.4, 4.6.4=RU 4.5.6, 4.6.5=RU 4.5.5, 4.6.6=RU 4.5.7
+4.7 | Eng kam tezlik | Belgidagi yoki undan yuqori tezlikda yuring. | RU 4.6-50
+4.8 | Eng kam tezlik belgilangan yoʻlning oxiri | 4.7 belgisining talabi tugadi. | RU 4.7-50
+4.9.1–4.9.3 | Xavfli yuk tashiyotgan transportning yoʻnalishi | “Xavfli yuk” belgili transport faqat koʻrsatilgan tomonga yuradi: 4.9.1 — toʻgʻriga, 4.9.2 — chapga, 4.9.3 — oʻngga. | 4.9.1=RU 4.8.1, 4.9.2=RU 4.8.3, 4.9.3=RU 4.8.2
+## axborot | Axborot-koʻrsatkich belgilari | Yoʻlning harakat tartibini bildiradi hamda aholi punktlari va boshqa manzillar haqida maʼlumot beradi.
+5.1 | Avtomagistral | Shu yerdan avtomagistralda harakatlanish tartibi boshlanadi. | RU 5.1
+5.2 | Avtomagistralning oxiri | Avtomagistral tartibi tugadi. | RU 5.2
+5.3 | Avtomobillar uchun moʻljallangan yoʻl | Faqat avtomobil, avtobus, mototsikl, moped va skuterlar uchun yoʻl. | RU 5.3
+5.4 | Avtomobillar uchun moʻljallangan yoʻlning oxiri | 5.3 belgisi bilan boshlangan yoʻl tugadi. | RU 5.4
+5.5 | Bir tomonlama harakatli yoʻl | Butun kenglik boʻylab hamma bir tomonga yuradi. | RU 5.5
+5.6 | Bir tomonlama harakatli yoʻlning oxiri | Bir tomonlama harakat tugadi. | RU 5.6
+5.7.1, 5.7.2 | Bir tomonlama harakatli yoʻlga chiqish | Kesib oʻtiladigan yoʻlda harakat faqat strelka tomonga. | 5.7.1=RU 5.7.1, 5.7.2=RU 5.7.2
+5.8.1 | Tasmalar boʻyicha harakat yoʻnalishi | Nechta tasma borligi va har biridan qayerga yurish mumkinligini koʻrsatadi. Eng chap tasmadan chapga ruxsat boʻlsa, qayrilish ham mumkin. | RU 5.15.1
+5.8.2 | Tasma boʻyicha harakatlanish yoʻnalishi | Bitta tasmadan qayerga yurish mumkinligini koʻrsatadi, boshqa tomonga yurish taqiqlangan. | RU 5.15.2 A, RU 5.15.2 B, RU 5.15.2 C, RU 5.15.2 D, RU 5.15.2 E
+5.8.3 | Tasmaning boshlanishi | Sekinlashish tasmasi yoki koʻtarilishdagi qoʻshimcha tasma boshlanadi. Belgida eng kam tezlik koʻrsatilgan boʻlsa, undan sekin yuradiganlar qoʻshimcha tasmaga oʻtadi. | RU 5.15.3 A, RU 5.15.3 B
+5.8.4 | Oʻrta tasmaning boshlanishi | Uch tasmali yoʻlda oʻrta tasma shu yoʻnalish uchun ochiladi. | RU 5.15.4 A
+5.8.5 | Tasma oxiri | Koʻtarilishdagi qoʻshimcha tasma yoki tezlanish tasmasi tugaydi. | RU 5.15.5
+5.8.6 | Oʻrta tasmaning oxiri | Uch tasmali yoʻlda shu yoʻnalishdagi oʻrta tasma tugaydi. | RU 5.15.6
+5.8.7, 5.8.8 | Tasmalar boʻyicha harakatlanish yoʻnalishi | Tasmalarning qaysi tomonga ajratilganini koʻrsatadi. Tasmada taqiqlovchi belgi chizilgan boʻlsa, oʻsha transportga shu tasma yopiq. | 5.8.7=SU 5.8.7 A, 5.8.7=RU 5.15.7 B, 5.8.8=RU 5.15.7 A
+5.9 | Yoʻnalishli transport uchun tasma | Belgi ostidagi tasma yoʻnalishli transport uchun. Yoʻlning oʻng chetida tursa — oʻng tasma. | RU 5.14.1
+5.10.1 | Yoʻnalishli transport tasmasi bor yoʻl | Yoʻnalishli transport ajratilgan tasmada umumiy oqimga qarshi yuradi. | RU 5.11.1
+5.10.2, 5.10.3 | Yoʻnalishli transport tasmasi bor yoʻlga chiqish | Kesib oʻtiladigan yoʻlda yoʻnalishli transport oqimga qarshi keladi: ikkala tomonga qarang. | 5.10.2=RU 5.13.1, 5.10.3=~RU 5.13.1
+5.10.4 | Yoʻnalishli transport tasmasi bor yoʻlning oxiri | 5.10.1 belgisi bilan boshlangan yoʻl tugadi. | RU 5.12.1
+5.11.1, 5.11.2 | Qayrilib olish joyi va oraligʻi | Qayrilib olish mumkin, lekin chapga burilish taqiqlangan. 5.11.2 — qayrilish oraligʻining uzunligi ham koʻrsatilgan. | 5.11.1=RU 6.3.1, 5.11.2=UZ 5.11.2
+5.12 | Avtobus va (yoki) trolleybus toʻxtash joyi | Avtobus yoki trolleybus bekati. | RU 5.16
+5.13 | Tramvay toʻxtash joyi | Tramvay bekati. | RU 5.17
+5.14 | Yoʻnalishsiz taksilar toʻxtab turish joyi | Taksilar kutib turadigan joy. | UZ 5.14
+5.15 | Toʻxtab turish joyi | Transportni qoldirish mumkin boʻlgan joy. Shartlari ostidagi qoʻshimcha belgilarda koʻrsatiladi. | RU 6.4 A
+5.15.1 | Pullik toʻxtab turish joyi | Transport haq evaziga qoldiriladi. | UZ 5.15.1
+5.15.2, 5.15.3 | Yer usti va yer osti avtomobil qoʻyish joyi | 5.15.2 — yer usti, 5.15.3 — yer osti avtoturargohi. | 5.15.2=UZ 5.15.2, 5.15.3=UZ 5.15.3
+5.15.4 | Elektr quvvatlashli avtomobil qoʻyish joyi | Elektromobilni quvvatlab turish mumkin boʻlgan joy. | UZ 5.15.4
+5.16.1, 5.16.2 | Piyodalar oʻtish joyi | Piyodalar yoʻlni shu yerdan kesib oʻtadi. Yoʻlda “zebra” chizilmagan boʻlsa, 5.16.2 yoʻlning oʻng tomonida oʻtish joyining yaqin chegarasida, 5.16.1 chap tomonda uzoq chegarasida turadi. | 5.16.1=RU 5.19.2, 5.16.2=RU 5.19.1
+5.17.1–5.17.4 | Yer osti va yer usti piyodalar oʻtish joyi | 5.17.1 va 5.17.2 — yer ostidan, 5.17.3 va 5.17.4 — yer ustidan oʻtish joyi. | 5.17.1=SU 5.17.1, 5.17.2=RU 6.6, 5.17.3=SU 5.17.3, 5.17.4=RU 6.7
+5.18 | Tavsiya etilgan tezlik | Shu joy uchun tavsiya qilingan tezlik. Eng yaqin chorrahagacha, ogohlantiruvchi belgi bilan birga boʻlsa — xavfli qism oxirigacha amal qiladi. | RU 6.2-50
+5.19.1–5.19.4 | Oxiri berk yoʻl | Koʻrsatilgan tomondagi yoʻlning davomi yoʻq. | 5.19.1=RU 6.8.1, 5.19.2=RU 6.8.3, 5.19.3=RU 6.8.2, 5.19.4=UZ 5.19.4
+5.20.1, 5.20.2 | Yoʻnalishlarning dastlabki koʻrsatkichi | Chorrahadan oldin manzillarga qaysi tomonga yurishni koʻrsatadi. 5.20.1 pastidagi raqam — chorrahagacha masofa. | 5.20.1=UZ 5.20.1 A, 5.20.1=UZ 5.20.1 B, 5.20.1=UZ 5.20.1 C, 5.20.1=UZ 5.20.1 D, 5.20.2=@5.20.2
+5.20.3 | Harakatlanish chizmasi | Ayrim burilishlar taqiqlangan yoki murakkab chorrahada qanday yurishni koʻrsatadi. | SU 5.20.3
+5.20.4 | Turli sathdagi kesishmada burilish va qayrilish | Yoʻllar turli balandlikda kesishgan joyda qanday burilish yoki qayrilib olishni koʻrsatadi. | UZ 5.20.4 A, UZ 5.20.4 B, UZ 5.20.4 C
+5.20.5 | Xizmat koʻrsatish maydoni | Oldinda haydovchilarga xizmat koʻrsatish maydoni bor. | @5.20.5
+5.21.1, 5.21.2 | Yoʻnalish koʻrsatkichlari | Manzillarga yurish tomonini, baʼzan masofani (km) koʻrsatadi. | 5.21.1=UZ 5.21.1 A, 5.21.1=UZ 5.21.1 B, 5.21.2=@5.21.2
+5.22 | Aholi punktining boshlanishi (oq fon) | Aholi punktlaridagi harakat tartibi, jumladan tezlik cheklovi shu yerdan boshlanadi. | UZ 5.22
+5.23 | Aholi punktining oxiri (oq fon) | Aholi punktlaridagi harakat tartibi tugadi. | UZ 5.23
+5.24 | Aholi punktining boshlanishi (koʻk fon) | Aholi punktining nomini bildiradi, lekin bu yoʻlda aholi punktlaridagi harakat tartibi amal qilmaydi. | UZ 5.24
+5.25 | Aholi punktining oxiri (koʻk fon) | 5.24 belgisi bilan koʻrsatilgan aholi punkti tugadi. | UZ 5.25
+5.26 | Manzil nomi | Koʻcha, daryo, koʻl, dovon kabi joyning nomi. | UZ 5.26 A, UZ 5.26 B
+5.27 | Masofalar koʻrsatkichi | Yoʻnalishdagi aholi punktlarigacha qolgan masofa (km). | UZ 5.27
+5.28 | Kilometr belgisi | Yoʻlning boshi yoki oxirigacha boʻlgan masofa (km). | SU 5.28
+5.29.1, 5.29.2 | Yoʻl raqami | 5.29.1 — yoʻlning raqami, 5.29.2 — raqami va yoʻnalishi. | 5.29.1=SU 5.29.1 A, 5.29.1=SU 5.29.1 B, 5.29.2=RU 6.14.2 C, 5.29.2=RU 6.14.2 B, 5.29.2=RU 6.14.2 A
+5.30.1–5.30.3 | Yuk avtomobillari uchun yoʻnalish | Biror tomonga yurish taqiqlangan boʻlsa, yuk avtomobili va traktorlarga tavsiya etilgan yoʻlni koʻrsatadi. | 5.30.1=RU 6.15.1, 5.30.2=RU 6.15.2, 5.30.3=RU 6.15.3
+5.31 | Aylanib oʻtish tasviri | Vaqtincha yopilgan yoʻl qismini aylanib oʻtish chizmasi. | UZ 5.31
+5.32.1–5.32.3 | Chetlab oʻtish yoʻnalishi | Vaqtincha yopilgan joyni qaysi tomondan chetlab oʻtishni koʻrsatadi. | 5.32.1=UZ 5.32.1, 5.32.2=UZ 5.32.3, 5.32.3=UZ 5.32.2
+5.33 | Toʻxtash chizigʻi | Svetofor yoki tartibga soluvchi taqiqlaganda transport toʻxtaydigan joy. | BY 5.33
+5.34.1, 5.34.2 | Boshqa qatnov qismiga oʻtish koʻrsatkichi | Ajratuvchi boʻlakli yoʻlda yopiq joyni aylanib oʻtish yoki oʻng qatnov qismiga qaytish yoʻnalishi. | 5.34.1=RU 6.19.2, 5.34.2=RU 6.19.1
+5.35 | Reversiv harakatlanish | Shu yerdan ayrim tasmalarda harakat yoʻnalishi qarama-qarshi tomonga oʻzgarishi mumkin. | RU 5.8
+5.36 | Reversiv harakatlanishning oxiri | Yoʻnalishi oʻzgaradigan tasmalar tugadi. | RU 5.9
+5.37 | Reversiv harakatlanish yoʻliga chiqish | Kesib oʻtiladigan yoʻlda yoʻnalishi oʻzgaradigan tasmalar bor. | RU 5.10
+5.38 | Turar joy dahasi | Turar joy dahasidagi harakat tartibi boshlanadi: tezlik soatiga 20 km dan oshmaydi. | RU 5.21
+5.39 | Turar joy dahasining oxiri | Turar joy dahasidagi tartib tugadi. | RU 5.22
+5.40 | Falokatli holatlar uchun kirish yoʻli | Falokatli holatda foydalaniladigan maxsus yoʻl. | UZB 5.40
+5.41 | Foto va video qayd etish | Qoidalarga rioya qilish statsionar qurilmalar bilan nazorat qilinadi. | UZ 5.41
+5.42 | Qizil chiroqda oʻngga harakatlanish | Svetoforning qizil chirogʻi yonida tursa, qizilda ham oʻngga burilish mumkin. Piyodalar va boshqa transportga yoʻl berish shart. | UZ 5.42
+5.43 | Radar | Tezlik radar bilan nazorat qilinadi. Statsionar radardan kamida 250, koʻpi bilan 500 metr oldin qoʻyiladi. | UZB 5.43
+5.44, 5.45 | Velosiped va individual vositalar uchun tasma | 5.44 — velosipedchilar va individual harakatlanish vositalari tasmasi, 5.45 — uning oxiri. | 5.44=@5.44, 5.45=@5.45
+5.46 | Maktab | Maktab yoki bogʻcha oldida qoʻyiladi. | UZ 5.46
+5.47 | Turizm obyektlari yoʻnalish koʻrsatkichi | Turizm obyektiga qaysi tomonga yurishni, baʼzan masofani (km) koʻrsatadi. | @5.47
+5.47.1, 5.47.2 | Turizm obyektlari va axborot markazi | 5.47.1 — turizm obyekti, 5.47.2 — turizm axborot markazi. | 5.47.1=UZ 5.47.1, 5.47.2=UZ 5.47.2
+5.48 | Baland piyodalar oʻtish joyi | Notekislik ustiga qurilgan piyodalar oʻtish joyi. 5.16.1 va 5.16.2 belgilari bilan birga qoʻyiladi. | @5.48
+## servis | Servis belgilari | Yoʻldagi xizmat joylari qayerdaligini bildiradi.
+6.1 | Tibbiy yordam koʻrsatish joyi | Birinchi tibbiy yordam olish mumkin. | RU 7.1
+6.2 | Shifoxona | Yaqinda shifoxona bor. | RU 7.2
+6.3.1, 6.3.2 | Yonilgʻi quyish shoxobchasi | 6.3.1 — oddiy, 6.3.2 — koʻp tarmoqli (bir necha turdagi yonilgʻi) shoxobcha. | 6.3.1=RU 7.3, 6.3.2=BY 6.3.2
+6.3.3 | Elektromobillarni quvvatlash shoxobchasi | Elektromobilni quvvatlash joyi. | BEL 6.3.4
+6.4 | Texnik xizmat koʻrsatish joyi | Avtomobilga texnik xizmat koʻrsatiladi. | RU 7.4
+6.5 | Avtomobillarni yuvish joyi | Avtomobil yuvish shoxobchasi. | RU 7.5
+6.6 | Telefon | Telefon bor joy. | RU 7.6
+6.7 | Oshxona | Ovqatlanish joyi. | RU 7.7
+6.8 | Ichimlik suvi | Ichimlik suvi bor. | RU 7.8
+6.9 | Mehmonxona yoki motel | Tunash joyi. | RU 7.9
+6.10 | Kemping | Chodir tikib dam olish joyi. | RU 7.10
+6.11 | Dam olish joyi | Yoʻlda toʻxtab dam olish joyi. | RU 7.11
+6.12 | YPX maskani | Yoʻl-patrul xizmati maskani. | UZ 6.12
+6.13 | Avtotashuvchilarning nazorat punkti | Xalqaro avtomobil tashuvlari nazorat qilinadigan joy. | UZB 6.13
+6.14 | Hojatxona | Hojatxona bor. | RU 7.18
+6.15 | Chiqindi yigʻish joyi | Chiqindi tashlash joyi. | UZB 6.15
+6.16 | Choʻmilish havzasi | Choʻmilish joyi. | RU 7.17
+6.17 | Ichki ishlar boʻlimi | Yaqinda ichki ishlar boʻlimi bor. | UZ 6.17
+6.18 | Radio aloqasi | Koʻrsatilgan toʻlqinda radio eshitish mumkin. | UZ 6.18
+6.19 | Jomeʼ masjidi | Yaqinda masjid bor. | UZ 6.19
+6.20 | Cherkov | Yaqinda cherkov bor. | UZ 6.20
+6.21 | Ibodatxona | Yaqinda ibodatxona bor. | UZ 6.21
+6.22 | Temir yoʻl vokzali | Yaqinda temir yoʻl vokzali bor. | UZ 6.22
+6.23 | Aeroport | Yaqinda aeroport bor. | UZ 6.23
+6.24 | Bozor | Yaqinda bozor bor. | UZ 6.24
+6.25 | Turistik axborot markazi | Sayyohlarga maʼlumot beriladigan joy. | UZ 6.25
+6.26 | Qoʻriqxona | Yaqinda qoʻriqxona bor. | UZ 6.26
+6.27 | Manzarali joy | Chiroyli manzarali joy. | UZ 6.27
+6.28 | Meʼmorchilik yodgorligi | Yaqinda meʼmorchilik yodgorligi bor. | UZ 6.28
+## qoshimcha | Qoʻshimcha axborot belgilari | Asosiy belgi ostiga qoʻyiladi va uning taʼsirini aniqlashtiradi yoki cheklaydi. Yakka oʻzi qoʻllanmaydi.
+7.1.1 | Obyektgacha masofa | Xavfli joygacha yoki cheklov boshlanadigan joygacha qolgan masofa. | UZB 7.1.1
+7.1.2 | STOP belgisigacha masofa | Aholi punktidan tashqarida 2.4 belgisi ostiga qoʻyiladi: chorrahada 2.5 belgisi bor va ungacha shuncha masofa qoldi. | UZB 7.1.2
+7.1.3, 7.1.4 | Chetdagi obyektgacha masofa | Yoʻldan chetdagi manzilgacha masofa. 7.1.3 — oʻngda, 7.1.4 — chapda. | 7.1.3=UZB 7.1.3, 7.1.4=UZB 7.1.4
+7.2.1 | Taʼsir oraligʻi | Xavfli joyning uzunligi yoki taqiqlovchi belgi amal qiladigan masofa. | UZB 7.2.1
+7.2.2–7.2.4 | 3.27–3.30 belgilarining taʼsir oraligʻi | 7.2.2 — taqiq shuncha masofada amal qiladi, 7.2.3 — taqiq shu yerda tugaydi, 7.2.4 — siz hali taqiq oraligʻidasiz. | 7.2.2=RU 8.2.2, 7.2.3=RU 8.2.3, 7.2.4=RU 8.2.4
+7.2.5, 7.2.6 | Taʼsir oraligʻi: oʻngga va chapga | Maydon yoki bino oldida toʻxtash taqiqi qaysi tomonga va qancha masofaga amal qilishini koʻrsatadi. | 7.2.5=UZB 7.2.5, 7.2.6=UZB 7.2.6
+7.3.1–7.3.3 | Taʼsir yoʻnalishlari | Chorraha oldidagi belgi qaysi tomonga taalluqli ekanini koʻrsatadi. | 7.3.1=RU 8.3.1, 7.3.2=RU 8.3.2, 7.3.3=RU 8.3.3
+7.4.1–7.4.10 | Transport vositasining turi | Asosiy belgi faqat shu turdagi transportga taalluqli. 7.4.1 — toʻliq vazni 3,5 tonnadan ortiq yuk avtomobillari, 7.4.3 — yengil avtomobillar, 7.4.9 — elektromobillar, 7.4.10 — yoʻnalishsiz taksilar. | 7.4.1=RU 8.4.1, 7.4.2=SU 7.4.2, 7.4.3=RU 8.4.3.2, 7.4.4=RU 8.4.4, 7.4.5=RU 8.4.5, 7.4.6=RU 8.4.6, 7.4.7=RU 8.4.7, 7.4.8=RU 8.4.8, 7.4.9=@7.4.9, 7.4.10=@7.4.10
+7.5.1–7.5.3 | Amal qilish kunlari | 7.5.1 — shanba, yakshanba va bayramlar, 7.5.2 — ish kunlari, 7.5.3 — yozilgan hafta kunlari. | 7.5.1=RU 8.5.1, 7.5.2=RU 8.5.2, 7.5.3=@7.5.3
+7.5.4–7.5.7 | Amal qilish vaqti | Belgi qaysi soatlarda amal qilishini koʻrsatadi, 7.5.5–7.5.7 da kunlari ham bor. | 7.5.4=RU 8.5.4, 7.5.5=RU 8.5.5, 7.5.6=RU 8.5.6, 7.5.7=UZB 7.5.7
+7.6.1–7.6.9 | Toʻxtab turish joyiga qoʻyish usuli | 7.6.1 — barcha transport qatnov qismida, trotuar yoniga qoʻyiladi. 7.6.2–7.6.9 — yengil avtomobil va mototransport rasmda koʻrsatilgandek qoʻyiladi. | 7.6.1=RU 8.6.1, 7.6.2=RU 8.6.2, 7.6.3=RU 8.6.3, 7.6.4=RU 8.6.4, 7.6.5=RU 8.6.5, 7.6.6=@7.6.6, 7.6.7=@7.6.7, 7.6.8=@7.6.8, 7.6.9=@7.6.9
+7.7 | Dvigatelni ishlatmasdan toʻxtab turish joyi | 5.15 belgili joyda dvigatelni oʻchirib turish kerak. | UZB 7.7
+7.8 | Pulli xizmat koʻrsatish joyi | Xizmat haq evaziga. | RU 8.8
+7.9 | Toʻxtab turish muddati cheklangan | 5.15 belgili joyda eng koʻpi bilan shuncha vaqt turish mumkin. | UZB 7.9
+7.10 | Avtomobillarni koʻrikdan oʻtkazish joyi | 5.15 yoki 6.11 belgili maydonda estakada yoki koʻrik chuquri bor. | RU 8.10
+7.11 | Ruxsat etilgan toʻla vazni cheklangan | Asosiy belgi toʻla vazni koʻrsatilganidan ogʻir transportga taalluqli. | UZB 7.11
+7.12 | Xavfli yoʻl yoqasi | Yoʻl ishlari tufayli yoʻl yoqasiga chiqish xavfli. 1.23 belgisi bilan qoʻllanadi. | RU 8.12
+7.13 | Asosiy yoʻlning yoʻnalishi | Chorrahada asosiy yoʻl qayerga burilishini koʻrsatadi: yoʻgʻon chiziq — asosiy yoʻl. | RU 8.13
+7.14 | Harakatlanish tasmasi | Belgi yoki svetofor qaysi tasmaga taalluqli ekanini koʻrsatadi. | RU 8.14
+7.15 | Koʻzi ojiz piyodalar | Piyodalar oʻtish joyidan koʻzi ojiz kishilar ham foydalanadi. | RU 8.15
+7.16 | Nam qoplama | Belgi faqat yoʻl nam boʻlganda amal qiladi. | RU 8.16
+7.17 | Nogironlar | 5.15 belgisi bilan: joy “Nogiron” taniqlik belgisi bor transport uchun ajratilgan. | RU 8.17
+7.18 | Nogironlar mustasno | Asosiy belgi “Nogiron” taniqlik belgisi bor transportga taalluqli emas. | RU 8.18
+7.19 | Foto va video qayd etish | Harakat avtomatik foto va video vositalari bilan qayd etiladi. | RU 8.23
+7.20 | Xavfli yuk toifasi | Xavfli yukning toifa raqamini koʻrsatadi. | UZB 7.20
+7.21 | Evakuator ishlamoqda | 3.27–3.30 belgilari oraligʻida toʻxtagan transport evakuator bilan olib ketiladi. | @7.21
+7.22.1–7.22.3 | Toʻsiq | Toʻsiqni uzoqdan koʻrinadigan qiladi. 4.2.1–4.2.3 belgilari bilan birga qoʻyiladi. | 7.22.1=@7.22.1, 7.22.2=@7.22.2, 7.22.3=@7.22.3
+7.23 | Navbat bilan oʻtish | Yoʻl toraygan joyda ikki tasmadagi transport navbatma-navbat oʻtadi. | UZ 7.23 A, UZ 7.23 B, UZ 7.23 C
+7.24 | Transport vositasining davlat raqami | Asosiy belgi davlat raqami koʻrsatilgan transportga bogʻliqligini bildiradi. | @7.24
+7.25 | Faqat xizmat avtomobillari | Asosiy belgi xizmat avtomobillariga taalluqli. | @7.25
+7.26 | Sunʼiy notekislik | Asosiy belgi sunʼiy notekislik bor joyga tegishli. | @7.26

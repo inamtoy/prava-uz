@@ -890,3 +890,38 @@ class ThemeTests(TestCase):
         self.assertEqual(self.client.get(reverse("admin:quiz_theme_change", args=[self.signs.pk])).status_code, 200)
         url = reverse("admin:quiz_question_changelist") + f"?theme__id__exact={self.signs.pk}"
         self.assertEqual(self.client.get(url).context["cl"].result_count, 25)
+
+
+class SignReferenceTests(TestCase):
+    """Yo'l belgilari ma'lumotnomasi: ma'lumot fayli, rasmlar, sahifalar."""
+
+    def test_data_is_complete(self):
+        from django.contrib.staticfiles import finders
+
+        from . import signs
+
+        groups = signs.groups()
+        self.assertEqual(len(groups), 7)
+        images = [i for g in groups for s in g["signs"] for i in s["images"]]
+        self.assertEqual([i["file"] for i in images if not finders.find(f"img/signs/{i['file']}")], [])
+        self.assertEqual(len(images), len({i["file"] for i in images}))
+        self.assertEqual(len(signs.credits()), len(images))
+        for credit in signs.credits():  # muallif va litsenziya — CC BY-SA talabi
+            self.assertTrue(credit["author"] and credit["license"], credit)
+        codes = [s["code"] for g in groups for s in g["signs"]]
+        self.assertEqual(len(codes), len(set(codes)))
+        self.assertFalse([s["code"] for g in groups for s in g["signs"] if not (s["name"] and s["text"])])
+
+    def test_page_is_public_and_practice_needs_login(self):
+        from results.tests import make_questions
+
+        page = self.client.get(reverse("sign_list"))
+        self.assertContains(page, "Toʻxtash taqiqlangan")
+        self.assertNotContains(page, "Belgilar boʻyicha mashq")  # mavzuda savol yo'q
+        theme = Theme.objects.create(name="Yoʻl belgilari", slug="belgilar")
+        make_questions(Topic.objects.create(name="1-bilet", slug="bilet-1"), 3)
+        Question.objects.update(theme=theme)
+        self.assertContains(self.client.get(reverse("sign_list")), "?next=")
+        self.client.force_login(User.objects.create_user("ali", "ali@example.com", "Kuchli-parol-2026"))
+        self.assertContains(self.client.get(reverse("sign_list")), reverse("theme_start", args=["belgilar"]))
+        self.assertContains(self.client.get(reverse("sign_credits")), "CC BY-SA")

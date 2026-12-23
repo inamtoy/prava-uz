@@ -287,3 +287,12 @@ app.osonprava.uz bilan solishtirishdan keyin tanlangan 1-bosqich. Mantiq `quiz/l
 - Mashq: `/mavzular/bolimlar/`, `Exam.MODE_THEME`, `services.start_theme` — 20 tagacha savol, avval hali to'g'ri yechilmaganlari (290 savollik mavzuni ham oxiriga yetkazsa bo'lsin). Foiz — mashqda kamida bir marta to'g'ri yechilganlar ulushi (biletlardagi bilan bir xil qoida).
 - API: `GET /themes/`, `POST /themes/<slug>/practice/`; sessiyadagi `topic` — bilet yoki mavzu nomi. Ilovada "Mashq" ekrani: Biletlar | Mavzular yorliqlari.
 - Admin: "Mavzular" bo'limi; savol mavzusi savol sahifasida o'zgartiriladi, ro'yxatda filtr bor.
+
+## Yo'l belgilari ma'lumotnomasi (2026-12-23)
+- `/belgilar/` (kirmaganlarga ham ochiq), API `GET /signs/`, ilovada "Yoʻl belgilari" ekrani. Qidiruv raqam yoki nom bo'yicha; "3.2" yozilsa 5.13.2 chiqmaydi (raqam so'z boshidan mos keladi).
+- **Matn manbasi:** VM 172-son qarori, 1-ilova (lex.uz/docs/-5953883, 2026-10-29 dagi 596-son o'zgarishigacha). Izohlar qisqartirib, o'z so'zimiz bilan yozilgan. Qoida o'zgarsa — `savollar/belgilar.txt` tahrirlanadi.
+- **Bazada emas, faylda** (`savollar/belgilar.json`): foydalanuvchiga bog'liq emas, kam o'zgaradi, so'rov ketmaydi. Yig'ish: `python tools/build_signs.py` (rasm + JSON, `--only-data` — faqat matn).
+- **Rasmlar:** Wikimedia Commons (public domain, CC0, CC BY-SA) → 480px WebP, `static/img/signs/`. Muallif va litsenziya `/belgilar/manba/` da va ilovada ko'rsatiladi — CC BY-SA talabi, olib tashlanmasin. Asl fayllar repoda yo'q: `python tools/fetch_signs.py` (sekin, 429 da kutadi).
+- Commons'da yo'q yoki rasmiysidan farq qiladigan 29 ta belgi o'zimiz chizilgan: `tools/sign_drawings.py`.
+- Vikipediyadagi raqamlar qarordan farq qiladi, qaror bo'yicha tuzatildi: 4.2.1/4.2.2 (chap/o'ng), 4.9.2/4.9.3, 5.10.x, 5.17.3/4, 5.19.2/3, 5.32.2/3, 5.34.1/2, 1.29 (tunnel).
+- 5.8.4 va 5.8.6: qarordagi jadvalda rasmlari nomiga teskari ("boshlanishi" ostida qo'shilayotgan tasma). Biz matnga mos qo'ydik: 5.8.4 — tasma ajraladi, 5.8.6 — tasma tugaydi.

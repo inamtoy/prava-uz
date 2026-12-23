@@ -463,3 +463,16 @@ class ThemeApiTests(ApiTestBase):
                          {"question_id": item["question_id"], "answer_id": item["answers"][0]["id"]}, format="json")
         self.assertEqual(self.client.get("/api/v1/home/").json()["current"]["topic"], "Yoʻl belgilari")
         self.assertEqual(self.client.post("/api/v1/themes/yoq/practice/").status_code, 404)
+
+
+class SignApiTests(ApiTestBase):
+    def test_signs(self):
+        self.assertEqual(self.client.get("/api/v1/signs/").status_code, 401)
+        self.auth()
+        with self.assertNumQueries(1):  # faqat token
+            data = self.client.get("/api/v1/signs/").json()
+        self.assertEqual(len(data["groups"]), 7)
+        sign = data["groups"][0]["signs"][0]
+        self.assertEqual(sign["code"], "1.1")
+        self.assertTrue(sign["images"][0]["url"].startswith("http"))
+        self.assertTrue(data["credits"][0]["license"])
