@@ -91,3 +91,13 @@ Map<String, dynamic> questionList({bool hidden = false}) => {
           },
       ],
     };
+
+List<Map<String, dynamic>> themesList() => [
+      for (final (slug, name, count, solved) in [
+        ('umumiy', 'Umumiy qoidalar va atamalar', 53, 53),
+        ('belgilar', 'Yoʻl belgilari', 290, 36),
+        ('manevr', 'Burilish, qayrilish va harakat boʻlaklari', 119, 0),
+        ('yuk', 'Yuk, yoʻlovchi tashish va shatakka olish', 69, 12),
+      ])
+        {'slug': slug, 'name': name, 'question_count': count, 'solved': solved, 'progress': (solved * 100 / count).round()},
+    ];

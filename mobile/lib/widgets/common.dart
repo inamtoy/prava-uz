@@ -31,9 +31,10 @@ void showNote(BuildContext context, String text) => ScaffoldMessenger.of(context
   ..hideCurrentSnackBar()
   ..showSnackBar(SnackBar(content: Text(text)));
 
-Future<void> startPractice(BuildContext context, String slug) async {
+/// Bilet (`topics`) yoki mavzu (`themes`) bo'yicha mashq.
+Future<void> startPractice(BuildContext context, String slug, {String kind = 'topics'}) async {
   try {
-    final session = await Api.instance.post('/topics/$slug/practice/');
+    final session = await Api.instance.post('/$kind/$slug/practice/');
     if (!context.mounted) return;
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => QuizScreen(session: session)));
   } catch (e) {

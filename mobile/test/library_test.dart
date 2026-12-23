@@ -10,6 +10,7 @@ import 'package:prava_uz/screens/quiz.dart';
 import 'package:prava_uz/screens/saved.dart';
 import 'package:prava_uz/screens/search.dart';
 import 'package:prava_uz/screens/settings.dart';
+import 'package:prava_uz/screens/topics.dart';
 
 import '../test_screens/fixtures.dart';
 
@@ -110,4 +111,16 @@ void main() {
         final now = DateTime.now();
         expect(posts.single.$2['exam_date'], DateTime(now.year, now.month, now.day).toIso8601String().substring(0, 10));
       }, {'/me/exam-date/': {'ok': true, 'exam_date': '2027-01-31', 'exam_days_left': 39}}));
+
+  testWidgets('Mavzular yorligʻi: roʻyxat ochiladi va mavzu boʻyicha mashq boshlanadi', (t) => run(() async {
+        await t.pumpWidget(const MaterialApp(home: TopicsScreen()));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Mavzular'));
+        await t.pumpAndSettle();
+        expect(find.text('36 / 290 savol · 12%'), findsOneWidget);
+        await t.tap(find.text('Yoʻl belgilari'));
+        await t.pumpAndSettle();
+        expect(posts.single.$1, '/themes/belgilar/practice/');
+        expect(find.byType(QuizScreen), findsOneWidget);
+      }, {'/topics/': topicsList(), '/themes/': themesList(), '/themes/belgilar/practice/': {'id': 1, 'mode': 'theme', 'items': [quizItem(7)]}}));
 }

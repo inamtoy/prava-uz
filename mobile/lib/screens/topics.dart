@@ -4,18 +4,48 @@ import '../api.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/ui.dart';
+import 'themes.dart';
 
 enum _Filter { all, fresh, active, done }
 
-/// Biletlar: tavsiya etilgan keyingi bilet, filtr chiplari (sonlari bilan) va katakchalar to'ri.
-class TopicsScreen extends StatefulWidget {
+/// Mashq bo'limi: ikki yorliq — biletlar va mavzular.
+class TopicsScreen extends StatelessWidget {
   const TopicsScreen({super.key});
 
   @override
-  State<TopicsScreen> createState() => _TopicsScreenState();
+  Widget build(BuildContext context) => DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('Mashq'),
+            bottom: TabBar(
+              indicatorSize: TabBarIndicatorSize.tab,
+              indicatorColor: AppColors.primaryText,
+              labelColor: AppColors.primaryText,
+              unselectedLabelColor: AppColors.ink3,
+              labelStyle: AppText.button,
+              unselectedLabelStyle: AppText.button.w(FontWeight.w500),
+              dividerColor: AppColors.line,
+              tabs: const [Tab(text: 'Biletlar'), Tab(text: 'Mavzular')],
+            ),
+          ),
+          body: const TabBarView(children: [_TicketsTab(), ThemesTab()]),
+        ),
+      );
 }
 
-class _TopicsScreenState extends State<TopicsScreen> {
+/// Biletlar: tavsiya etilgan keyingi bilet, filtr chiplari (sonlari bilan) va katakchalar to'ri.
+class _TicketsTab extends StatefulWidget {
+  const _TicketsTab();
+
+  @override
+  State<_TicketsTab> createState() => _TicketsTabState();
+}
+
+class _TicketsTabState extends State<_TicketsTab> with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true; // yorliq almashtirilganda qayta yuklanmasin
+
   late Future<List<dynamic>> _future = _load();
   _Filter _filter = _Filter.all;
   String? _opening; // ochilayotgan bilet (tugmada spinner)
@@ -60,9 +90,8 @@ class _TopicsScreenState extends State<TopicsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Biletlar')),
-      body: FutureBuilder<List<dynamic>>(
+    super.build(context);
+    return FutureBuilder<List<dynamic>>(
         future: _future,
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) return const SkeletonPage(grid: true);
@@ -153,8 +182,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
             ),
           );
         },
-      ),
-    );
+      );
   }
 }
 
@@ -230,7 +258,7 @@ class _TicketTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = topic['progress'] as int;
-    final done = p >= _TopicsScreenState._doneAt;
+    final done = p >= _TicketsTabState._doneAt;
     final started = p > 0 && !done;
     final (bg, fg, status, icon) = done
         ? (AppColors.successSoft, AppColors.success, 'tugagan', Icons.check_circle_rounded)

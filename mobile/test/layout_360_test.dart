@@ -14,6 +14,7 @@ import 'package:prava_uz/settings.dart';
 import 'package:prava_uz/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:prava_uz/screens/themes.dart';
 import 'package:prava_uz/screens/topics.dart';
 import 'package:prava_uz/screens/exam_start.dart';
 import 'package:prava_uz/screens/profile.dart';
@@ -116,6 +117,7 @@ final _routes = <String, Map<String, Object?>>{
   'saved': {'/saved/': questionList()},
   'saved-empty': {'/saved/': {'total': 0, 'answers_hidden': false, 'results': []}},
   'topics': {'/topics/': topicsList()},
+  'themes': {'/themes/': themesList()},
   'profile': {'/stats/': profileStats()},
   'exam-start': {'/config/': examConfig, '/exams/': {'current': {'id': 5, 'started_at': '2026-12-15T09:40:00Z'}}},
 };
@@ -174,6 +176,7 @@ void main() {
     'saved-empty': () => const SavedScreen(),
     'search': () => const SearchScreen(),
     'topics': () => const TopicsScreen(),
+    'themes': () => const Scaffold(body: ThemesTab()),
     'exam-start': () => const ExamStartScreen(),
     'profile': () => const ProfileScreen(),
   };
@@ -188,7 +191,7 @@ void main() {
   }
 
   // Katta shrift sozlamasi: yangi dizayndagi ekranlar 360px'da 1.3× va 2× shriftda ham overflow'siz
-  const bigText = ['saved', 'saved-empty', 'search', 'home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice', 'result', 'topics', 'exam-start', 'leaderboard', 'profile', 'login', 'register'];
+  const bigText = ['themes', 'saved', 'saved-empty', 'search', 'home-active', 'home-new', 'home-all-done', 'settings', 'profile-edit', 'quiz-exam', 'quiz-practice', 'result', 'topics', 'exam-start', 'leaderboard', 'profile', 'login', 'register'];
   for (final scale in [1.3, 2.0]) {
     for (final key in bigText) {
       testWidgets('360px shrift ${scale}x: $key', (tester) async {
