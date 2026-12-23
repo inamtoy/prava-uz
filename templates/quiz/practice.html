@@ -11,7 +11,7 @@
      data-start="{{ start_index }}">
 
   <header class="practice-bar">
-    <a href="{% url 'topic_list' %}" class="btn btn-ghost btn-icon practice-bar__back" aria-label="Biletlarga qaytish" title="Biletlarga qaytish">
+    <a href="{% if exam.theme_id %}{% url 'theme_list' %}{% else %}{% url 'topic_list' %}{% endif %}" class="btn btn-ghost btn-icon practice-bar__back" aria-label="{% if exam.theme_id %}Mavzularga{% else %}Biletlarga{% endif %} qaytish" title="{% if exam.theme_id %}Mavzularga{% else %}Biletlarga{% endif %} qaytish">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </a>
     <div class="practice-bar__info">

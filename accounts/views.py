@@ -71,7 +71,7 @@ def register(request):
 
 @login_required
 def profile(request):
-    finished = Exam.objects.filter(user=request.user, status__in=services.FINISHED_STATUSES).select_related("topic")
+    finished = Exam.objects.filter(user=request.user, status__in=services.FINISHED_STATUSES).select_related("topic", "theme")
     recent = list(finished.order_by("-started_at")[:10])
     chart_exams = list(finished.filter(mode=Exam.MODE_EXAM).order_by("-started_at")[:10])[::-1]
     return render(request, "accounts/profile.html", {

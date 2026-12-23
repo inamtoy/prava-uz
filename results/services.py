@@ -10,7 +10,7 @@ from django.db.models.functions import TruncDate
 from django.http import Http404
 from django.utils import timezone
 
-from quiz.models import Answer, Question, SavedQuestion, Topic
+from quiz.models import Answer, Question, SavedQuestion, Theme, Topic
 from quiz.utils import question_key
 
 from .models import Exam, ExamAnswer
@@ -26,13 +26,14 @@ class ExamExpired(ExamError):
     pass
 
 
-def _create_session(user, mode, questions, topic=None):
+def _create_session(user, mode, questions, topic=None, theme=None):
     if not questions:
         raise ExamError("Hozircha savollar mavjud emas.")
     exam = Exam.objects.create(
         user=user,
         mode=mode,
         topic=topic,
+        theme=theme,
         total_questions=len(questions),
         duration_seconds=settings.EXAM_DURATION_SECONDS,
     )
@@ -129,6 +130,42 @@ def start_saved(user):
     if not ids:
         raise ExamError("Saqlangan savollar yoʻq. Savol yonidagi belgini bosib saqlang.")
     return _create_session(user, Exam.MODE_SAVED, _pick_unique(ids))
+
+
+@transaction.atomic
+def start_theme(user, theme):
+    """Mavzu bo'yicha mashq: avval hali to'g'ri yechilmagan savollar, yetmasa — yechilganlaridan ham."""
+    ids = list(theme.questions.filter(is_active=True).values_list("id", flat=True))
+    if not ids:
+        raise ExamError("Bu mavzuda hozircha savollar yoʻq.")
+    solved = set(_solved_answers(user).filter(question__theme=theme).values_list("question_id", flat=True))
+    random.shuffle(ids)
+    ids.sort(key=lambda i: i in solved)
+    return _create_session(user, Exam.MODE_THEME, _pick_unique(ids), theme=theme)
+
+
+def theme_progress(user):
+    """Savoli bor mavzular ro'yxati: `question_count`, `solved` (mashqda kamida bir marta to'g'ri yechilgan) va `progress` (%)."""
+    solved = {
+        r["question__theme_id"]: r["n"]
+        for r in _solved_answers(user).filter(question__theme__isnull=False)
+        .values("question__theme_id").annotate(n=Count("question_id", distinct=True))
+    }
+    themes = list(
+        Theme.objects.annotate(question_count=Count("questions", filter=Q(questions__is_active=True)))
+        .filter(question_count__gt=0).order_by("order", "name")
+    )
+    for t in themes:
+        t.solved = solved.get(t.pk, 0)
+        t.progress = round(t.solved * 100 / t.question_count)
+    return themes
+
+
+def _solved_answers(user):
+    """Mashqda to'g'ri yechilgan faol savollar javoblari (bilet, mavzu va umumiy progress uchun bitta qoida)."""
+    return ExamAnswer.objects.filter(
+        exam__user=user, exam__mode__in=Exam.PRACTICE_MODES, is_correct=True, question__is_active=True
+    )
 
 
 def _pick_unique(ids):
@@ -263,7 +300,7 @@ def current_session(user):
     """Eng oxirgi tugallanmagan sessiya (imtihon yoki mashq) — "Davom ettirish" uchun. Muddati o'tgan imtihon yopiladi."""
     sessions = (
         Exam.objects.filter(user=user, status=Exam.STATUS_IN_PROGRESS)
-        .select_related("topic")
+        .select_related("topic", "theme")
         .annotate(answered=Count("items", filter=Q(items__selected_answer__isnull=False)))
         .order_by("-started_at", "-id")[:5]  # bir lahzada boshlangan bo'lsa — keyingisi
     )
@@ -343,12 +380,7 @@ def overall_progress(user, total=None):
     """Mashqda kamida bir marta to'g'ri yechilgan faol savollar ulushi. `total` — faol savollar soni (ma'lum bo'lsa)."""
     if total is None:
         total = Question.objects.filter(is_active=True).count()
-    solved = (
-        ExamAnswer.objects.filter(
-            exam__user=user, exam__mode__in=Exam.PRACTICE_MODES, is_correct=True, question__is_active=True
-        )
-        .values("question_id").distinct().count()
-    )
+    solved = _solved_answers(user).values("question_id").distinct().count()
     return {"total": total, "solved": solved, "percent": round(solved * 100 / total) if total else 0}
 
 
@@ -452,9 +484,7 @@ def user_stats(user):
 def topic_progress(user):
     """{topic_id: %} — biletdagi faol savollardan mashqda kamida bir marta to'g'ri yechilganlari ulushi."""
     solved = (
-        ExamAnswer.objects.filter(
-            exam__user=user, exam__mode__in=Exam.PRACTICE_MODES, is_correct=True, question__is_active=True
-        )
+        _solved_answers(user)
         .values("question__topic_id")
         .annotate(n=Count("question_id", distinct=True))
     )

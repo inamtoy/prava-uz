@@ -12,7 +12,7 @@ from results.dashboard import MIN_QUESTION_ANSWERS, MIN_TOPIC_ANSWERS, MIN_TOPIC
 from results.models import Exam, ExamAnswer
 
 from .forms import AnswerInlineFormSet
-from .models import Answer, Question, QuestionReport, Topic
+from .models import Answer, Question, QuestionReport, Theme, Topic
 
 FINISHED = (Exam.STATUS_FINISHED, Exam.STATUS_EXPIRED)
 SIDE = "prava-side"  # change_form.html bu fieldset'larni o'ng ustunga chiqaradi
@@ -179,13 +179,42 @@ class TopicAdmin(PravaListMixin, ModelAdmin):
         return format_html('<a class="prava-link" href="{}">Savollarni koʻrish →</a>', url)
 
 
+@admin.register(Theme)
+class ThemeAdmin(PravaListMixin, ModelAdmin):
+    list_display = ("name", "question_count", "order", "links")
+    ordering = ("order", "name")
+    prepopulated_fields = {"slug": ("name",)}
+    search_fields = ("name",)
+    fields = ("name", "slug", "order")
+    list_head_title = "Mavzular"
+    list_head_subtitle = "Savollarning mavzular boʻyicha boʻlinishi. Savol mavzusi savolning oʻz sahifasida oʻzgartiriladi."
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(_active_count=Count("questions", filter=Q(questions__is_active=True)))
+
+    def get_list_head(self, request):
+        return {
+            "count_label": f"{Theme.objects.count()} ta mavzu",
+            "actions": [{"label": "Yangi mavzu", "icon": "add", "style": "accent", "url": reverse("admin:quiz_theme_add")}],
+        }
+
+    @display(description="Savollar", ordering="_active_count")
+    def question_count(self, obj):
+        return format_html('<span class="prava-chip">{} ta faol</span>', obj._active_count)
+
+    @display(description="")
+    def links(self, obj):
+        url = reverse("admin:quiz_question_changelist") + f"?theme__id__exact={obj.pk}"
+        return format_html('<a class="prava-link" href="{}">Savollarni koʻrish →</a>', url)
+
+
 @admin.register(Question)
 class QuestionAdmin(PravaListMixin, ModelAdmin):
     inlines = [AnswerInline]
     list_display = ("thumbnail", "short_text", "topic_badge", "correct_answer", "correct_rate", "status_badge")
     list_display_links = ("thumbnail", "short_text")
-    list_filter = (("topic", RelatedDropdownFilter), "is_active", HasImageFilter, ExplanationFilter, HardFilter)
-    filter_params = ("topic__id__exact", "is_active__exact", "rasm", "izoh", "qiyin")
+    list_filter = (("topic", RelatedDropdownFilter), ("theme", RelatedDropdownFilter), "is_active", HasImageFilter, ExplanationFilter, HardFilter)
+    filter_params = ("topic__id__exact", "theme__id__exact", "is_active__exact", "rasm", "izoh", "qiyin")
     list_head_title = "Savollar"
     list_head_subtitle = "Imtihon savollari bazasi, biletlar va koʻrsatkichlarni boshqarish."
     list_filter_submit = True
@@ -204,7 +233,7 @@ class QuestionAdmin(PravaListMixin, ModelAdmin):
             "description": "Xato qilgan oʻquvchiga natija sahifasida koʻrsatiladi.",
         }),
         ("Nashr parametrlari", {"fields": ("is_active", "created_at"), "classes": [SIDE]}),
-        ("Bilet", {"fields": ("topic",), "classes": [SIDE]}),
+        ("Bilet va mavzu", {"fields": ("topic", "theme"), "classes": [SIDE]}),
         ("Savol rasmi", {"fields": ("image",), "classes": [SIDE]}),
         ("Savol statistikasi", {"fields": ("question_stats",), "classes": [SIDE, "prava-stats"]}),
     )

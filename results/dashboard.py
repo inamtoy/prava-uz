@@ -141,7 +141,7 @@ def _hardest_questions(limit=5):
 def _recent_exams(limit=6):
     return list(
         Exam.objects.filter(status__in=FINISHED)
-        .select_related("user", "topic")
+        .select_related("user", "topic", "theme")
         .order_by("-finished_at")[:limit]
     )
 

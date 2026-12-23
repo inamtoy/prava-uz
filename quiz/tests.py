@@ -6,8 +6,8 @@ from django.urls import reverse
 from accounts.models import User
 
 from . import library
-from .models import Answer, Question, QuestionReport, SavedQuestion, Topic
-from .utils import shuffled_answers
+from .models import Answer, Question, QuestionReport, SavedQuestion, Theme, Topic
+from .utils import shuffled_answers, theme_key
 
 
 class QuestionAdminTests(TestCase):
@@ -317,6 +317,7 @@ class QueryCountTests(TestCase):
         for i in range(start, start + topics):
             topic = Topic.objects.create(name=f"Mavzu {i}", slug=f"mavzu-{i}", order=i)
             make_questions(topic, per_topic, start=i * 100)
+            topic.questions.update(theme=Theme.objects.create(name=topic.name, slug=topic.slug, order=i))
             practice = services.start_practice(self.user, topic)
             for item in practice.items.select_related("question")[:3]:
                 services.save_answer(practice, item.question_id, item.question.answers.first().pk)
@@ -338,6 +339,7 @@ class QueryCountTests(TestCase):
             "practice": reverse("practice", args=[practice.pk]),
             "exam": reverse("exam", args=[open_exam.pk]),
             "home": reverse("home"),
+            "themes": reverse("theme_list"),
         }
         counts = {}
         for name, url in urls.items():
@@ -788,3 +790,103 @@ class LibraryTests(TestCase):
         self.client.post(url, {"action": "resolve", "_selected_action": [report.pk]})
         report.refresh_from_db()
         self.assertTrue(report.is_resolved)
+
+
+class ThemeTests(TestCase):
+    """Mavzular: ro'yxat, mashq, foiz va biriktirish komandasi."""
+
+    def setUp(self):
+        from results.tests import make_questions
+
+        self.user = User.objects.create_user("ali", "ali@example.com", "Kuchli-parol-2026")
+        self.client.force_login(self.user)
+        self.topic = Topic.objects.create(name="1-bilet", slug="bilet-1", order=1)
+        self.signs = Theme.objects.create(name="Yoʻl belgilari", slug="belgilar", order=1)
+        self.empty = Theme.objects.create(name="Boʻsh mavzu", slug="bosh", order=2)
+        self.questions = make_questions(self.topic, 30)
+        Question.objects.filter(pk__in=[q.pk for q in self.questions[:25]]).update(theme=self.signs)
+
+    def _solve(self, exam):
+        from results import services
+
+        for item in exam.items.select_related("question"):
+            services.save_answer(exam, item.question_id, item.question.answers.get(is_correct=True).pk)
+        return services.finish_exam(exam)
+
+    def test_list_hides_empty_themes_and_requires_login(self):
+        page = self.client.get(reverse("theme_list"))
+        self.assertContains(page, "Yoʻl belgilari")
+        self.assertContains(page, "0 / 25 savol")
+        self.assertNotContains(page, "Boʻsh mavzu")
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse("theme_list")).status_code, 302)
+
+    def test_practice_flow_and_result(self):
+        from results.models import Exam
+
+        self.client.post(reverse("theme_start", args=["belgilar"]))
+        exam = Exam.objects.get()
+        self.assertEqual((exam.mode, exam.theme, exam.total_questions), (Exam.MODE_THEME, self.signs, 20))
+        self.assertFalse(exam.items.exclude(question__theme=self.signs).exists())
+        self.assertContains(self.client.get(reverse("practice", args=[exam.pk])), "Yoʻl belgilari")
+        self._solve(exam)
+        self.assertContains(self.client.get(reverse("result", args=[exam.pk])), "Shu mavzudan yana mashq")
+        self.assertContains(self.client.get(reverse("theme_list")), "20 / 25 savol")
+        self.assertContains(self.client.get(reverse("profile")), "Yoʻl belgilari")
+
+    def test_unsolved_questions_come_first(self):
+        from results import services
+
+        first = self._solve(services.start_theme(self.user, self.signs))
+        done = set(first.items.values_list("question_id", flat=True))
+        second = services.start_theme(self.user, self.signs)
+        ids = set(second.items.values_list("question_id", flat=True))
+        self.assertEqual(len(ids - done), 5)  # qolgan 5 ta yangi savolning hammasi chiqdi
+        self.assertEqual(len(ids), 20)
+
+    def test_empty_or_unknown_theme(self):
+        self.assertRedirects(self.client.post(reverse("theme_start", args=["bosh"])), reverse("theme_list"))
+        self.assertEqual(self.client.post(reverse("theme_start", args=["yoq"])).status_code, 404)
+        self.assertEqual(self.client.get(reverse("theme_start", args=["belgilar"])).status_code, 405)
+
+    def test_assign_command_keeps_manual_changes(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from django.core.management import call_command
+
+        q1, q2, q3 = self.questions[:3]
+        Question.objects.update(theme=None)
+        Question.objects.filter(pk=q2.pk).update(theme=self.empty)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "m.json"
+            keys = [theme_key(q.text, q.image) for q in (q1, q2)]
+            path.write_text(json.dumps({"themes": [{"slug": "belgilar", "name": "X", "questions": keys}]}), encoding="utf-8")
+            with patch("quiz.management.commands.assign_themes.DATA_FILE", path):
+                out = io.StringIO()
+                call_command("assign_themes", stdout=out)
+                themes = [Question.objects.get(pk=q.pk).theme for q in (q1, q2, q3)]
+                self.assertEqual(themes, [self.signs, self.empty, None])
+                self.assertIn("Mavzusiz faol savollar: 28", out.getvalue())
+                call_command("assign_themes", force=True, stdout=out)
+                self.assertEqual(Question.objects.get(pk=q2.pk).theme, self.signs)
+
+    def test_data_file_is_consistent(self):
+        import json
+
+        from quiz.management.commands.assign_themes import DATA_FILE
+
+        themes = json.loads(DATA_FILE.read_text(encoding="utf-8"))["themes"]
+        keys = [k for t in themes for k in t["questions"]]
+        self.assertEqual(len(themes), 16)
+        self.assertEqual(len(keys), len(set(keys)))  # savol faqat bitta mavzuda
+
+    def test_admin_pages(self):
+        admin = User.objects.create_user("boss", "boss@example.com", "Kuchli-parol-2026", role="admin")
+        self.client.force_login(admin)
+        self.assertContains(self.client.get(reverse("admin:quiz_theme_changelist")), "25 ta faol")
+        self.assertEqual(self.client.get(reverse("admin:quiz_theme_change", args=[self.signs.pk])).status_code, 200)
+        url = reverse("admin:quiz_question_changelist") + f"?theme__id__exact={self.signs.pk}"
+        self.assertEqual(self.client.get(url).context["cl"].result_count, 25)

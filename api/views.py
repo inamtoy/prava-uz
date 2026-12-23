@@ -18,7 +18,7 @@ from rest_framework.throttling import AnonRateThrottle
 from accounts import lockout
 from accounts.forms import ExamDateForm, PasswordForm, ProfileForm, RegisterForm
 from quiz import library
-from quiz.models import Question, QuestionReport, Topic
+from quiz.models import Question, QuestionReport, Theme, Topic
 from results import services
 from results.models import Exam
 
@@ -203,6 +203,20 @@ def topics(request):
     return Response([s.topic_data(t, progress.get(t.pk, 0)) for t in qs])
 
 
+@api_view(["GET"])
+def themes(request):
+    return Response([s.theme_data(t) for t in services.theme_progress(request.user)])
+
+
+@api_view(["POST"])
+def theme_start(request, slug):
+    try:
+        exam = services.start_theme(request.user, get_object_or_404(Theme, slug=slug))
+    except services.ExamError as e:
+        return _error(str(e))
+    return Response(s.session_data(request, exam, _items(exam)), status=status.HTTP_201_CREATED)
+
+
 @api_view(["POST"])
 def daily_goal(request):
     try:
@@ -305,7 +319,7 @@ def practice_start(request, slug):
         exam = services.start_practice(request.user, topic)
     except services.ExamError as e:
         return _error(str(e))
-    exam = Exam.objects.select_related("topic").get(pk=exam.pk)
+    exam = Exam.objects.select_related("topic", "theme").get(pk=exam.pk)
     return Response(s.session_data(request, exam, _items(exam)), status=status.HTTP_201_CREATED)
 
 
@@ -333,7 +347,7 @@ def exam_current_or_start(request):
 
 @api_view(["GET"])
 def session(request, pk):
-    exam = get_object_or_404(Exam.objects.select_related("topic"), pk=pk, user=request.user)
+    exam = get_object_or_404(Exam.objects.select_related("topic", "theme"), pk=pk, user=request.user)
     if services.expire_if_needed(exam):
         exam.refresh_from_db()
     return Response(s.session_data(request, exam, _items(exam)))
@@ -365,13 +379,13 @@ def answer(request, pk):
 def finish(request, pk):
     exam = get_object_or_404(Exam, pk=pk, user=request.user)
     exam = services.finish_exam(exam)
-    exam = Exam.objects.select_related("topic").get(pk=exam.pk)
+    exam = Exam.objects.select_related("topic", "theme").get(pk=exam.pk)
     return Response(s.result_data(request, exam, _items(exam)))
 
 
 @api_view(["GET"])
 def result(request, pk):
-    exam = get_object_or_404(Exam.objects.select_related("topic"), pk=pk, user=request.user)
+    exam = get_object_or_404(Exam.objects.select_related("topic", "theme"), pk=pk, user=request.user)
     if services.expire_if_needed(exam):
         exam.refresh_from_db()
     if exam.is_in_progress:
@@ -386,7 +400,7 @@ def stats(request):
     st = services.user_stats(request.user)
     recent = (
         Exam.objects.filter(user=request.user, status__in=services.FINISHED_STATUSES)
-        .select_related("topic")
+        .select_related("topic", "theme")
         .order_by("-started_at")[:10]
     )
 

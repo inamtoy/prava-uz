@@ -1,5 +1,6 @@
 """Savollar bilan ishlash uchun umumiy yordamchilar."""
 
+import hashlib
 import random
 import re
 
@@ -16,6 +17,12 @@ def question_key(text, image):
     """
     name = getattr(image, "name", image) or ""
     return normalize_text(text), name
+
+
+def theme_key(text, image):
+    """savollar/mavzular.json dagi savol izi: matn (ortiqcha bo'sh joylarsiz) va rasm yo'li."""
+    name = getattr(image, "name", image) or ""
+    return hashlib.sha1(f"{' '.join(text.split())}|{name}".encode()).hexdigest()[:10]
 
 
 # Boshqa variantlarga o'rni bilan ishora qiladigan javoblar: "1 va 2.", "C va B javoblar toʻgʻri",

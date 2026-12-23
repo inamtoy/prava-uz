@@ -52,7 +52,7 @@
             <a class="action-row" href="{% if oc.is_exam %}{% url 'exam' oc.pk %}{% else %}{% url 'practice' oc.pk %}{% endif %}">
               <span class="action-row__icon"><i class="bi bi-{% if oc.is_exam %}stopwatch{% else %}play-circle{% endif %}" aria-hidden="true"></i></span>
               <span class="action-row__text">
-                <span class="action-row__title">Davom ettirish: {% if oc.is_exam %}Imtihon · {{ oc.minutes_left }} daqiqa qoldi{% elif oc.topic %}{{ oc.topic.name }}{% else %}{{ oc.get_mode_display }}{% endif %}</span>
+                <span class="action-row__title">Davom ettirish: {% if oc.is_exam %}Imtihon · {{ oc.minutes_left }} daqiqa qoldi{% elif oc.subject_name %}{{ oc.subject_name }}{% else %}{{ oc.get_mode_display }}{% endif %}</span>
                 <span class="action-row__meta">{{ oc.answered_count }} / {{ oc.total_questions }} savol yechildi</span>
               </span>
               <i class="bi bi-chevron-right" aria-hidden="true"></i>

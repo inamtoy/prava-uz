@@ -60,6 +60,7 @@ cp .env.example .env            # Windows: copy .env.example .env
 # .env ichida: DB_ENGINE=sqlite
 python manage.py migrate
 python manage.py seed_data
+python manage.py assign_themes   # savollarni 16 mavzuga ajratadi
 python manage.py runserver
 ```
 
@@ -87,7 +88,7 @@ Sayt: <http://127.0.0.1:8000/> · Admin: <http://127.0.0.1:8000/admin/>
    DB_PORT=5432
    ```
 
-3. `python manage.py migrate && python manage.py seed_data && python manage.py runserver`
+3. `python manage.py migrate && python manage.py seed_data && python manage.py assign_themes && python manage.py runserver`
 
 Drayver `psycopg[binary]` — Windows, macOS va Linux'da kompilyatsiyasiz oʻrnatiladi.
 
@@ -160,6 +161,7 @@ sudo -u prava cp deploy/env.production.example .env && sudo -u prava nano .env &
 sudo -u prava .venv/bin/python manage.py migrate
 sudo -u prava .venv/bin/python manage.py collectstatic --noinput
 sudo -u prava .venv/bin/python manage.py seed_data          # DEBUG=False: faqat biletlar va savollar (demo foydalanuvchisiz)
+sudo -u prava .venv/bin/python manage.py assign_themes      # savollarni mavzularga ajratadi
 sudo -u prava .venv/bin/python manage.py createsuperuser    # avtomatik role=admin
 sudo -u prava .venv/bin/python manage.py check --deploy
 

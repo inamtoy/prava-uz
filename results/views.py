@@ -7,7 +7,7 @@ from .models import Exam
 
 @login_required
 def result(request, pk):
-    exam = get_object_or_404(Exam.objects.select_related("topic"), pk=pk, user=request.user)
+    exam = get_object_or_404(Exam.objects.select_related("topic", "theme"), pk=pk, user=request.user)
     if services.expire_if_needed(exam):
         exam.refresh_from_db()
     if exam.is_in_progress:

@@ -197,6 +197,7 @@ UNFOLD = {
                 "title": "Kontent",
                 "items": [
                     {"title": "Biletlar", "icon": "menu_book", "link": reverse_lazy("admin:quiz_topic_changelist")},
+                    {"title": "Mavzular", "icon": "category", "link": reverse_lazy("admin:quiz_theme_changelist")},
                     {"title": "Savollar", "icon": "help", "link": reverse_lazy("admin:quiz_question_changelist"),
                      "active": lambda request: request.path.startswith(str(reverse_lazy("admin:quiz_question_changelist")))
                      and request.GET.get("rasm") != "bor"},

@@ -58,6 +58,16 @@ def topic_data(topic, progress=0):
     }
 
 
+def theme_data(theme):
+    return {
+        "slug": theme.slug,
+        "name": theme.name,
+        "question_count": theme.question_count,
+        "solved": theme.solved,
+        "progress": theme.progress,
+    }
+
+
 def answer_feedback(item, correct_answer):
     """Javob berilgan savol uchun natija: saytdagi /api/imtihon/<id>/javob/ bilan bir xil maydonlar."""
     return {
@@ -90,7 +100,7 @@ def exam_summary(exam):
         "id": exam.pk,
         "mode": exam.mode,
         "status": exam.status,
-        "topic": exam.topic.name if exam.topic_id else None,
+        "topic": exam.subject_name or None,  # bilet yoki mavzu nomi
         "started_at": timezone.localtime(exam.started_at).isoformat(),
         "total_questions": exam.total_questions,
         "score": exam.score,

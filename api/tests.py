@@ -7,7 +7,7 @@ from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 
 from accounts.models import User
-from quiz.models import Answer, Topic
+from quiz.models import Answer, Theme, Topic
 from results.models import Exam
 from results.tests import make_questions
 
@@ -444,3 +444,22 @@ class LibraryApiTests(ApiTestBase):
         self.assertEqual(past.status_code, 400)
         cleared = self.client.post("/api/v1/me/exam-date/", {"exam_date": None}, format="json")
         self.assertIsNone(cleared.json()["exam_date"])
+
+
+class ThemeApiTests(ApiTestBase):
+    def test_list_practice_and_resume_name(self):
+        theme = Theme.objects.create(name="Yoʻl belgilari", slug="belgilar", order=1)
+        self.topic.questions.update(theme=theme)
+        self.assertEqual(self.client.get("/api/v1/themes/").status_code, 401)
+        self.auth()
+        row = self.client.get("/api/v1/themes/").json()[0]
+        self.assertEqual((row["slug"], row["solved"], row["progress"]), ("belgilar", 0, 0))
+        r = self.client.post("/api/v1/themes/belgilar/practice/")
+        self.assertEqual(r.status_code, 201)
+        session = r.json()
+        self.assertEqual((session["mode"], session["topic"]), ("theme", "Yoʻl belgilari"))
+        item = session["items"][0]
+        self.client.post(f"/api/v1/sessions/{session['id']}/answer/",
+                         {"question_id": item["question_id"], "answer_id": item["answers"][0]["id"]}, format="json")
+        self.assertEqual(self.client.get("/api/v1/home/").json()["current"]["topic"], "Yoʻl belgilari")
+        self.assertEqual(self.client.post("/api/v1/themes/yoq/practice/").status_code, 404)

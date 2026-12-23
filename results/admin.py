@@ -41,7 +41,7 @@ class ExamAdmin(PravaListMixin, ModelAdmin):
     list_display_links = ("user_display",)
     list_filter = (("started_at", RangeDateFilter), "mode", ResultFilter, "status")
     list_filter_submit = True
-    list_select_related = ("user", "topic")
+    list_select_related = ("user", "topic", "theme")
     search_fields = ("user__username", "user__email", "user__first_name", "user__last_name")
     ordering = ("-started_at",)
     filter_params = ("natija", "mode__exact", "status__exact", "started_at_from", "started_at_to")
@@ -126,7 +126,7 @@ class ExamAdmin(PravaListMixin, ModelAdmin):
 
     @display(description="Rejim", ordering="mode")
     def mode_badge(self, obj):
-        topic = format_html('<span class="prava-muted">{}</span>', obj.topic.name) if obj.topic else ""
+        topic = format_html('<span class="prava-muted">{}</span>', obj.subject_name) if obj.subject_name else ""
         return format_html('<span class="prava-mode prava-mode--{}">{}</span>{}', obj.mode, obj.get_mode_display(), topic)
 
     @display(description="Ball va foiz", ordering="score")

@@ -12,12 +12,13 @@ class Exam(models.Model):
     MODE_PRACTICE = "practice"
     MODE_MISTAKES = "mistakes"
     MODE_SAVED = "saved"
+    MODE_THEME = "theme"
     MODE_CHOICES = [
         (MODE_EXAM, "Imtihon"), (MODE_PRACTICE, "Mashq"), (MODE_MISTAKES, "Xatolar ustida ishlash"),
-        (MODE_SAVED, "Saqlangan savollar"),
+        (MODE_SAVED, "Saqlangan savollar"), (MODE_THEME, "Mavzu boʻyicha mashq"),
     ]
     # Taymersiz, "o'tdi/o'tmadi"siz rejimlar — mashq ekrani va bilet progressi uchun
-    PRACTICE_MODES = (MODE_PRACTICE, MODE_MISTAKES, MODE_SAVED)
+    PRACTICE_MODES = (MODE_PRACTICE, MODE_MISTAKES, MODE_SAVED, MODE_THEME)
 
     STATUS_IN_PROGRESS = "in_progress"
     STATUS_FINISHED = "finished"
@@ -30,7 +31,8 @@ class Exam(models.Model):
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="exams", verbose_name="foydalanuvchi")
     mode = models.CharField("rejim", max_length=20, choices=MODE_CHOICES, default=MODE_EXAM)
-    topic = models.ForeignKey("quiz.Topic", on_delete=models.SET_NULL, null=True, blank=True, related_name="exams", verbose_name="mavzu")
+    topic = models.ForeignKey("quiz.Topic", on_delete=models.SET_NULL, null=True, blank=True, related_name="exams", verbose_name="bilet")
+    theme = models.ForeignKey("quiz.Theme", on_delete=models.SET_NULL, null=True, blank=True, related_name="exams", verbose_name="mavzu")
     started_at = models.DateTimeField("boshlangan", auto_now_add=True)
     finished_at = models.DateTimeField("yakunlangan", null=True, blank=True)
     duration_seconds = models.PositiveIntegerField("davomiyligi (s)", default=1500)
@@ -47,6 +49,12 @@ class Exam(models.Model):
 
     def __str__(self):
         return f"#{self.pk} {self.user} — {self.get_mode_display()}"
+
+    @property
+    def subject_name(self):
+        """Mashq nimadan: bilet yoki mavzu nomi (bo'lmasa bo'sh)."""
+        subject = self.topic or self.theme
+        return subject.name if subject else ""
 
     @property
     def is_exam(self):

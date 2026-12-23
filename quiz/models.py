@@ -18,8 +18,26 @@ class Topic(models.Model):
         return self.name
 
 
+class Theme(models.Model):
+    """Savol mavzusi (yo'l belgilari, chorrahalar...). `Topic` — bilet; har savolning bileti ham, mavzusi ham bor."""
+
+    name = models.CharField("nomi", max_length=200)
+    slug = models.SlugField("slug", max_length=200, unique=True)
+    order = models.PositiveIntegerField("tartib", default=0)
+
+    class Meta:
+        db_table = "savol_mavzulari"
+        ordering = ["order", "name"]
+        verbose_name = "mavzu"
+        verbose_name_plural = "mavzular"
+
+    def __str__(self):
+        return self.name
+
+
 class Question(models.Model):
     topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="questions", verbose_name="bilet")
+    theme = models.ForeignKey(Theme, on_delete=models.SET_NULL, null=True, blank=True, related_name="questions", verbose_name="mavzu")
     text = models.TextField("savol matni")
     image = models.ImageField("rasm", upload_to="questions/", blank=True, null=True)
     explanation = models.TextField("izoh", blank=True)

@@ -3,6 +3,10 @@
 {% block title %}Biletlar — Prava Quiz{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/quiz.css' %}">{% endblock %}
 {% block content %}
+<nav class="segment" aria-label="Mashq turi">
+  <a href="{% url 'topic_list' %}" class="segment__item is-active" aria-current="page">Biletlar</a>
+  <a href="{% url 'theme_list' %}" class="segment__item">Mavzular</a>
+</nav>
 <header class="topics-head">
   <div>
     <span class="kicker">Oʻquv moduli</span>

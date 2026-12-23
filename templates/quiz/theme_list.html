@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Mavzular — Prava Quiz{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/quiz.css' %}">{% endblock %}
+{% block content %}
+<nav class="segment" aria-label="Mashq turi">
+  <a href="{% url 'topic_list' %}" class="segment__item">Biletlar</a>
+  <a href="{% url 'theme_list' %}" class="segment__item is-active" aria-current="page">Mavzular</a>
+</nav>
+<header class="topics-head">
+  <div>
+    <h1 class="display topics-head__title">Mavzular</h1>
+    <p class="topics-head__lead">Bitta mavzuni ketma-ket mashq qiling. Har safar 20 tagacha savol, avval hali toʻgʻri yechmaganlaringiz chiqadi.</p>
+  </div>
+</header>
+{% if themes %}
+<ul class="theme-grid" role="list">
+  {% for t in themes %}
+  <li>
+    <form method="post" action="{% url 'theme_start' t.slug %}">
+      {% csrf_token %}
+      <button type="submit" class="theme-card" aria-label="{{ t.name }}: {{ t.question_count }} ta savoldan {{ t.solved }} tasi yechilgan. Mashqni boshlash">
+        <span class="theme-card__name">{{ t.name }}</span>
+        <span class="theme-card__meta tabular"><span>{{ t.solved }} / {{ t.question_count }} savol</span><strong>{{ t.progress }}%</strong></span>
+        <span class="bar bar--thin" aria-hidden="true"><span class="bar__fill" style="width: {{ t.progress }}%"></span></span>
+      </button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+  <span class="empty-state__icon"><i class="bi bi-journal-x" aria-hidden="true"></i></span>
+  <h3>Mavzular hali tayyor emas</h3>
+  <p>Hozircha biletlar boʻyicha mashq qiling.</p>
+  <a href="{% url 'topic_list' %}" class="btn btn-primary">Biletlarga oʻtish</a>
+</div>
+{% endif %}
+{% endblock %}

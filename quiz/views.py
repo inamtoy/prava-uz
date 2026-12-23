@@ -14,7 +14,7 @@ from results import services
 from results.models import Exam
 
 from . import library
-from .models import Question, QuestionReport, Topic
+from .models import Question, QuestionReport, Theme, Topic
 
 
 def home(request):
@@ -100,6 +100,22 @@ def topic_list(request):
         "overall_progress": round(solved * 100 / total_questions) if total_questions else 0,
         "weakest_topics": services.user_stats(request.user)["weakest_topics"],
     })
+
+
+@login_required
+def theme_list(request):
+    return render(request, "quiz/theme_list.html", {"themes": services.theme_progress(request.user)})
+
+
+@login_required
+@require_POST
+def theme_start(request, slug):
+    try:
+        exam = services.start_theme(request.user, get_object_or_404(Theme, slug=slug))
+    except services.ExamError as e:
+        messages.warning(request, str(e))
+        return redirect("theme_list")
+    return redirect("practice", pk=exam.pk)
 
 
 @login_required
@@ -215,14 +231,14 @@ def question_report(request, pk):
 
 @login_required
 def practice(request, pk):
-    exam = get_object_or_404(Exam.objects.select_related("topic"), pk=pk, user=request.user, mode__in=Exam.PRACTICE_MODES)
+    exam = get_object_or_404(Exam.objects.select_related("topic", "theme"), pk=pk, user=request.user, mode__in=Exam.PRACTICE_MODES)
     if not exam.is_in_progress:
         return redirect("result", pk=exam.pk)
     items = _session_items(exam)
     answered = sum(1 for i in items if i.selected_answer_id)
     return render(request, "quiz/practice.html", {
         "exam": exam,
-        "title": exam.topic.name if exam.topic_id else exam.get_mode_display(),
+        "title": exam.subject_name or exam.get_mode_display(),
         "items": items,
         "answered_count": answered,
         "report_reasons": QuestionReport.REASON_CHOICES,

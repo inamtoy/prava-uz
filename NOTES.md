@@ -280,3 +280,10 @@ app.osonprava.uz bilan solishtirishdan keyin tanlangan 1-bosqich. Mantiq `quiz/l
 - **Imtihon sanasi** — `User.exam_date` (bugundan 2 yilgacha), bosh sahifada "Imtihongacha N kun". O'tib ketsa yana "sanani belgilang" chiqadi.
 - API: `GET/POST /saved/`, `GET /questions/search/`, `POST /questions/<id>/save/`, `POST /questions/<id>/report/`, `POST /me/exam-date/`.
 - Ilovaga `flutter_localizations` (Flutter SDK tarkibida) qo'shildi — sana tanlash oynasi o'zbekcha chiqishi uchun.
+
+## Savollar mavzular bo'yicha (2026-12-23)
+- `Topic` = **bilet** (o'zgarmadi), `Theme` = **mavzu** (`savol_mavzulari` jadvali, 16 ta). `Question.theme` ixtiyoriy; har savol bitta mavzuda.
+- Taqsimot qo'lda tuzilgan va foydalanuvchi ko'rib chiqqan: `savollar/mavzular.json`. Savol ID emas, matn + rasm izi (`theme_key`) bo'yicha topiladi. Bazaga: `python manage.py assign_themes` (mavzusi bor savolga tegmaydi, `--force` — fayldagidek qiladi). Yangi o'rnatishda `seed_data` dan keyin ishga tushiriladi.
+- Mashq: `/mavzular/bolimlar/`, `Exam.MODE_THEME`, `services.start_theme` — 20 tagacha savol, avval hali to'g'ri yechilmaganlari (290 savollik mavzuni ham oxiriga yetkazsa bo'lsin). Foiz — mashqda kamida bir marta to'g'ri yechilganlar ulushi (biletlardagi bilan bir xil qoida).
+- API: `GET /themes/`, `POST /themes/<slug>/practice/`; sessiyadagi `topic` — bilet yoki mavzu nomi. Ilovada "Mashq" ekrani: Biletlar | Mavzular yorliqlari.
+- Admin: "Mavzular" bo'limi; savol mavzusi savol sahifasida o'zgartiriladi, ro'yxatda filtr bor.
