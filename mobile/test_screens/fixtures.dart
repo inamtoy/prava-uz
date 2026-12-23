@@ -101,3 +101,47 @@ List<Map<String, dynamic>> themesList() => [
       ])
         {'slug': slug, 'name': name, 'question_count': count, 'solved': solved, 'progress': (solved * 100 / count).round()},
     ];
+
+Map<String, dynamic> signsData() => {
+      'practice_theme': 'belgilar',
+      'groups': [
+        {
+          'slug': 'ogohlantiruvchi',
+          'name': 'Ogohlantiruvchi belgilar',
+          'short': 'Ogohlantiruvchi',
+          'summary': 'Oldinda xavfli joy borligini bildiradi.',
+          'signs': [
+            {
+              'code': '1.11.1, 1.11.2',
+              'name': 'Xavfli burilish',
+              'text': 'Radiusi kichik yoki koʻrinishi cheklangan burilish.',
+              'search': '1.11.1, 1.11.2 1.11.1 1.11.2 xavfli burilish',
+              'images': [
+                {'code': '1.11.1', 'url': 'https://example.test/a.webp'},
+                {'code': '1.11.2', 'url': 'https://example.test/b.webp'},
+              ],
+            },
+          ],
+        },
+        {
+          'slug': 'taqiqlovchi',
+          'name': 'Taqiqlovchi belgilar',
+          'short': 'Taqiqlovchi',
+          'summary': 'Harakatni taqiqlaydi yoki cheklaydi.',
+          'signs': [
+            {
+              'code': '3.33',
+              'name': 'Portlovchi va tez alangalanuvchi yuk tashiyotgan transport harakati taqiqlangan',
+              'text': 'Portlovchi yoki tez yonuvchi yuk ortgan transport kirmaydi.',
+              'search': '3.33 3.33 portlovchi va tez alangalanuvchi yuk',
+              'images': [
+                {'code': '3.33', 'url': 'https://example.test/c.webp'},
+              ],
+            },
+          ],
+        },
+      ],
+      'credits': [
+        {'code': '3.33', 'title': 'RU road sign 3.33.svg', 'author': 'Muallif', 'license': 'CC BY-SA 3.0', 'license_url': 'https://creativecommons.org/licenses/by-sa/3.0/', 'url': 'https://commons.wikimedia.org/wiki/File:RU_road_sign_3.33.svg'},
+      ],
+    };

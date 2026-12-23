@@ -10,6 +10,7 @@ import 'package:prava_uz/screens/quiz.dart';
 import 'package:prava_uz/screens/saved.dart';
 import 'package:prava_uz/screens/search.dart';
 import 'package:prava_uz/screens/settings.dart';
+import 'package:prava_uz/screens/signs.dart';
 import 'package:prava_uz/screens/topics.dart';
 
 import '../test_screens/fixtures.dart';
@@ -123,4 +124,36 @@ void main() {
         expect(posts.single.$1, '/themes/belgilar/practice/');
         expect(find.byType(QuizScreen), findsOneWidget);
       }, {'/topics/': topicsList(), '/themes/': themesList(), '/themes/belgilar/practice/': {'id': 1, 'mode': 'theme', 'items': [quizItem(7)]}}));
+
+  testWidgets('Yoʻl belgilari: qidiruv, guruh, katta rasm va mashq', (t) => run(() async {
+        await t.pumpWidget(const MaterialApp(home: SignsScreen()));
+        await t.pumpAndSettle();
+        expect(find.text('Xavfli burilish'), findsOneWidget);
+        await t.enterText(find.byType(TextField), '3.3');
+        await t.pumpAndSettle();
+        expect(find.text('Xavfli burilish'), findsNothing);
+        expect(find.text('3.33'), findsOneWidget);
+        await t.enterText(find.byType(TextField), 'yoʻq belgi');
+        await t.pumpAndSettle();
+        expect(find.text('Bunday belgi topilmadi'), findsOneWidget);
+        await t.enterText(find.byType(TextField), '');
+        await t.pumpAndSettle();
+        await t.tap(find.widgetWithText(ChoiceChip, 'Ogohlantiruvchi'));
+        await t.pumpAndSettle();
+        expect(find.text('3.33'), findsNothing);
+        await t.tap(find.text('Xavfli burilish'));
+        await t.pumpAndSettle();
+        expect(find.text('Radiusi kichik yoki koʻrinishi cheklangan burilish.'), findsOneWidget);
+        await t.tapAt(const Offset(20, 20));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Belgilar boʻyicha mashq'));
+        await t.pumpAndSettle();
+        expect(posts.single.$1, '/themes/belgilar/practice/');
+      }, {'/signs/': signsData(), '/themes/belgilar/practice/': {'id': 1, 'mode': 'theme', 'items': [quizItem(7)]}}));
+
+  test('Belgi raqami soʻz boshidan mos keladi', () {
+    expect(signMatches('3.20 quvib otish', normalizeSignQuery('3.2')), isTrue);
+    expect(signMatches('5.13.2 bekat', normalizeSignQuery('3.2')), isFalse);
+    expect(signMatches('3.20 quvib otish', normalizeSignQuery('Quvib oʻtish')), isTrue);
+  });
 }

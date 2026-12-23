@@ -9,6 +9,7 @@ import 'quiz.dart';
 import 'saved.dart';
 import 'search.dart';
 import 'settings.dart';
+import 'signs.dart';
 
 /// Bosh ekran: keyingi bilet (hero), davom ettirish/xatolar, bugungi maqsad va hafta, umumiy tayyorgarlik.
 class HomeScreen extends StatefulWidget {
@@ -113,6 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onSaved: () => _push(const SavedScreen()),
                 onSearch: () => _push(const SearchScreen()),
                 onExamDate: _examDate,
+                onSigns: () => _push(const SignsScreen()),
               ),
             );
           },
@@ -142,6 +144,7 @@ class HomeDashboard extends StatelessWidget {
     this.onSaved,
     this.onSearch,
     this.onExamDate,
+    this.onSigns,
     this.busy = false,
   });
 
@@ -149,7 +152,7 @@ class HomeDashboard extends StatelessWidget {
   final VoidCallback? onDrive;
 
   /// null bo'lsa tegishli karta/tugma ko'rsatilmaydi.
-  final VoidCallback? onSaved, onSearch, onExamDate;
+  final VoidCallback? onSaved, onSearch, onExamDate, onSigns;
 
   final Map<String, dynamic> data;
   final String userName;
@@ -197,6 +200,15 @@ class HomeDashboard extends StatelessWidget {
       if (mistakes > 0) _MistakesRow(count: mistakes, onTap: busy ? null : onMistakes),
       // Eski serverda bu maydonlar yo'q — kartalar chiqmaydi
       if (onSaved != null && data.containsKey('saved_count')) _SavedRow(count: data['saved_count'] as int, onTap: busy ? null : onSaved),
+      if (onSigns != null)
+        ActionCard(
+          icon: Icons.signpost_outlined,
+          color: AppColors.primaryText,
+          background: AppColors.primarySoft,
+          title: 'Yoʻl belgilari',
+          subtitle: 'Rasmi va maʼnosi bilan',
+          onTap: busy ? null : onSigns,
+        ),
       if (onExamDate != null && data.containsKey('exam_days_left'))
         _ExamDateRow(date: data['exam_date'] as String?, daysLeft: data['exam_days_left'] as int?, onTap: busy ? null : onExamDate),
       if (onDrive != null) DriveCard(onTap: busy ? null : onDrive),
