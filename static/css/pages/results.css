@@ -143,8 +143,8 @@
   display: block; margin-bottom: .125rem;
   font-family: var(--font-display); font-size: .6875rem; font-weight: 700; 
 }
-.answer-option.is-wrong .mistake__label { color: var(--danger-600); }
-.answer-option.is-correct .mistake__label { color: #0E6B33; }
+.answer-option.is-wrong .mistake__label { color: var(--explain-danger-ink); }
+.answer-option.is-correct .mistake__label { color: var(--explain-success-ink); }
 .mistake__unanswered {
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem;
   padding: .875rem 1rem; border: 2px dashed var(--line); border-radius: 14px;

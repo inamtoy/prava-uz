@@ -1,4 +1,4 @@
-/* Yo'l belgilari: raqam yoki nom bo'yicha qidiruv (sahifadagi kartalar ustida). */
+/* Yo'l belgilari: raqam yoki nom bo'yicha qidiruv va karta bosilganda tafsilot oynasi. */
 (function () {
   "use strict";
   const input = document.getElementById("sign-search");
@@ -30,4 +30,34 @@
 
   input.addEventListener("input", filter);
   if (input.value) filter(); // "Orqaga" bosilganda brauzer matnni tiklaydi
+
+  // Belgi ustiga bosilganda batafsil modal oyna ochish
+  const modalEl = document.getElementById("signModal");
+  const modalImages = document.getElementById("signModalImages");
+  const modalTitle = document.getElementById("signModalTitle");
+  const modalText = document.getElementById("signModalText");
+
+  if (modalEl && window.bootstrap) {
+    cards.forEach((card) => {
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      function openModal() {
+        const nameEl = card.querySelector(".sign-card__name");
+        const textEl = card.querySelector(".sign-card__text");
+        const imgsEl = card.querySelector(".sign-card__images");
+        modalTitle.innerHTML = nameEl ? nameEl.innerHTML : "";
+        modalText.textContent = textEl ? textEl.textContent : "";
+        modalImages.innerHTML = imgsEl ? imgsEl.innerHTML : "";
+        modalImages.querySelectorAll("img").forEach((img) => img.removeAttribute("loading"));
+        window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      }
+      card.addEventListener("click", openModal);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal();
+        }
+      });
+    });
+  }
 })();

@@ -9,10 +9,10 @@
 .exam-top {
   position: sticky; top: 0; z-index: 1030;
   height: var(--exam-top-h);
-  background: rgba(255, 255, 255, .95);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid var(--line);
+  background: var(--glass-bg);
+  backdrop-filter: saturate(1.5) blur(14px);
+  -webkit-backdrop-filter: saturate(1.5) blur(14px);
+  border-bottom: 1px solid var(--nav-border);
 }
 .exam-top__inner {
   height: 100%;
@@ -69,7 +69,9 @@
   position: sticky; top: var(--exam-top-h); z-index: 20;
   margin: 0 calc(-1 * var(--gutter));
   padding: .5rem calc(var(--gutter) - 4px) .375rem;
-  background: rgba(255, 255, 255, .97);
+  background: var(--glass-bg);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
 }
@@ -164,7 +166,7 @@
   }
   .exam-map {
     padding: 1.5rem;
-    background: var(--surface); border: 0;
+    background: var(--surface); border: 1px solid var(--card-border);
     border-radius: var(--radius); box-shadow: var(--shadow-sm);
   }
   .exam-map__head {

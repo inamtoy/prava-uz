@@ -21,7 +21,10 @@
 </header>
 
 <div class="signs-tools">
-  <input type="search" id="sign-search" class="signs-search" placeholder="Raqam yoki nom: 3.27, burilish" aria-label="Belgi raqami yoki nomi" autocomplete="off">
+  <div class="signs-search-wrap">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <input type="search" id="sign-search" class="signs-search" placeholder="Raqam yoki nom: 3.27, burilish" aria-label="Belgi raqami yoki nomi" autocomplete="off">
+  </div>
   <nav class="signs-nav" aria-label="Belgi guruhlari">
     {% for g in groups %}<a class="signs-nav__item" href="#{{ g.slug }}">{{ g.short }}</a>{% endfor %}
   </nav>
@@ -55,5 +58,16 @@
 </div>
 
 <p class="signs-source">Manba: <a href="https://lex.uz/docs/-5953883" rel="noopener">Vazirlar Mahkamasining 2022-yil 12-apreldagi 172-son qarori</a>. Izohlar soddalashtirilgan. <a href="{% url 'sign_credits' %}">Rasmlar manbasi</a></p>
+
+<div class="modal fade" id="signModal" tabindex="-1" aria-labelledby="signModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Yopish"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <div class="sign-modal__images" id="signModalImages"></div>
+      <h2 class="sign-modal__title" id="signModalTitle"></h2>
+      <p class="sign-modal__text" id="signModalText"></p>
+    </div>
+  </div>
+</div>
 {% endblock %}
 {% block extra_js %}<script src="{% static 'js/signs.js' %}"></script>{% endblock %}

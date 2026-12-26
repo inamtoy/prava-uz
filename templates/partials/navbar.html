@@ -15,6 +15,7 @@
       </ul>
     </nav>
     <div class="site-nav__actions">
+      <button type="button" class="btn btn-ghost btn-icon theme-toggle" data-theme-toggle aria-label="Tungi rejimga oʻtish" title="Tungi rejim" aria-pressed="false"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
       {% if user.is_authenticated %}
         <a class="btn btn-ghost btn-icon" href="{% url 'question_search' %}" aria-label="Savol qidirish" title="Savol qidirish"><i class="bi bi-search" aria-hidden="true"></i></a>
         <div class="dropdown">
