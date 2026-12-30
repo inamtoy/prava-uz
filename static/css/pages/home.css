@@ -1,8 +1,10 @@
-/* Bosh sahifa — dizayn tizimi v2 (mobil ilovaning bosh ekrani bilan bir xil) */
+/* Bosh sahifa & Premium EdTech Dashboard (2+3 gibrid dizayn) */
 .home { padding-top: 1.5rem; padding-bottom: 3rem; }
-@media (min-width: 992px) { .home { padding-top: 2.5rem; } }
+@media (min-width: 992px) { .home { padding-top: 2rem; padding-bottom: 3.5rem; } }
 
-/* 1. Sarlavha + yo'nalish ko'rsatkichi */
+/* =====================================================================
+   MEHMON BOSH SAHIFASI (kirilmagan foydalanuvchi)
+   ===================================================================== */
 .home-top { position: relative; display: grid; gap: 2rem; align-items: center; }
 .home-top::before {
   content: ""; position: absolute; z-index: -1; inset: -3rem -1rem auto; height: 420px; pointer-events: none;
@@ -21,38 +23,28 @@
   color: var(--on-primary-soft); background: var(--primary-50);
   border: 1px solid rgba(0, 88, 204, .14); border-radius: var(--radius-pill);
 }
-.home-top__eyebrow::before {
-  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary);
-}
+.home-top__eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
 .home-top h1 { margin-bottom: 1.125rem; max-width: 18ch; letter-spacing: -.025em; }
 .home-top__lead { margin: 0; max-width: 46ch; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-500); }
 
-/* Ko'k yo'nalishlar paneli (hero) — gradient va glass qatorlar */
 .route-sign {
-  position: relative; overflow: hidden;
-  padding: .625rem;
-  background: var(--primary-grad);
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-primary);
+  position: relative; overflow: hidden; padding: .625rem;
+  background: var(--primary-grad); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-primary);
 }
 .route-sign::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 92% 8%, rgba(255, 255, 255, .18), transparent 46%);
 }
 .route-sign__row {
-  position: relative; z-index: 1;
-  display: flex; align-items: center; gap: 1rem;
-  min-height: 76px; padding: .875rem 1rem;
-  color: #fff; text-decoration: none; border-radius: 16px;
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 1rem;
+  min-height: 76px; padding: .875rem 1rem; color: #fff; text-decoration: none; border-radius: 16px;
   transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 .route-sign__row + .route-sign__row::before {
   content: ""; position: absolute; left: 1rem; right: 1rem; top: 0; height: 1px; background: rgba(255, 255, 255, .16);
 }
-.route-sign__row:hover, .route-sign__row:focus-visible {
-  background: rgba(255, 255, 255, .14); color: #fff; outline: none; transform: translateX(2px);
-}
+.route-sign__row:hover, .route-sign__row:focus-visible { background: rgba(255, 255, 255, .14); color: #fff; outline: none; transform: translateX(2px); }
 .route-sign__row:hover::before, .route-sign__row:hover + .route-sign__row::before { opacity: 0; }
 .route-sign__icon {
   flex: 0 0 auto; display: grid; place-items: center; width: 46px; height: 46px;
@@ -63,11 +55,10 @@
 .route-sign__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
 .route-sign__title { font-weight: 700; font-size: 1.125rem; line-height: 1.25; }
 .route-sign__meta { font-size: .875rem; color: var(--on-primary-muted); }
-.route-sign__arrow { flex: 0 0 auto; font-size: 1.25rem; opacity: .88; transition: transform var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
+.route-sign__arrow { flex: 0 0 auto; font-size: 1.25rem; opacity: .88; transition: transform var(--t-fast) var(--ease); }
 .route-sign__row:hover .route-sign__arrow { transform: translateX(4px); opacity: 1; }
 .route-sign__row:hover .bi-arrow-down { transform: translateY(3px); }
 
-/* 2. Imtihon shartlari — raqamli plitkalar */
 .rules { display: grid; gap: .875rem; margin-top: 2.25rem; }
 @media (min-width: 768px) { .rules { grid-template-columns: repeat(3, 1fr); } }
 .rules__item {
@@ -85,8 +76,281 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 3. Biletlar to'ri */
-.tickets { margin-top: 2.5rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+/* =====================================================================
+   KIRGAN FOYDALANUVCHI DASHBOARDI
+   ===================================================================== */
+.dash { display: grid; gap: 1.25rem; }
+
+/* 1. Salomlashish qatori */
+.dash-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .875rem 1.25rem;
+}
+.dash-head__intro { min-width: 0; }
+.dash-head__title {
+  margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.025em;
+  display: flex; align-items: center; gap: .375rem;
+}
+.dash-wave { font-size: .9em; }
+.dash-head__sub { margin: .25rem 0 0; font-size: .9375rem; color: var(--ink-500); }
+.dash-head__badges { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.dash-pill {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 40px; padding: 0 .9375rem;
+  font-size: .875rem; font-weight: 600; text-decoration: none;
+  border-radius: var(--radius-pill); border: 1px solid var(--card-border);
+  background: var(--surface); color: var(--ink-700);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.dash-pill--streak {
+  background: var(--warning-50); border-color: rgba(245, 158, 11, .28); color: var(--warning-text);
+}
+.dash-pill--streak strong { font-variant-numeric: tabular-nums; }
+.dash-pill--date:hover {
+  color: var(--primary); border-color: var(--primary); transform: translateY(-1px); box-shadow: var(--shadow);
+}
+.dash-pill--date strong { color: var(--primary); }
+
+/* 2. 4 ta KPI statistika kartasi */
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+@media (min-width: 992px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
+.kpi-card {
+  display: flex; flex-direction: column; gap: .375rem;
+  padding: 1rem 1.125rem;
+  background: var(--surface); border: 1px solid var(--card-border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+.kpi-card__top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.kpi-card__label { font-size: .8125rem; font-weight: 600; color: var(--ink-500); }
+.kpi-card__icon {
+  flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 10px; font-size: 1rem;
+}
+.kpi-card__icon--blue { background: var(--primary-50); color: var(--primary); }
+.kpi-card__icon--green { background: var(--success-50); color: var(--success); }
+.kpi-card__icon--amber { background: var(--warning-50); color: var(--warning-text); }
+.kpi-card__icon--indigo { background: rgba(99, 102, 241, .12); color: #4F46E5; }
+[data-theme="dark"] .kpi-card__icon--indigo { background: rgba(129, 140, 248, .18); color: #A5B4FC; }
+.kpi-card__value {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700; line-height: 1.1; letter-spacing: -.03em; color: var(--ink-900);
+}
+.kpi-card__value small { font-size: .5em; font-weight: 600; color: var(--ink-500); letter-spacing: 0; }
+.kpi-card__meta { margin: 0; font-size: .8rem; color: var(--ink-500); }
+.kpi-card__meta strong { color: var(--ink-700); }
+.kpi-card__bar {
+  height: 6px; margin-top: .25rem; border-radius: var(--radius-pill);
+  background: var(--track); overflow: hidden;
+}
+.kpi-card__bar i { display: block; height: 100%; border-radius: inherit; background: #4F46E5; transition: width 400ms var(--ease); }
+[data-theme="dark"] .kpi-card__bar i { background: #818CF8; }
+
+/* 3. Ikki teng balandlikdagi ustun */
+.dash-grid { display: grid; gap: 1rem; align-items: stretch; }
+.dash-main, .dash-side { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+@media (min-width: 992px) {
+  .dash-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.25rem; }
+}
+
+/* Asosiy ko'k karta (Keyingi bilet) */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.5rem;
+  background: var(--primary-grad);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-primary);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 88% 12%, rgba(255, 255, 255, .2), transparent 46%);
+}
+.hero__road { position: absolute; right: 0; bottom: 0; pointer-events: none; }
+.hero__in { position: relative; z-index: 1; }
+.hero__badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .3rem .75rem; margin-bottom: 1rem;
+  font-size: .78rem; font-weight: 600; color: #fff;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: var(--radius-pill);
+}
+.hero__row { display: flex; align-items: center; gap: 1.125rem; flex-wrap: wrap; }
+.hero__num {
+  margin: 0; font-size: clamp(3.25rem, 6vw, 4.75rem); font-weight: 700;
+  line-height: .95; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+}
+.hero__info { min-width: 0; flex: 1 1 180px; }
+.hero__title { margin: 0 0 .25rem; font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-weight: 700; line-height: 1.2; color: #fff; }
+.hero__desc { margin: 0; font-size: .9375rem; color: var(--on-primary-muted); }
+.hero__bar {
+  width: 100%; max-width: 340px; height: 7px; margin-top: 1rem;
+  border-radius: var(--radius-pill); background: rgba(255, 255, 255, .2); overflow: hidden;
+}
+.hero__bar i { display: block; height: 100%; background: #fff; border-radius: inherit; transition: width 400ms var(--ease); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.375rem; }
+.hero__actions form { margin: 0; }
+.hero__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .625rem 1.5rem; width: auto;
+  font: inherit; font-size: .95rem; font-weight: 700; color: var(--primary-600); text-decoration: none;
+  background: #fff; border: 0; border-radius: var(--radius-btn); cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .25);
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+[data-theme="dark"] .hero__btn { color: #1E3A8A; }
+.hero__btn:hover { background: #F1F5FF; color: var(--primary-600); transform: translateY(-1px); box-shadow: 0 12px 24px -6px rgba(0, 0, 0, .3); }
+.hero__btn:active { transform: scale(.97); }
+.hero__hint { display: inline-flex; align-items: center; gap: .35rem; font-size: .8125rem; color: var(--on-primary-muted); }
+@media (min-width: 992px) { .hero { padding: 2rem; } }
+
+/* Boshqa ochiq sessiya banneri */
+.resume-banner {
+  display: flex; align-items: center; gap: .875rem; padding: .875rem 1rem;
+  background: var(--primary-50); border: 1px solid rgba(0, 88, 204, .2);
+  border-radius: var(--radius); color: var(--on-primary-soft); text-decoration: none;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.resume-banner:hover { color: var(--on-primary-soft); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.resume-banner__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.resume-banner__body strong { font-size: .9375rem; }
+.resume-banner__body span { font-size: .8125rem; opacity: .85; }
+
+/* Tezkor o'tish kartalari (2x2 setka) */
+.quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.quick-card__form { margin: 0; display: flex; }
+.quick-card {
+  display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 76px;
+  padding: .875rem 1rem; text-align: left; font: inherit; color: var(--ink-900); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--card-border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.quick-card--btn { cursor: pointer; }
+.quick-card--empty { opacity: .82; }
+a.quick-card:hover, .quick-card--btn:hover {
+  color: var(--ink-900); transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--line-strong);
+}
+.quick-card__icon {
+  flex: 0 0 auto; display: grid; place-items: center; width: 42px; height: 42px;
+  border-radius: 12px; font-size: 1.2rem;
+}
+.quick-card__icon--blue { background: var(--primary-50); color: var(--primary); }
+.quick-card__icon--red { background: var(--danger-50); color: var(--danger); }
+.quick-card__icon--amber { background: var(--warning-50); color: var(--warning-text); }
+.quick-card__icon--green { background: var(--success-50); color: var(--success); }
+.quick-card__icon--indigo { background: rgba(99, 102, 241, .12); color: #4F46E5; }
+[data-theme="dark"] .quick-card__icon--indigo { background: rgba(129, 140, 248, .18); color: #A5B4FC; }
+.quick-card__body { min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
+.quick-card__title { font-size: .9rem; font-weight: 700; line-height: 1.25; }
+.quick-card__meta { font-size: .78rem; color: var(--ink-500); line-height: 1.3; }
+.quick-card__meta strong { color: var(--ink-900); }
+@media (max-width: 479.98px) {
+  .quick-card { flex-direction: column; align-items: flex-start; gap: .5rem; }
+}
+
+/* Imtihonga tayyorgarlik — aylana (ring) ko'rsatkich */
+.prep-card { display: flex; align-items: center; gap: 1.125rem; padding: 1.25rem; }
+.prep-card__ring-wrap { flex: 0 0 auto; }
+.prep-card__ring { --size: 86px; --stroke: 3.6; }
+.prep-card__body { flex: 1 1 auto; min-width: 0; }
+.prep-card__title { margin: 0 0 .2rem; font-size: 1rem; font-weight: 700; }
+.prep-card__count { margin: 0 0 .625rem; font-size: .875rem; color: var(--ink-500); }
+.prep-card__count strong { color: var(--ink-900); }
+.prep-card__bar { height: 10px; }
+.prep-card__tip { margin: .625rem 0 0; font-size: .78rem; color: var(--ink-500); line-height: 1.4; }
+
+/* Bugungi maqsad + haftalik faollik */
+.goal { flex: 1 1 auto; display: flex; flex-direction: column; padding: 1.25rem; }
+.goal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.goal__title { margin: 0; font-size: 1rem; font-weight: 700; }
+.goal__sub { margin: .125rem 0 0; font-size: .8125rem; color: var(--ink-500); }
+.goal__sub strong { color: var(--ink-900); }
+.goal__count { margin: 0; font-size: .875rem; color: var(--ink-500); white-space: nowrap; }
+.goal__count strong { font-size: 1.375rem; color: var(--ink-900); }
+.goal__bar { height: 9px; margin-bottom: 1.125rem; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .375rem; margin: 0; padding: 0; list-style: none; }
+.week__day { display: flex; flex-direction: column; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 500; color: var(--ink-500); }
+.week__dot {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 12px; background: var(--surface-2); color: var(--ink-700);
+  border: 1.5px solid transparent; font-size: .8125rem; font-weight: 700;
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.week__day:hover .week__dot { transform: translateY(-2px); border-color: var(--line-strong); }
+.week__day.is-done .week__dot { background: var(--success); color: #fff; font-size: 1rem; border-color: transparent; }
+.week__day.is-today { color: var(--primary); font-weight: 700; }
+.week__day.is-today:not(.is-done) .week__dot {
+  background: var(--primary-50); color: var(--primary);
+  border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 88, 204, .14);
+}
+.week__day.is-future .week__dot { opacity: .5; }
+.goal__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  margin-top: auto; padding-top: 1rem;
+  border-top: 1px solid var(--divider); font-size: .8125rem;
+}
+.goal__edit { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: var(--primary); }
+.goal__streak { font-weight: 700; color: var(--warning-text); }
+
+/* Imtihon sanasi kartasi */
+.exam-date-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.25rem; text-decoration: none; color: var(--ink-900);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.exam-date-card:hover { color: var(--ink-900); transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+.exam-date-card__left { display: flex; align-items: center; gap: .875rem; min-width: 0; }
+.exam-date-card__label { display: block; font-size: .9375rem; font-weight: 700; }
+.exam-date-card__meta { display: block; font-size: .8rem; color: var(--ink-500); }
+.exam-date-card__right { display: flex; align-items: baseline; gap: .25rem; color: var(--primary); flex-shrink: 0; }
+.exam-date-card__num { font-family: var(--font-display); font-size: 1.875rem; font-weight: 700; line-height: 1; }
+.exam-date-card__unit { font-size: .8rem; font-weight: 600; color: var(--ink-500); }
+
+/* 4. Zaif mavzular + Oxirgi natijalar */
+.insights-grid { display: grid; gap: 1rem; }
+@media (min-width: 992px) { .insights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
+.insight-card { display: flex; flex-direction: column; padding: 1.25rem; }
+.insight-card__head {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--divider);
+}
+.insight-card__head h2 { margin: 0; font-size: 1.0625rem; font-weight: 700; }
+.insight-card__link { display: inline-flex; align-items: center; gap: .3rem; font-size: .8125rem; font-weight: 600; color: var(--primary); }
+.insight-empty {
+  flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: .5rem; padding: 1.5rem 1rem; color: var(--ink-500);
+}
+.insight-empty .bi { font-size: 1.75rem; color: var(--ink-300); }
+.insight-empty p { margin: 0; max-width: 34ch; font-size: .875rem; line-height: 1.5; }
+
+.weak-mini-list, .recent-mini-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
+.weak-mini { display: flex; align-items: center; gap: .875rem; }
+.weak-mini__info { flex: 1 1 auto; min-width: 0; }
+.weak-mini__row { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .35rem; font-size: .875rem; }
+.weak-mini__name { font-weight: 600; color: var(--ink-900); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.weak-mini__pct { font-weight: 700; color: var(--ink-700); }
+.weak-mini__pct.is-low { color: var(--danger); }
+
+.recent-mini {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: .625rem .75rem; border-radius: 12px; background: var(--surface-2);
+  text-decoration: none; color: var(--ink-900);
+  transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.recent-mini:hover { background: var(--primary-50); color: var(--ink-900); transform: translateX(2px); }
+.recent-mini__info { min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
+.recent-mini__name { font-size: .875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-mini__date { font-size: .75rem; color: var(--ink-500); }
+.recent-mini__score { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; font-size: .875rem; }
+
+/* =====================================================================
+   BILETLAR SETKASI
+   ===================================================================== */
+.tickets { margin-top: 2.25rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
 .tickets__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: .875rem; padding: 0 .25rem; }
 .tickets__head h2 { margin: 0; font-size: 1.25rem; }
 .tickets__hint { margin: 0; color: var(--ink-500); font-size: .9375rem; }
@@ -110,103 +374,34 @@
 .ticket:active { transform: scale(.94); }
 .ticket__num { font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .ticket__bar { position: absolute; left: 0; bottom: 0; height: 4px; width: var(--p, 0%); background: var(--primary); border-radius: 0 4px 0 0; }
-.ticket:hover, .ticket:focus-visible {
-  color: var(--primary); border-color: var(--primary);
-  transform: translateY(-2px); box-shadow: var(--shadow); outline: none;
-}
+.ticket:hover, .ticket:focus-visible { color: var(--primary); border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); outline: none; }
 .ticket.is-part { background: var(--primary-50); border-color: rgba(0, 88, 204, .22); color: var(--on-primary-soft); }
-.ticket.is-done {
-  background: var(--success); border-color: transparent; color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(5, 150, 105, .45);
-}
+.ticket.is-done { background: var(--success); border-color: transparent; color: #fff; box-shadow: 0 6px 16px -6px rgba(5, 150, 105, .45); }
 .ticket.is-done .ticket__bar { display: none; }
 .ticket.is-done:hover { filter: brightness(1.06); color: #fff; border-color: transparent; }
 
-/* 0. Bosh ekran (kirgan foydalanuvchi) */
-.dash { margin-bottom: .5rem; }
-.dash-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
-.dash-head__title { margin: 0; font-size: 1.375rem; letter-spacing: -.02em; }
-.dash-head__sub { margin: .125rem 0 0; font-size: .8125rem; color: var(--ink-500); }
-.dash-head__avatar { width: 48px; height: 48px; font-size: 1.125rem; }
-.dash-head__avatar:hover { color: var(--on-primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
-@media (min-width: 768px) {
-  .dash-head__title { font-size: 1.75rem; }
-  .dash-head__sub { font-size: .9375rem; }
+/* =====================================================================
+   IXCHAM ANDROID ILOVA CTA BANNERI
+   ===================================================================== */
+.app-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-top: 2rem; padding: 1rem 1.25rem;
+  background: var(--primary-50);
+  border: 1px solid rgba(0, 88, 204, .18);
+  border-radius: var(--radius);
 }
-
-.dash-grid { display: grid; gap: .75rem; }
-.dash-main, .dash-side { display: grid; gap: .75rem; align-content: start; min-width: 0; }
-@media (min-width: 992px) { .dash-grid { grid-template-columns: 1.25fr 1fr; gap: 1rem; } .dash-main, .dash-side { gap: 1rem; } }
-
-/* Hero: keyingi bilet */
-.hero {
-  position: relative; overflow: hidden; color: #fff;
-  background: var(--primary-grad); border-radius: var(--radius-lg); padding: 20px;
-  box-shadow: var(--shadow-primary);
+[data-theme="dark"] .app-banner {
+  background: rgba(59, 130, 246, .12);
+  border-color: rgba(59, 130, 246, .28);
 }
-.hero__road { position: absolute; right: 0; top: 0; opacity: .38; }
-.hero__in { position: relative; }
-.hero__in > p { padding-right: 80px; }
-.hero__sub { margin: 0; font-size: .8125rem; color: var(--on-primary-muted); }
-.hero__num { margin: 0; font-size: 3.75rem; font-weight: 700; line-height: 1.05; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
-.hero__title { margin: .25rem 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
-.hero__bar { width: 60%; height: 4px; margin-top: .5rem; border-radius: 4px; background: var(--primary-600); overflow: hidden; }
-.hero__bar i { display: block; height: 100%; background: #fff; border-radius: inherit; }
-.hero__btn {
-  display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; margin-top: 18px;
-  font: inherit; font-size: 1rem; font-weight: 700; color: var(--primary-600); text-decoration: none;
-  background: #fff; border: 0; border-radius: var(--radius-btn); cursor: pointer;
-  transition: transform .12s var(--ease), background-color var(--t-fast) var(--ease);
+.app-banner__left { display: flex; align-items: center; gap: .875rem; min-width: 0; }
+.app-banner__icon {
+  flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 12px; background: var(--primary); color: #fff; font-size: 1.35rem;
 }
-.hero__btn:hover { background: var(--primary-50); color: var(--primary-600); }
-.hero__btn:active { transform: scale(.97); }
-.hero__btn:focus-visible { box-shadow: 0 0 0 3px rgba(255, 255, 255, .6); }
-@media (min-width: 992px) {
-  .hero { min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
-  .hero__road { width: 190px; height: auto; }
-  .hero__num { font-size: 5rem; }
-  .hero__btn { max-width: 360px; }
+.app-banner__title { display: block; font-size: .95rem; font-weight: 700; color: var(--ink-900); }
+.app-banner__meta { display: block; font-size: .8125rem; color: var(--ink-500); }
+.app-banner__btn { flex-shrink: 0; min-height: 42px; padding: .5rem 1.125rem; }
+@media (max-width: 575.98px) {
+  .app-banner__btn { width: 100%; }
 }
-
-/* Amal qatori: davom ettirish, xatolar, ilova */
-.action-row {
-  display: flex; align-items: center; gap: .875rem; width: 100%; min-height: 64px;
-  padding: .75rem 1rem; text-align: left; font: inherit; color: var(--ink-900); text-decoration: none;
-  background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius);
-  box-shadow: var(--shadow-sm); cursor: pointer;
-  transition: box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
-}
-.action-row:hover { color: var(--ink-900); box-shadow: var(--shadow); border-color: var(--line-strong); transform: translateY(-1px); }
-.action-row:active { transform: scale(.98); }
-.action-row__icon {
-  flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
-  font-size: 1.25rem; color: var(--primary); background: var(--primary-50);
-}
-.action-row--danger .action-row__icon { color: var(--danger); background: var(--danger-50); }
-.action-row__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
-.action-row__title { font-weight: 700; font-size: .9375rem; overflow-wrap: anywhere; }
-.action-row__meta { font-size: .8125rem; color: var(--ink-500); }
-.action-row__meta strong { color: var(--ink-900); }
-.action-row > .bi { flex: 0 0 auto; font-size: 1.125rem; color: var(--ink-300); }
-.home-app { margin-top: 1rem; }
-
-/* Bugungi maqsad + hafta */
-.goal__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .5rem; }
-.goal__title { margin: 0; font-size: .9375rem; font-weight: 700; }
-.goal__count { margin: 0; font-size: .75rem; color: var(--ink-500); }
-.goal__count strong { font-size: 1.25rem; color: var(--ink-900); font-variant-numeric: tabular-nums; }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; margin: .875rem 0 0; padding: 0; list-style: none; }
-.week__day { display: flex; flex-direction: column; align-items: center; gap: .25rem; font-size: .6875rem; color: var(--ink-500); }
-.week__dot {
-  display: grid; place-items: center; width: 32px; height: 32px;
-  border-radius: 50%; background: var(--surface-2); color: #fff; font-size: .9rem;
-}
-.week__day.is-done .week__dot { background: var(--primary); }
-.week__day.is-today { color: var(--primary); font-weight: 700; }
-.week__day.is-today:not(.is-done) .week__dot { background: none; box-shadow: inset 0 0 0 2px var(--primary); }
-.goal__edit { display: inline-block; margin-top: .75rem; font-size: .8125rem; font-weight: 500; }
-
-/* Imtihonga tayyorgarlik */
-.overall__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
-.overall__title { font-weight: 500; }
-.overall__meta { font-size: .8125rem; color: var(--ink-500); font-variant-numeric: tabular-nums; }
