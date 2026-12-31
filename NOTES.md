@@ -296,3 +296,9 @@ app.osonprava.uz bilan solishtirishdan keyin tanlangan 1-bosqich. Mantiq `quiz/l
 - Commons'da yo'q yoki rasmiysidan farq qiladigan 29 ta belgi o'zimiz chizilgan: `tools/sign_drawings.py`.
 - Vikipediyadagi raqamlar qarordan farq qiladi, qaror bo'yicha tuzatildi: 4.2.1/4.2.2 (chap/o'ng), 4.9.2/4.9.3, 5.10.x, 5.17.3/4, 5.19.2/3, 5.32.2/3, 5.34.1/2, 1.29 (tunnel).
 - 5.8.4 va 5.8.6: qarordagi jadvalda rasmlari nomiga teskari ("boshlanishi" ostida qo'shilayotgan tasma). Biz matnga mos qo'ydik: 5.8.4 — tasma ajraladi, 5.8.6 — tasma tugaydi.
+
+## Biletlar 20 savollik bo'ldi (2026-12-31)
+- Foydalanuvchi qarori: `TICKET_QUESTION_COUNT` 15 → 20 (imtihondagi savollar soni bilan bir xil). 1350 faol savol → 68 bilet, oxirgisida 10 ta.
+- Ishlab turgan bazada: `python manage.py regroup_tickets` (ko'rsatadi) → zaxira → `--apply`. `seed_data --reset` ishlatilmaydi — u izohlar va tarixni o'chiradi.
+- Eski mashqlar yangi biletlarga to'g'ri kelmaydi: ularning `topic` i bo'shatiladi (tarixda "Mashq" deb ko'rinadi, ball o'zgarmaydi). `ticket_progress` biletdagi hamma faol savol mashqda o'tilgan bo'lsa ham biletni yechilgan deb sanaydi.
+- `savollar/izohlar/bilet_NNN.json` nomlari eski (15 talik) raqamlar bo'yicha; import `question_id` bilan ishlaydi, ta'sir qilmaydi.

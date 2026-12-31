@@ -53,3 +53,19 @@ _APOSTROPHES = re.compile("[ʻʼ‘’'`´]")
 def search_text(s):
     """Qidiruv uchun: kichik harf, bitta bo'sh joy, tutuq belgilarisiz ("to'g'ri", "toʻgʻri" va "togri" bir xil)."""
     return _APOSTROPHES.sub("", normalize_text(s))
+
+
+def split_tickets(items, size, is_active):
+    """Berilgan tartibda biletlarga bo'lish: har biletda `size` ta faol savol (oxirgisida qolgani).
+
+    Nofaol savollar o'z o'rnidagi biletga qo'shiladi, lekin hisobga kirmaydi.
+    """
+    ticket, active = [], 0
+    for item in items:
+        ticket.append(item)
+        active += bool(is_active(item))
+        if active == size:
+            yield ticket
+            ticket, active = [], 0
+    if ticket:
+        yield ticket

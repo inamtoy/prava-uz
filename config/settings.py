@@ -130,7 +130,7 @@ LOGIN_LOCK_SECONDS = 15 * 60
 EXAM_QUESTION_COUNT = 20
 EXAM_DURATION_SECONDS = 25 * 60
 EXAM_MAX_MISTAKES = 2
-TICKET_QUESTION_COUNT = 15  # seed_data: Excel savollari 15 tadan biletlarga bo'linadi
+TICKET_QUESTION_COUNT = 20  # biletdagi faol savollar soni; o'zgarsa: manage.py regroup_tickets --apply
 PRACTICE_QUESTION_COUNT = 20
 MISTAKES_CLEAR_STREAK = 2  # "Xatolarim": savol ketma-ket shuncha marta to'g'ri yechilsa ro'yxatdan chiqadi
 
