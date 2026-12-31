@@ -73,15 +73,15 @@ class SeedDataTests(TestCase):
             err = io.StringIO()
             call_command("seed_data", stdout=io.StringIO(), stderr=err)
             call_command("seed_data", stdout=io.StringIO(), stderr=io.StringIO())
-            # 1357 faol savol 15 tadan: 90 ta to'liq bilet + 7 savolli oxirgi bilet
-            self.assertEqual(Topic.objects.count(), 91)
+            # 1357 faol savol 20 tadan: 67 ta to'liq bilet + 17 savolli oxirgi bilet
+            self.assertEqual(Topic.objects.count(), 68)
             self.assertEqual(Topic.objects.get(slug="bilet-1").name, "1-bilet")
             active = list(
                 Topic.objects.annotate(n=Count("questions", filter=Q(questions__is_active=True)))
                 .order_by("order").values_list("n", flat=True)
             )
-            self.assertEqual(active[:-1], [15] * 90)
-            self.assertEqual(active[-1], 7)
+            self.assertEqual(active[:-1], [20] * 67)
+            self.assertEqual(active[-1], 17)
             # 1382 qator, 95-bilet 4-savolda to'g'ri javob belgilanmagan — o'tkazib yuboriladi
             self.assertEqual(Question.objects.count(), 1381)
             self.assertIn("95-bilet, 4-savol", err.getvalue())
@@ -98,6 +98,60 @@ class SeedDataTests(TestCase):
             self.assertTrue(first.answers.get(is_correct=True).text.startswith("“Nogiron”"))
             self.assertEqual(User.objects.get(username="demo").exams.count(), 3)
             self.assertTrue(User.objects.get(username="admin").is_staff)
+
+
+class RegroupTicketsTests(TestCase):
+    """Biletlar 15 talikdan 20 talikka o'tkaziladi: savollar, tarix va yechilgan biletlar saqlanadi."""
+
+    def setUp(self):
+        from results import services
+        from results.tests import make_questions
+
+        self.services = services
+        self.user = User.objects.create_user("ali", "ali@example.com", "Kuchli-parol-2026")
+        self.topics = [Topic.objects.create(name=f"{n}-bilet", slug=f"bilet-{n}", order=n) for n in range(1, 5)]
+        for i, topic in enumerate(self.topics):
+            make_questions(topic, 15, start=i * 100)
+        self.ids = list(Question.objects.order_by("id").values_list("id", flat=True))
+
+    def _run(self, *args):
+        from django.core.management import call_command
+
+        with self.settings(TICKET_QUESTION_COUNT=20):
+            call_command("regroup_tickets", *args, stdout=io.StringIO())
+
+    def _solve(self, topic):
+        exam = self.services.start_practice(self.user, topic)
+        for item in exam.items.select_related("question"):
+            self.services.save_answer(exam, item.question_id, item.question.answers.get(is_correct=True).pk)
+        return self.services.finish_exam(exam)
+
+    def test_regroups_and_keeps_questions(self):
+        Question.objects.filter(pk=self.ids[3]).update(is_active=False)
+        self._run("--apply")
+        # Nofaol savol birinchi biletda qoladi, lekin 20 taga kirmaydi
+        sizes = [t.questions.count() for t in Topic.objects.order_by("order")]
+        self.assertEqual(sizes, [21, 20, 19])
+        self.assertEqual(list(Question.objects.order_by("topic__order", "id").values_list("id", flat=True)), self.ids)
+
+    def test_dry_run_changes_nothing(self):
+        self._run()
+        self.assertEqual([t.questions.count() for t in Topic.objects.order_by("order")], [15] * 4)
+
+    def test_history_and_solved_tickets_survive(self):
+        exams = [self._solve(t) for t in self.topics[:2]]  # 30 ta savol: yangi 1-bilet to'liq, 2-bilet yarim
+        self._run("--apply")
+        progress = self.services.ticket_progress(self.user)
+        self.assertEqual((progress["solved"], progress["total"]), (1, 3))
+        self.assertEqual(progress["next"]["slug"], "bilet-2")
+        exams[0].refresh_from_db()
+        self.assertIsNone(exams[0].topic)
+        self.assertEqual((exams[0].score, exams[0].items.count()), (15, 15))
+        # Qayta ishga tushirilsa yangi mashqlarning bileti saqlanadi
+        new = self._solve(Topic.objects.get(slug="bilet-2"))
+        self._run("--apply")
+        new.refresh_from_db()
+        self.assertEqual(new.topic.slug, "bilet-2")
 
 
 class UzApostropheTests(TestCase):

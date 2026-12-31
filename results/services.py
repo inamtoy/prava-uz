@@ -258,7 +258,8 @@ def ticket_progress(user):
 
     `next` — tartib bo'yicha birinchi yechilmagan bilet (bosh ekrandagi asosiy tugma uchun).
 
-    Bilet yechilgan: shu bilet bo'yicha mashq yakunlangan yoki undagi hamma savolga javob berilgan.
+    Bilet yechilgan: shu bilet bo'yicha mashq yakunlangan yoki undagi hamma savolga javob berilgan;
+    yoki biletdagi hamma faol savol turli bilet mashqlarida o'tilgan (biletlar qayta bo'lingandan keyin ham saqlanadi).
     Bilet bo'yicha boshlangan (kamida 1 javobli) ochiq mashq bo'lsa — `session` (davom ettirish uchun).
     Hamma bilet yechilgan bo'lsa `next` = None.
     """
@@ -268,17 +269,28 @@ def ticket_progress(user):
         .order_by("order", "name")
     )
     sessions = (
-        Exam.objects.filter(user=user, mode=Exam.MODE_PRACTICE, topic__isnull=False)
+        Exam.objects.filter(user=user, mode=Exam.MODE_PRACTICE)
         .annotate(answered=Count("items", filter=Q(items__selected_answer__isnull=False)))
         .values("id", "topic_id", "status", "total_questions", "answered")
         .order_by("-started_at")
     )
-    solved, open_session = set(), {}
+    solved, open_session, regrouped = set(), {}, False
     for e in sessions:
+        if e["topic_id"] is None:  # biletlar qayta bo'lingunga qadar yechilgan mashq (regroup_tickets)
+            regrouped = True
+            continue
         if e["status"] != Exam.STATUS_IN_PROGRESS or (e["total_questions"] and e["answered"] >= e["total_questions"]):
             solved.add(e["topic_id"])
         elif e["answered"] > 0:
             open_session.setdefault(e["topic_id"], e)  # eng oxirgisi
+    if regrouped:
+        covered = dict(
+            ExamAnswer.objects.filter(exam__user=user, exam__mode=Exam.MODE_PRACTICE, question__is_active=True)
+            .filter(Q(exam__status__in=FINISHED_STATUSES) | Q(selected_answer__isnull=False))
+            .values_list("question__topic_id")
+            .annotate(n=Count("question_id", distinct=True))
+        )
+        solved.update(t.pk for t in topics if covered.get(t.pk, 0) >= t.question_count)
     solved_count = sum(1 for t in topics if t.pk in solved)
     for topic in topics:
         if topic.pk in solved:
