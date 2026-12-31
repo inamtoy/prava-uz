@@ -445,6 +445,20 @@ class HomeDashboardViewTests(ServiceTestBase):
         self.assertContains(resp, "Xatolar ustida ishlash")
         self.assertContains(resp, "<strong>1</strong> ta savolni qayta yeching", html=False)
 
+    def test_home_statistics_match_services(self):
+        exam = services.start_practice(self.user, self.topic_b)
+        self.answer_all(exam, 6)  # 15 tadan 6 tasi to'g'ri
+        services.finish_exam(exam)
+        dashboard = self.client.get(reverse("home")).context["dashboard"]
+        answers = dashboard["answers"]
+        self.assertEqual((answers["total"], answers["correct"], answers["wrong"], answers["percent"]), (15, 6, 9, 40))
+        self.assertEqual([(w["topic"], w["percent"]) for w in answers["weakest"]], [(self.topic_b, 40)])
+        self.assertEqual(
+            [(w["topic"], w["percent"]) for w in services.user_stats(self.user)["weakest_topics"]], [(self.topic_b, 40)]
+        )
+        self.assertEqual(dashboard["tickets"], services.ticket_progress(self.user))
+        self.assertEqual([e.pk for e in dashboard["recent_exams"]], [exam.pk])
+
     def test_mistakes_start_flow(self):
         resp = self.client.post(reverse("mistakes_start"))
         self.assertRedirects(resp, reverse("home"))  # xato yo'q — xabar bilan qaytadi

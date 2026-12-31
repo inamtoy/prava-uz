@@ -82,7 +82,7 @@
 }
 .exam-map__title { display: none; margin: 0; font-size: 1rem; font-weight: 700; }
 .exam-map__pos strong { font-family: var(--font-mono); color: var(--ink-900); }
-.exam-map__count { color: var(--primary); font-weight: 700; }
+.exam-map__count { color: var(--primary-text); font-weight: 700; }
 .exam-map__count span { font-family: var(--font-mono); }
 .exam-map__legend { display: none; }
 
@@ -196,7 +196,7 @@
 .finish-modal { align-items: center; text-align: center; padding: 2rem 1.5rem 1.25rem; }
 .finish-modal__icon {
   margin-bottom: 1rem; font-size: 1.875rem;
-  color: #B45309; background: var(--warning-50); border: 1px solid rgba(245, 158, 11, .35);
+  color: var(--warning-text); background: var(--warning-50); border: 1px solid var(--warning);
 }
 .finish-modal__title { margin: 0 0 .5rem; font-size: 1.375rem; }
 .finish-modal__text { margin: 0 0 1.25rem; color: var(--ink-500); line-height: 1.55; }
@@ -241,7 +241,7 @@
   background: var(--primary-50); border: 1px solid rgba(0, 84, 166, .2); border-radius: 14px;
   color: var(--ink-700);
 }
-.es-resume > .bi { font-size: 1.25rem; color: var(--primary); }
+.es-resume > .bi { font-size: 1.25rem; color: var(--primary-text); }
 .es-resume__body { flex: 1 1 200px; min-width: 0; }
 .es-alt { display: flex; justify-content: center; margin-top: 1rem; }
 .es-alt .btn { white-space: normal; }

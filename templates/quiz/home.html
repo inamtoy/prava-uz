@@ -10,37 +10,22 @@
   {% if dashboard %}
     {% with d=dashboard.daily nt=dashboard.tickets.next oc=dashboard.other_current %}
     <section class="dash" aria-labelledby="dash-title">
-      {# 1. Salomlashish qatori (takroriy B avatar olib tashlandi; o'rnida streak va imtihon sanasi pill) #}
+      {# 1. Salomlashish qatori #}
       <header class="dash-head">
         <div class="dash-head__intro">
           <h1 id="dash-title" class="dash-head__title">Salom, {{ user.first_name|default:user.username }} <span class="dash-wave" aria-hidden="true">👋</span></h1>
           <p class="dash-head__sub">{% if not nt %}Barcha biletlar yakunlandi — imtihon sharoitida sinab koʻramiz!{% elif nt.session %}{{ nt.name }} yarim qoldi — {{ nt.session.answered_count }} / {{ nt.session.total_questions }} savol yechildi.{% elif dashboard.tickets.solved %}{{ dashboard.tickets.solved }} ta bilet yechildi, bugun ham bir qadam oldinga!{% else %}Bugun ham bir qadam oldinga — birinchi biletdan boshlaymiz.{% endif %}</p>
         </div>
-        <div class="dash-head__badges">
-          <span class="dash-pill dash-pill--streak" title="Kunlik maqsad bajarilgan ketma-ket kunlar">
-            <span aria-hidden="true">🔥</span> <strong>{{ d.streak }}</strong> kun
-          </span>
-          <a class="dash-pill dash-pill--date" href="{% url 'account_settings' %}#s-exam-date">
-            <i class="bi bi-calendar-event" aria-hidden="true"></i>
-            {% if user.exam_days_left is None %}
-              Imtihon sanasi
-            {% elif user.exam_days_left == 0 %}
-              Imtihon bugun!
-            {% else %}
-              <strong>{{ user.exam_days_left }}</strong> kun qoldi
-            {% endif %}
-          </a>
-        </div>
       </header>
 
-      {# 2. 4 ta zamonaviy KPI statistika kartasi (100% real baza ma'lumotlari) #}
+      {# 2. 4 ta koʻrsatkich #}
       <section class="kpi-grid" aria-label="Asosiy koʻrsatkichlar">
         <article class="kpi-card">
           <div class="kpi-card__top">
-            <span class="kpi-card__label">Ishlangan savollar</span>
+            <span class="kpi-card__label">Berilgan javoblar</span>
             <span class="kpi-card__icon kpi-card__icon--blue"><i class="bi bi-list-check" aria-hidden="true"></i></span>
           </div>
-          <div class="kpi-card__value tabular">{{ dashboard.answered_total }}</div>
+          <div class="kpi-card__value tabular">{{ dashboard.answers.total }}</div>
           <p class="kpi-card__meta">Bugun: <strong>+{{ d.today }}</strong> ta javob</p>
         </article>
 
@@ -49,10 +34,10 @@
             <span class="kpi-card__label">Toʻgʻri javoblar</span>
             <span class="kpi-card__icon kpi-card__icon--green"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
           </div>
-          <div class="kpi-card__value tabular">{{ dashboard.accuracy_percent }}%</div>
+          <div class="kpi-card__value tabular">{{ dashboard.answers.percent }}%</div>
           <p class="kpi-card__meta">
-            {% if dashboard.answered_total %}
-              <strong>{{ dashboard.correct_total }}</strong> toʻgʻri · {{ dashboard.wrong_total }} xato
+            {% if dashboard.answers.total %}
+              <strong>{{ dashboard.answers.correct }}</strong> toʻgʻri · {{ dashboard.answers.wrong }} xato
             {% else %}
               Hali javob berilmagan
             {% endif %}
@@ -71,7 +56,7 @@
         <article class="kpi-card">
           <div class="kpi-card__top">
             <span class="kpi-card__label">Bajarilgan biletlar</span>
-            <span class="kpi-card__icon kpi-card__icon--indigo"><i class="bi bi-check2-square" aria-hidden="true"></i></span>
+            <span class="kpi-card__icon kpi-card__icon--violet"><i class="bi bi-check2-square" aria-hidden="true"></i></span>
           </div>
           <div class="kpi-card__value tabular">{{ dashboard.tickets.solved }} <small>/ {{ dashboard.tickets.total }}</small></div>
           <div class="kpi-card__bar" aria-hidden="true">
@@ -85,7 +70,7 @@
         <div class="dash-main">
           {# Asosiy ko'k karta: Keyingi bilet / Davom ettirish #}
           <section class="hero" aria-label="Keyingi bilet">
-            <svg class="hero__road" width="210" height="240" viewBox="0 0 150 210" aria-hidden="true">
+            <svg class="hero__road" width="210" height="240" viewBox="0 0 150 210" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
               <path d="M92 0H106L150 120V210H10Z" fill="rgba(255,255,255,.08)"/>
               <path d="M98 14L97 34M96 50L93 78M91 98L86 136M83 160L77 210" stroke="rgba(255,255,255,.38)" stroke-width="4" stroke-linecap="round" fill="none"/>
             </svg>
@@ -93,10 +78,9 @@
               {% if not nt %}
                 <span class="hero__badge"><i class="bi bi-trophy-fill" aria-hidden="true"></i> Barcha biletlar yechildi</span>
                 <p class="hero__title">Haqiqiy imtihonga tayyormisiz?</p>
-                <p class="hero__desc">20 ta tasodifiy savol, {{ exam_minutes }} daqiqa vaqt va koʻpi bilan {{ exam_max_mistakes }} ta xato.</p>
+                <p class="hero__desc">{{ exam_question_count }} ta tasodifiy savol, {{ exam_minutes }} daqiqa vaqt va koʻpi bilan {{ exam_max_mistakes }} ta xato.</p>
                 <div class="hero__actions">
                   <a class="hero__btn" href="{% url 'exam_start' %}"><i class="bi bi-stopwatch" aria-hidden="true"></i> Imtihonni boshlash</a>
-                  <span class="hero__hint"><i class="bi bi-clock" aria-hidden="true"></i> Oʻrtacha vaqt: ~{{ exam_minutes }} daqiqa</span>
                 </div>
               {% elif nt.session %}
                 <span class="hero__badge"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Davom etayotgan bilet</span>
@@ -110,15 +94,14 @@
                 <div class="hero__bar" aria-hidden="true"><i style="width: {% widthratio nt.session.answered_count nt.session.total_questions 100 %}%"></i></div>
                 <div class="hero__actions">
                   <a class="hero__btn" href="{% url 'practice' nt.session.id %}"><i class="bi bi-arrow-right-circle" aria-hidden="true"></i> Davom etish</a>
-                  <span class="hero__hint"><i class="bi bi-clock" aria-hidden="true"></i> Qolgan: ~{% widthratio nt.session.total_questions 2 1 %} daq.</span>
                 </div>
               {% else %}
-                <span class="hero__badge"><i class="bi bi-compass" aria-hidden="true"></i> Tavsiya etilgan bilet</span>
+                <span class="hero__badge"><i class="bi bi-compass" aria-hidden="true"></i> Keyingi bilet</span>
                 <div class="hero__row">
                   <p class="hero__num" aria-label="{{ nt.name }}">{{ nt.number }}</p>
                   <div class="hero__info">
                     <p class="hero__title">{{ nt.name }}</p>
-                    <p class="hero__desc">{{ nt.question_count }} ta savol · javobdan keyin darhol izoh</p>
+                    <p class="hero__desc">{{ nt.question_count }} ta savol · javob darhol tekshiriladi</p>
                   </div>
                 </div>
                 <div class="hero__actions">
@@ -126,7 +109,6 @@
                     {% csrf_token %}
                     <button type="submit" class="hero__btn">Biletni boshlash <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
                   </form>
-                  <span class="hero__hint"><i class="bi bi-clock" aria-hidden="true"></i> Oʻrtacha vaqt: ~10 daqiqa</span>
                 </div>
               {% endif %}
             </div>
@@ -156,11 +138,11 @@
             {% if dashboard.mistakes_count %}
               <form method="post" action="{% url 'mistakes_start' %}" class="quick-card__form">
                 {% csrf_token %}
-                <button type="submit" class="quick-card quick-card--btn">
+                <button type="submit" class="quick-card quick-card--btn" aria-label="Xatolar ustida ishlash">
                   <span class="quick-card__icon quick-card__icon--red"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
                   <span class="quick-card__body">
                     <span class="quick-card__title">Xatolarim</span>
-                    <span class="quick-card__meta"><strong>{{ dashboard.mistakes_count }}</strong> ta qayta yechish</span>
+                    <span class="quick-card__meta"><strong>{{ dashboard.mistakes_count }}</strong> ta savolni qayta yeching</span>
                   </span>
                 </button>
               </form>
@@ -169,7 +151,7 @@
                 <span class="quick-card__icon quick-card__icon--red"><i class="bi bi-check-circle" aria-hidden="true"></i></span>
                 <span class="quick-card__body">
                   <span class="quick-card__title">Xatolarim</span>
-                  <span class="quick-card__meta">Hali xato yoʻq</span>
+                  <span class="quick-card__meta">Hozircha xato yoʻq</span>
                 </span>
               </div>
             {% endif %}
@@ -238,43 +220,35 @@
             </ol>
             <div class="goal__foot">
               <a class="goal__edit" href="{% url 'account_settings' %}#s-goal"><i class="bi bi-sliders" aria-hidden="true"></i> Maqsadni oʻzgartirish</a>
-              <span class="goal__streak"><span aria-hidden="true">🔥</span> {{ d.streak }} kun</span>
             </div>
           </section>
 
           {# Imtihon sanasi kartasi (katta raqam bilan) #}
           <a class="card-x exam-date-card" href="{% url 'account_settings' %}#s-exam-date">
             <div class="exam-date-card__left">
-              <span class="quick-card__icon quick-card__icon--indigo"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+              <span class="quick-card__icon quick-card__icon--violet"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
               <div>
-                <span class="exam-date-card__label">Imtihon sanasi</span>
+                <span class="exam-date-card__label">{% if user.exam_days_left is None %}Imtihon sanasini belgilang{% elif user.exam_days_left == 0 %}Imtihon bugun. Omad!{% else %}Imtihongacha {{ user.exam_days_left }} kun{% endif %}</span>
                 <span class="exam-date-card__meta">
-                  {% if user.exam_days_left is None %}Sanani belgilang — kunlarni sanaymiz{% elif user.exam_days_left == 0 %}Imtihon bugun. Omad!{% else %}{{ user.exam_date|date:"d.m.Y" }}{% endif %}
+                  {% if user.exam_days_left is None %}Necha kun qolgani shu yerda koʻrinadi{% else %}{{ user.exam_date|date:"d.m.Y" }}{% endif %}
                 </span>
               </div>
             </div>
-            <div class="exam-date-card__right">
-              {% if user.exam_days_left is not None %}
-                <strong class="exam-date-card__num tabular">{{ user.exam_days_left }}</strong>
-                <span class="exam-date-card__unit">kun</span>
-              {% else %}
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              {% endif %}
-            </div>
+            <span class="exam-date-card__right"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
           </a>
         </div>
       </div>
 
-      {# 4. Zaif mavzular + Oxirgi faollik (faqat real ma'lumotlar yoki tushunarli bo'sh holat) #}
+      {# 4. Kuchsiz biletlar + oxirgi natijalar #}
       <div class="insights-grid">
         <section class="card-x insight-card" aria-labelledby="weak-title">
           <div class="insight-card__head">
-            <h2 id="weak-title">Zaif mavzular</h2>
+            <h2 id="weak-title">Kuchsiz biletlar</h2>
             <a href="{% url 'topic_list' %}" class="insight-card__link">Barcha biletlar <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           </div>
-          {% if dashboard.weakest_topics %}
+          {% if dashboard.answers.weakest %}
             <ul class="weak-mini-list">
-              {% for w in dashboard.weakest_topics %}
+              {% for w in dashboard.answers.weakest %}
                 <li class="weak-mini">
                   <div class="weak-mini__info">
                     <div class="weak-mini__row">
@@ -295,7 +269,7 @@
           {% else %}
             <div class="insight-empty">
               <i class="bi bi-bar-chart" aria-hidden="true"></i>
-              <p>Hali yetarli maʼlumot yoʻq. Bir nechta bilet yechsangiz, eng zaif 3 ta mavzu shu yerda chiqadi.</p>
+              <p>Hali yetarli maʼlumot yoʻq. Bir nechta bilet yechsangiz, eng kuchsiz 3 tasi shu yerda chiqadi.</p>
             </div>
           {% endif %}
         </section>
@@ -470,7 +444,7 @@
         <span class="app-banner__icon"><i class="bi bi-android2" aria-hidden="true"></i></span>
         <div>
           <strong class="app-banner__title">Prava Quiz Android ilovasi</strong>
-          <span class="app-banner__meta">v{{ app_release.version_name }} · {{ app_release.size|filesizeformat }} · APK — internetsiz ham mashq qiling</span>
+          <span class="app-banner__meta">v{{ app_release.version_name }} · {{ app_release.size|filesizeformat }} · APK</span>
         </div>
       </div>
       <a class="btn btn-primary app-banner__btn" href="{% url 'app_download' %}" download>

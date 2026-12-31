@@ -52,7 +52,7 @@
   font-size: .8125rem; color: var(--ink-500);
 }
 .result-hero--fail .result-hero__note .bi-alarm,
-.result-hero__note .bi-alarm { color: #B45309; }
+.result-hero__note .bi-alarm { color: var(--warning-text); }
 
 .result-hero__actions { display: grid; gap: .625rem; width: 100%; max-width: 360px; }
 .result-hero__actions form { margin: 0; }
@@ -257,7 +257,7 @@
   display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; padding: 0 .25rem;
   font-weight: 700; color: var(--ink-900);
 }
-.recent-link:hover { color: var(--primary); }
+.recent-link:hover { color: var(--primary-text); }
 
 /* Mobil: jadval qatorlari kartaga aylanadi */
 @media (max-width: 767.98px) {
@@ -274,7 +274,7 @@
   .recent-table__mode { grid-column: 1; grid-row: 2; font-size: .875rem; color: var(--ink-700); min-width: 0; }
   .recent-table__status { grid-column: 2; grid-row: 2; text-align: right; }
   .recent-table__action { grid-column: 1 / -1; grid-row: 3; text-align: left !important; }
-  .recent-link { min-height: 44px; padding: 0; color: var(--primary); }
+  .recent-link { min-height: 44px; padding: 0; color: var(--primary-text); }
 }
 
 /* ---------- 404 / 500 ---------- */
@@ -324,14 +324,14 @@
 }
 .board__rank--1, .board__rank--2, .board__rank--3 { color: #fff; border-radius: 50%; }
 .board__rank--1 { background: var(--primary); }
-.board__rank--2 { background: var(--success); }
-.board__rank--3 { background: var(--danger); }
+.board__rank--2 { background: var(--success-fill); }
+.board__rank--3 { background: var(--danger-fill); }
 .board__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .board__score { flex: 0 0 auto; font-size: .875rem; color: var(--ink-500); }
 .board__score strong { font-family: var(--font-display); font-size: 1.375rem; color: var(--ink-900); }
 .board__mine, .board__note { margin: 1rem 0 0; color: var(--ink-700); font-size: .9375rem; }
 .board__empty { text-align: center; padding: 2rem 1rem; }
-.board__empty .bi { font-size: 2.5rem; color: var(--primary); }
+.board__empty .bi { font-size: 2.5rem; color: var(--primary-text); }
 .profile-head__actions { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; }
 .profile-head__actions .btn { flex: 1 1 auto; }
 @media (min-width: 768px) { .profile-head__actions { width: auto; } .profile-head__actions .btn { flex: 0 0 auto; } }

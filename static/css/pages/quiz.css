@@ -49,7 +49,7 @@
   padding: .875rem 1rem; border-radius: 14px;
   background: rgba(255, 255, 255, .14); border: 0;
 }
-.overall-banner__rule-icon { color: var(--primary); background: #fff; }
+.overall-banner__rule-icon { color: #0054A6; background: #fff; }
 .overall-banner__rule strong { display: block; font-family: var(--font-display); font-size: 1.0625rem; color: #fff; }
 .overall-banner__rule-label {
   display: block; font-family: var(--font-display); font-size: .75rem; font-weight: 600;  color: rgba(255, 255, 255, .8);
@@ -102,7 +102,7 @@
 .weak-card__level::before { display: inline-block !important; content: ""; width: 8px; height: 8px; border-radius: 50%; }
 .weak-card__level.is-danger { color: var(--danger); }
 .weak-card__level.is-danger::before { background: var(--danger); }
-.weak-card__level.is-warn { color: #B45309; }
+.weak-card__level.is-warn { color: var(--warning-text); }
 .weak-card__level.is-warn::before { background: var(--warning); }
 .weak-card__title { margin: 0; font-size: 1.125rem; }
 .weak-card__stat {
@@ -196,8 +196,6 @@
 .practice-side__score .progress-ring { --size: 72px; }
 .practice-map { margin-top: .75rem; }
 .practice-map__legend { margin-top: .875rem; }
-.q-legend .is-ok { background: var(--success); }
-.q-legend .is-bad { background: var(--danger); }
 .practice-map__legend i:not([class]) { border-color: var(--line-strong); }
 .practice-side__text { margin: .25rem 0 0; font-size: .875rem; color: var(--ink-500); }
 .key-list { margin: .75rem 0 0; padding: 0; list-style: none; display: grid; gap: .625rem; font-size: .9375rem; color: var(--ink-700); }
@@ -215,7 +213,7 @@
   border-radius: calc(var(--radius-btn) - 3px); color: var(--ink-500); font-weight: 500; text-decoration: none;
 }
 .segment__item:hover { color: var(--ink-900); }
-.segment__item.is-active { background: var(--surface); color: var(--primary); font-weight: 700; }
+.segment__item.is-active { background: var(--surface); color: var(--primary-text); font-weight: 700; }
 .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .theme-grid form { height: 100%; }
 .theme-card {

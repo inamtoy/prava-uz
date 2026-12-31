@@ -302,3 +302,11 @@ app.osonprava.uz bilan solishtirishdan keyin tanlangan 1-bosqich. Mantiq `quiz/l
 - Ishlab turgan bazada: `python manage.py regroup_tickets` (ko'rsatadi) → zaxira → `--apply`. `seed_data --reset` ishlatilmaydi — u izohlar va tarixni o'chiradi.
 - Eski mashqlar yangi biletlarga to'g'ri kelmaydi: ularning `topic` i bo'shatiladi (tarixda "Mashq" deb ko'rinadi, ball o'zgarmaydi). `ticket_progress` biletdagi hamma faol savol mashqda o'tilgan bo'lsa ham biletni yechilgan deb sanaydi.
 - `savollar/izohlar/bilet_NNN.json` nomlari eski (15 talik) raqamlar bo'yicha; import `question_id` bilan ishlaydi, ta'sir qilmaydi.
+
+## Yangi bosh sahifa va tungi rejim (2026-12-31)
+- PR #1 (`design-refresh`, AmirqulovBaxromjon) asosida: ko'rsatkichlar, kuchsiz biletlar, oxirgi natijalar, tungi rejim, belgi oynasi.
+- **Ranglar ilovadagidek qoldi:** yorug' va tungi tokenlar `mobile/lib/theme.dart` dan. Biri o'zgarsa, ikkinchisi ham o'zgartiriladi. Gradient ishlatilmaydi.
+- Tungi rejimda to'ldirish va matn ranglari ajratilgan: `--primary` / `--primary-text`, `--success` / `--success-fill`, `--danger` / `--danger-fill` (oq matn ostida `-fill`), `--bar` — progress chiziqlari.
+- Rejim qurilma sozlamasidan olinadi, tugma bosilsa `localStorage` (`pq-theme`) da saqlanadi. Admin'ga ta'sir qilmaydi.
+- Statistika servislarda: `answer_summary`, `recent_results`. `topic_progress` va `ticket_progress` tayyor biletlar ro'yxatini qabul qiladi (ortiqcha so'rov yo'q).
+- PR'dan olinmadi: "internetsiz ham mashq qiling" (ilovada mashq internet talab qiladi), taxminiy vaqtlar (hisoblanmagan), takroriy kun/sana belgilari.

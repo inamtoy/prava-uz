@@ -12,7 +12,7 @@
     if (theme === "dark") root.setAttribute("data-theme", "dark");
     else root.removeAttribute("data-theme");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1120" : "#F4F7FB");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0E1B2C" : "#F4F6FA");
     if (persist) {
       try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) { /* private mode */ }
     }

@@ -11,41 +11,10 @@ from django.views.decorators.http import require_POST
 
 from api.models import AppRelease
 from results import services
-from results.models import Exam, ExamAnswer
+from results.models import Exam
 
 from . import library, signs
 from .models import Question, QuestionReport, Theme, Topic
-
-
-def _build_ticket_progress(user, topics):
-    """Allaqachon yuklangan `topics` dan ticket_progress (ortiqcha Topic so'rovisiz)."""
-    sessions = (
-        Exam.objects.filter(user=user, mode=Exam.MODE_PRACTICE, topic__isnull=False)
-        .annotate(answered=Count("items", filter=Q(items__selected_answer__isnull=False)))
-        .values("id", "topic_id", "status", "total_questions", "answered")
-        .order_by("-started_at")
-    )
-    solved, open_session = set(), {}
-    for e in sessions:
-        if e["status"] != Exam.STATUS_IN_PROGRESS or (e["total_questions"] and e["answered"] >= e["total_questions"]):
-            solved.add(e["topic_id"])
-        elif e["answered"] > 0:
-            open_session.setdefault(e["topic_id"], e)
-    solved_count = sum(1 for t in topics if t.pk in solved)
-    for topic in topics:
-        if topic.pk in solved:
-            continue
-        e = open_session.get(topic.pk)
-        return {"solved": solved_count, "total": len(topics), "next": {
-            "slug": topic.slug,
-            "name": topic.name,
-            "number": topic.order,
-            "question_count": topic.question_count,
-            "session": (
-                {"id": e["id"], "answered_count": e["answered"], "total_questions": e["total_questions"]} if e else None
-            ),
-        }}
-    return {"solved": solved_count, "total": len(topics), "next": None}
 
 
 def home(request):
@@ -58,67 +27,19 @@ def home(request):
     question_count = Question.objects.filter(is_active=True).count()
     dashboard = None
     if request.user.is_authenticated:
-        # Bitta aggregat so'rov: umumiy aniqlik + mavzular bo'yicha mashq natijasi + yechilgan savollar
-        topic_by_id = {t.pk: t for t in topics}
-        topic_rows = list(
-            ExamAnswer.objects.filter(exam__user=request.user, answered_at__isnull=False)
-            .values("question__topic_id", "exam__mode", "exam__status")
-            .annotate(total=Count("id"), correct=Count("id", filter=Q(is_correct=True)))
-        )
-        answered_total = sum(r["total"] for r in topic_rows)
-        correct_total = sum(r["correct"] for r in topic_rows)
-        wrong_total = max(0, answered_total - correct_total)
-        accuracy_percent = round(correct_total * 100 / answered_total) if answered_total else 0
-
-        solved_by_topic = {
-            r["question__topic_id"]: r["n"]
-            for r in services._solved_answers(request.user)
-            .values("question__topic_id")
-            .annotate(n=Count("question_id", distinct=True))
-        }
+        progress = services.topic_progress(request.user, topics)
         for topic in topics:
-            topic.progress = round(solved_by_topic.get(topic.pk, 0) * 100 / topic.question_count) if topic.question_count else 0
-
-        practice_by_topic = {}
-        for r in topic_rows:
-            if r["exam__mode"] in Exam.PRACTICE_MODES and r["exam__status"] in services.FINISHED_STATUSES:
-                tid = r["question__topic_id"]
-                cur = practice_by_topic.get(tid, [0, 0])
-                cur[0] += r["total"]
-                cur[1] += r["correct"]
-                practice_by_topic[tid] = cur
-        weakest_topics = sorted(
-            [
-                {
-                    "topic": topic_by_id[tid],
-                    "total": tot,
-                    "correct": cor,
-                    "percent": round(cor * 100 / tot) if tot else 0,
-                }
-                for tid, (tot, cor) in practice_by_topic.items()
-                if tot and tid in topic_by_id
-            ],
-            key=lambda item: (item["percent"], -item["total"]),
-        )[:3]
-        recent_exams = list(
-            Exam.objects.filter(user=request.user, status__in=services.FINISHED_STATUSES)
-            .select_related("topic", "theme")
-            .order_by("-finished_at", "-id")[:4]
-        )
+            topic.progress = progress[topic.pk]
         dashboard = {
             "daily": services.daily_progress(request.user),
             "mistakes_count": len(services.mistake_question_ids(request.user)),
             "current": services.current_session(request.user),
             "overall": services.overall_progress(request.user, total=question_count),
             "goal_choices": request.user.DAILY_GOAL_CHOICES,
-            "tickets": _build_ticket_progress(request.user, topics),
+            "tickets": services.ticket_progress(request.user, topics),
             "saved_count": request.user.saved_questions.filter(question__is_active=True).count(),
-            "answered_total": answered_total,
-            "correct_total": correct_total,
-            "wrong_total": wrong_total,
-            "accuracy_percent": accuracy_percent,
-            "weakest_topics": weakest_topics,
-            "recent_exams": recent_exams,
+            "answers": services.answer_summary(request.user, topics),
+            "recent_exams": services.recent_results(request.user),
         }
         dashboard["other_current"] = _other_current(dashboard["current"], dashboard["tickets"]["next"])
     return render(request, "quiz/home.html", {

@@ -253,7 +253,7 @@ def daily_progress(user, today=None):
     }
 
 
-def ticket_progress(user):
+def ticket_progress(user, topics=None):
     """Biletlar bo'yicha holat: {"next": keyingi yechilmagan bilet yoki None, "solved": n, "total": n}.
 
     `next` — tartib bo'yicha birinchi yechilmagan bilet (bosh ekrandagi asosiy tugma uchun).
@@ -262,12 +262,13 @@ def ticket_progress(user):
     yoki biletdagi hamma faol savol turli bilet mashqlarida o'tilgan (biletlar qayta bo'lingandan keyin ham saqlanadi).
     Bilet bo'yicha boshlangan (kamida 1 javobli) ochiq mashq bo'lsa — `session` (davom ettirish uchun).
     Hamma bilet yechilgan bo'lsa `next` = None.
+    `topics` — tartiblangan, `question_count` li biletlar (oldindan yuklangan bo'lsa, qayta so'ralmaydi).
     """
-    topics = list(
-        Topic.objects.annotate(question_count=Count("questions", filter=Q(questions__is_active=True)))
-        .filter(question_count__gt=0)
-        .order_by("order", "name")
-    )
+    if topics is None:
+        topics = Topic.objects.annotate(
+            question_count=Count("questions", filter=Q(questions__is_active=True))
+        ).order_by("order", "name")
+    topics = [t for t in topics if t.question_count]
     sessions = (
         Exam.objects.filter(user=user, mode=Exam.MODE_PRACTICE)
         .annotate(answered=Count("items", filter=Q(items__selected_answer__isnull=False)))
@@ -493,13 +494,64 @@ def user_stats(user):
     }
 
 
-def topic_progress(user):
-    """{topic_id: %} — biletdagi faol savollardan mashqda kamida bir marta to'g'ri yechilganlari ulushi."""
+def answer_summary(user, topics):
+    """Bosh sahifa ko'rsatkichlari: barcha javoblar (imtihon ham) soni va aniqligi, eng kuchsiz 3 bilet.
+
+    Kuchsiz biletlar qoidasi `user_stats` dagidek: faqat yakunlangan mashqlar.
+    """
+    in_practice = Q(exam__mode__in=Exam.PRACTICE_MODES, exam__status__in=FINISHED_STATUSES)
+    rows = {
+        r["question__topic_id"]: r
+        for r in ExamAnswer.objects.filter(exam__user=user, selected_answer__isnull=False)
+        .values("question__topic_id")
+        .annotate(
+            total=Count("id"),
+            correct=Count("id", filter=Q(is_correct=True)),
+            practice_total=Count("id", filter=in_practice),
+            practice_correct=Count("id", filter=in_practice & Q(is_correct=True)),
+        )
+    }
+    total = sum(r["total"] for r in rows.values())
+    correct = sum(r["correct"] for r in rows.values())
+    practiced = [
+        {
+            "topic": t,
+            "total": rows[t.pk]["practice_total"],
+            "percent": round(rows[t.pk]["practice_correct"] * 100 / rows[t.pk]["practice_total"]),
+        }
+        for t in topics if t.pk in rows and rows[t.pk]["practice_total"]
+    ]
+    return {
+        "total": total,
+        "correct": correct,
+        "wrong": total - correct,
+        "percent": round(correct * 100 / total) if total else 0,
+        "weakest": sorted(practiced, key=lambda t: (t["percent"], -t["total"]))[:3],
+    }
+
+
+def recent_results(user, size=4):
+    """Oxirgi yakunlangan imtihon va mashqlar."""
+    return list(
+        Exam.objects.filter(user=user, status__in=FINISHED_STATUSES)
+        .select_related("topic", "theme")
+        .order_by("-finished_at", "-id")[:size]
+    )
+
+
+def topic_progress(user, topics=None):
+    """{topic_id: %} — biletdagi faol savollardan mashqda kamida bir marta to'g'ri yechilganlari ulushi.
+
+    `topics` — `question_count` li biletlar (oldindan yuklangan bo'lsa, qayta so'ralmaydi).
+    """
     solved = (
         _solved_answers(user)
         .values("question__topic_id")
         .annotate(n=Count("question_id", distinct=True))
     )
     solved = {r["question__topic_id"]: r["n"] for r in solved}
-    totals = Topic.objects.annotate(n=Count("questions", filter=Q(questions__is_active=True))).values("id", "n")
-    return {t["id"]: round(solved.get(t["id"], 0) * 100 / t["n"]) if t["n"] else 0 for t in totals}
+    if topics is None:
+        topics = Topic.objects.annotate(question_count=Count("questions", filter=Q(questions__is_active=True)))
+    return {
+        t.pk: round(solved.get(t.pk, 0) * 100 / t.question_count) if t.question_count else 0 for t in topics
+    }

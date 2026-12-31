@@ -10,15 +10,10 @@
   position: relative; overflow: hidden;
   display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
   padding: 1rem var(--gutter);
-  --accent: #fff; --ink-300: rgba(235, 244, 255, .86);
+  --accent: #fff; --ink-300: #D3E5F8;
   color: #fff;
-  background: var(--primary-grad);
+  background: var(--primary);
   box-shadow: var(--shadow-primary);
-}
-.auth__panel::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, .18), transparent 45%),
-              radial-gradient(circle at 12% 88%, rgba(56, 189, 248, .18), transparent 48%);
 }
 /* Mobil sarlavha ostidagi yoʻl chizigʻi */
 .auth__panel::after { content: none; }
@@ -66,7 +61,7 @@
   font-weight: 700; color: var(--ink-900);
   text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
-.auth__switch a:hover { color: var(--primary); }
+.auth__switch a:hover { color: var(--primary-text); }
 .auth__note {
   display: flex; align-items: center; justify-content: center; gap: .5rem;
   margin-top: 1.5rem; padding: .875rem 1rem;
@@ -101,7 +96,7 @@
 }
 .auth .field .input-icon > input.is-invalid:not([type=checkbox]):not([type=radio]):not([type=hidden]):focus { box-shadow: 0 0 0 3px rgba(184, 28, 36, .15); }
 .input-icon:has(input.is-invalid) .input-icon__icon { color: var(--danger); }
-.input-icon:focus-within .input-icon__icon { color: var(--primary); }
+.input-icon:focus-within .input-icon__icon { color: var(--primary-text); }
 .input-icon--password > input:not([type=checkbox]):not([type=radio]):not([type=hidden]) { padding-right: 3.25rem !important; }
 .pw-toggle {
   position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
